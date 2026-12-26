@@ -1,12 +1,12 @@
 # HOVLEM Agent OS · 供應商報價比較
 
-[English](README.md) · [範例資料](example.json) · [MIT 授權](LICENSE)
+[**線上試算**](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [下載單檔離線版](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.1.0/HOVLEM-Agent-OS.html) · [English](README.md) · [範例資料](example.json) · [MIT 授權](LICENSE)
 
 在同一張表檢查最低訂量、整單運費、一次性開辦費與交期，找出可準時到貨且總支出最低的方案。可比較 1 至 12 家供應商，所有試算都在本機完成。
 
 ## 第一次使用
 
-1. [下載原始碼 ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip)，解壓縮後用瀏覽器開啟 **index.html**。保留同資料夾內的 JS 及 CSS 檔案。右上角可切換繁體中文與英文。
+1. 點上方「線上試算」即可使用，或下載單檔離線版，直接在瀏覽器開啟。若要從原始碼執行，請[下載原始碼 ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip)，解壓縮後用瀏覽器開啟 **index.html**。保留同資料夾內的 JS 及 CSS 檔案。右上角可切換繁體中文與英文。
 2. 先試著把「到貨期限」從 45 天調成 50 天。原本逾期的廠商現在符合交期，最低總支出由 $6,420 降到 $5,920。改成 33 天時，全部廠商都會逾期。
 3. 換成同一產品的真實報價。單價、運費和開辦費均使用美元，運費按實際訂量填整單金額。請確認各家的貿易條件、目的地及費用範圍一致。
 4. 按「儲存 JSON」保留工作檔，下次可用「開啟 JSON」載入。按「匯出 CSV」可用試算表查看報價和結果。關閉頁面前記得儲存，程式不會自動保存資料。

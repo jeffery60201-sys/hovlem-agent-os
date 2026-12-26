@@ -1,16 +1,18 @@
 # HOVLEM Agent OS
 
+[**Try the live demo**](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [Download the offline HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.1.0/HOVLEM-Agent-OS.html) · [Release notes](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/tag/v0.1.0)
+
 **Which supplier can meet the deadline at the lowest total cost?** Compare up to 12 quotes in a browser or from a terminal. The first module in this open-source sourcing workbench accounts for minimum orders, one-time charges and days in transit.
 
 [繁體中文使用說明](README.zh-TW.md) · [Example data](example.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Try it in a minute
 
-1. [Download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and open **index.html** in a modern browser. Keep the adjacent CSS and JavaScript files together.
+1. [Try the online demo](https://jeffery60201-sys.github.io/hovlem-agent-os/) or [save the standalone HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.1.0/HOVLEM-Agent-OS.html) and open it locally. To run directly from source, [download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and open **index.html** in a modern browser. Keep the adjacent CSS and JavaScript files together.
 2. Change **Days to delivery** from **45** to **50**. The lowest qualifying supplier changes and the total drops by **$500**. At **33** days, none of the quotes qualifies.
 3. Replace the example with your own comparable USD quotes. Use **Save JSON** to keep a working copy outside the repository. **Open JSON** restores it. **Export CSV** creates a comparison for spreadsheet review.
 
-No installation, network requests, API keys or accounts are required for the local app. Switch between English and Traditional Chinese in the header. There is no autosave.
+No installation, network requests, API keys or accounts are required for the local app. Switch between English and Traditional Chinese in the header. There is no autosave. The online demo loads static files from GitHub Pages. Quote calculations run in the browser.
 
 ### Why a cheaper unit price can cost more
 
