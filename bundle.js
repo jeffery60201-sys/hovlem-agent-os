@@ -23,9 +23,9 @@ function bundle(root) {
     }
     if (isScript) {
       hashes.push("'sha256-" + createHash('sha256').update(source, 'utf8').digest('base64') + "'");
-      changes.push({ marker: '<script src="' + file + '"></script>', value: '<script>' + source + '</script>' });
+      changes.push({ marker: '<script src="' + file + '?v=020"></script>', value: '<script>' + source + '</script>' });
     } else {
-      changes.push({ marker: '<link rel="stylesheet" href="' + file + '">', value: '<style>' + source + '</style>' });
+      changes.push({ marker: '<link rel="stylesheet" href="' + file + '?v=020">', value: '<style>' + source + '</style>' });
     }
   }
   changes[0].value = 'script-src ' + hashes.join(' ');

@@ -15,9 +15,9 @@ const scripts = ['engine.js', 'pipeline.js', 'leads-csv.js', 'app.js', 'bd.js'];
 const template = [
   '<!doctype html><html><head>',
   '<meta http-equiv="Content-Security-Policy" content="' + policy + '">',
-  ...styles.map(file => '<link rel="stylesheet" href="' + file + '">'),
+  ...styles.map(file => '<link rel="stylesheet" href="' + file + '?v=020">'),
   '</head><body>',
-  ...scripts.map(file => '<script src="' + file + '"></script>'),
+  ...scripts.map(file => '<script src="' + file + '?v=020"></script>'),
   '</body></html>'
 ].join('\r\n');
 
