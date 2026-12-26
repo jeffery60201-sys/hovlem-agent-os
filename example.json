@@ -1,0 +1,37 @@
+{
+  "title": "LED lantern",
+  "quantity": 1200,
+  "deadline": 45,
+  "quotes": [
+    {
+      "id": "q1",
+      "name": "Cedar Works",
+      "price": 4.8,
+      "moq": 1000,
+      "freight": 540,
+      "setup": 120,
+      "lead": 22,
+      "transit": 15
+    },
+    {
+      "id": "q2",
+      "name": "Pine Studio",
+      "price": 4.55,
+      "moq": 1500,
+      "freight": 470,
+      "setup": 80,
+      "lead": 18,
+      "transit": 16
+    },
+    {
+      "id": "q3",
+      "name": "Moss Supply",
+      "price": 4.35,
+      "moq": 1000,
+      "freight": 510,
+      "setup": 190,
+      "lead": 34,
+      "transit": 16
+    }
+  ]
+}

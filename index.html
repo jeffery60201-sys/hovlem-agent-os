@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>HOVLEM Agent OS · Supplier comparison</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h9v11H3zM3 11h18"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 8-1-7-8-8 7-1 8-9Zm9-2v6m-3-3h6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 4H4v12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 38 34" width="35" height="32" aria-hidden="true"><path fill="#f45b31" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>
+        HOVLEM <span>Agent OS</span>
+      </div>
+      <div class="actions">
+        <span class="local" data-t="offline"></span>
+        <button id="language" class="quiet"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This offline app needs JavaScript. 本機比價功能需要 JavaScript。</noscript>
+    <div class="heading">
+      <div><small class="eyebrow" data-t="kicker"></small><h1 data-t="title"></h1></div>
+      <div class="actions">
+        <button id="csv"><svg><use href="#down"/></svg><span data-t="csv"></span></button>
+        <button id="review" class="primary"><svg><use href="#spark"/></svg><span data-t="review"></span></button>
+      </div>
+    </div>
+    <section class="box project">
+      <label><span data-t="project"></span><input id="title" maxlength="80" required></label>
+      <label><span data-t="quantity"></span><input id="quantity" type="number" min="1" max="1000000" required></label>
+      <label><span data-t="deadline"></span><input id="deadline" type="number" min="0" max="3650" required></label>
+      <div class="actions">
+        <button id="open"><svg><use href="#folder"/></svg><span data-t="open"></span></button>
+        <button id="save"><svg><use href="#down"/></svg><span data-t="save"></span></button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <p class="alert" role="alert" id="notice" hidden></p>
+    <section class="decision" id="decision" aria-live="polite" aria-atomic="true">
+      <div class="summary">
+        <div class="eyebrow" id="winnerLabel"></div>
+        <h2 id="winner"></h2>
+        <div class="amount" id="total"></div>
+        <div class="sub" id="detail"></div>
+      </div>
+      <div class="chart">
+        <div class="chart-head"><strong data-t="comparison"></strong><span id="ontime"></span></div>
+        <div id="bars"></div>
+        <div id="spread"></div>
+      </div>
+    </section>
+    <section class="box quotes">
+      <div class="line">
+        <h2><span data-t="quotes"></span> <span class="count" id="count"></span></h2>
+        <button class="quiet" id="add"><svg><use href="#plus"/></svg><span data-t="add"></span></button>
+      </div>
+      <div class="columns" id="headers" aria-hidden="true"></div>
+      <div id="rows"></div>
+      <div class="note">
+        <span data-t="currency"></span>
+        <button id="sample" class="quiet"><svg><use href="#reset"/></svg><span data-t="sample"></span></button>
+      </div>
+    </section>
+    <details>
+      <summary data-t="math"></summary>
+      <p data-t="formula"></p>
+      <p data-t="limits"></p>
+    </details>
+    <footer><span>HOVLEM Agent OS · v0.1.0</span><span data-t="local"></span></footer>
+  </main>
+  <dialog id="dialog">
+    <div class="line">
+      <h2 data-t="review"></h2>
+      <button class="quiet" id="closeDialog"><svg><use href="#close"/></svg></button>
+    </div>
+    <p data-t="privacy"></p>
+    <label class="check"><input id="mask" type="checkbox" checked><span data-t="mask"></span></label>
+    <textarea id="prompt" readonly rows="13" spellcheck="false"></textarea>
+    <div class="actions"><span role="status" id="copied"></span><button class="primary" id="copy"><svg><use href="#copy"/></svg><span data-t="copy"></span></button></div>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
