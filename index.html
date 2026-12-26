@@ -30,6 +30,7 @@ SOFTWARE.
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>HOVLEM Agent OS · Supplier comparison</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bd.css">
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,13 +49,17 @@ SOFTWARE.
         <svg viewBox="0 0 38 34" width="35" height="32" aria-hidden="true"><path fill="#f45b31" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>
         HOVLEM <span>Agent OS</span>
       </div>
+      <nav class="desk-nav">
+        <a id="nav-bd" href="#bd">BD</a>
+        <a id="nav-quote" href="#quotes">Quotes</a>
+      </nav>
       <div class="actions">
         <span class="local" data-t="offline"></span>
         <button id="language" class="quiet"></button>
       </div>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="sourcing">
     <noscript>This offline app needs JavaScript. 本機比價功能需要 JavaScript。</noscript>
     <div class="heading">
       <div><small class="eyebrow" data-t="kicker"></small><h1 data-t="title"></h1></div>
@@ -63,6 +68,7 @@ SOFTWARE.
         <button id="review" class="primary"><svg><use href="#spark"/></svg><span data-t="review"></span></button>
       </div>
     </div>
+    <section class="attach" id="attachment" hidden></section>
     <section class="box project">
       <label><span data-t="project"></span><input id="title" maxlength="80" required></label>
       <label><span data-t="quantity"></span><input id="quantity" type="number" min="1" max="1000000" required></label>
@@ -104,8 +110,29 @@ SOFTWARE.
       <p data-t="formula"></p>
       <p data-t="limits"></p>
     </details>
-    <footer><span>HOVLEM Agent OS · v0.1.0</span><span data-t="local"></span></footer>
+    <footer><span>HOVLEM Agent OS · v0.2.0</span><span data-t="local"></span></footer>
   </main>
+  <main class="wrap" id="business" hidden>
+    <div class="heading">
+      <div><small id="bd-date" class="eyebrow"></small><h1 id="bd-title"></h1></div>
+      <div class="actions" id="bd-actions"></div>
+    </div>
+    <div id="bd-account"></div>
+    <p id="bd-notice" role="status" hidden></p>
+    <div id="metrics"></div>
+    <div class="bd-grid">
+      <section class="box pipeline">
+        <div id="bd-tools">
+          <input type="search" id="bd-search" autocomplete="off">
+          <select id="bd-filter"></select>
+        </div>
+        <div id="bd-list"></div>
+      </section>
+      <section class="box detail" id="bd-detail" tabindex="-1"></section>
+    </div>
+    <footer><span>HOVLEM Agent OS · v0.2.0</span><span id="bd-foot"></span></footer>
+  </main>
+  <dialog id="bd-modal" aria-labelledby="bd-modal-title"></dialog>
   <dialog id="dialog">
     <div class="line">
       <h2 data-t="review"></h2>
@@ -117,6 +144,9 @@ SOFTWARE.
     <div class="actions"><span role="status" id="copied"></span><button class="primary" id="copy"><svg><use href="#copy"/></svg><span data-t="copy"></span></button></div>
   </dialog>
   <script src="engine.js"></script>
+  <script src="pipeline.js"></script>
+  <script src="leads-csv.js"></script>
   <script src="app.js"></script>
+  <script src="bd.js"></script>
 </body>
 </html>

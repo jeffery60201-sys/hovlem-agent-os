@@ -140,6 +140,7 @@
     for (const key of ['title','quantity','deadline']) $(key).value = project[key];
     $('rows').replaceChildren(...rows);
     dirty = false;
+    document.dispatchEvent(new Event('quote-loaded'));
     refreshLabels();
   }
 
@@ -190,7 +191,7 @@
   }
 
   function update() {
-    for (const input of document.querySelectorAll('main input:not([type])')) {
+    for (const input of $('sourcing').querySelectorAll('input:not([type])')) {
       input.classList.toggle('bad', !input.value.trim());
     }
     let error = '';
@@ -220,8 +221,9 @@
   $('language').onclick = () => {
     lang = lang === 'en' ? 'zh' : 'en';
     refreshLabels();
+    document.dispatchEvent(new Event('desk-language'));
   };
-  document.querySelector('main').addEventListener('input', e => {
+  $('sourcing').addEventListener('input', e => {
     if (!e.target.matches('input') || e.target.type === 'file') return;
     dirty = true;
     update();
@@ -290,5 +292,21 @@
       $('copied').textContent = t('manual');
     }
   };
+  // Quote sheets and BD records stay independent until the user links them.
+  globalThis.QuoteDesk = Object.freeze({
+    get lang() { return lang; },
+    get dirty() { return dirty; },
+    load, read, download,
+    example: () => JSON.parse(JSON.stringify(sample)),
+    start(title) {
+      $('title').value = title;
+      $('quantity').value = '';
+      $('deadline').value = '';
+      $('rows').replaceChildren(makeRow({ id:'q1', freight:0, setup:0 }));
+      dirty = false;
+      refreshLabels();
+    },
+    linked() { dirty = false; }
+  });
   load(sample);
 })();

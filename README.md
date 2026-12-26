@@ -1,18 +1,34 @@
 # HOVLEM Agent OS
 
-[**Try the live demo**](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [Download the offline HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.1.0/HOVLEM-Agent-OS.html) · [Release notes](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/tag/v0.1.0)
+[**Open the BD desk**](https://jeffery60201-sys.github.io/hovlem-agent-os/#bd) · [Compare quotes](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [Download the offline HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.2.0/HOVLEM-Agent-OS.html) · [v0.2.0 release notes](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/tag/v0.2.0)
 
-**Which supplier can meet the deadline at the lowest total cost?** Compare up to 12 quotes in a browser or from a terminal. The first module in this open-source sourcing workbench accounts for minimum orders, one-time charges and days in transit.
+Track buyer conversations, decide who to contact today and compare supplier costs for a specific deal. The bilingual browser app handles both workflows. The Node.js CLI handles quotes only.
 
-[繁體中文使用說明](README.zh-TW.md) · [Example data](example.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[繁體中文使用說明](README.zh-TW.md) · [Quote example](example.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-## Try it in a minute
+## From first contact to a quote
 
-1. [Try the online demo](https://jeffery60201-sys.github.io/hovlem-agent-os/) or [save the standalone HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.1.0/HOVLEM-Agent-OS.html) and open it locally. To run directly from source, [download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and open **index.html** in a modern browser. Keep the adjacent CSS and JavaScript files together.
-2. Change **Days to delivery** from **45** to **50**. The lowest qualifying supplier changes and the total drops by **$500**. At **33** days, none of the quotes qualifies.
-3. Replace the example with your own comparable USD quotes. Use **Save JSON** to keep a working copy outside the repository. **Open JSON** restores it. **Export CSV** creates a comparison for spreadsheet review.
+1. Open **BD** in the browser. Try the five fictional deals first. Filter for overdue and today's follow-ups to see who needs a response.
+2. Select **Orchard & Wick** at the RFQ stage. Open its supplier comparison, change the delivery window and choose **Save to deal**. For a new request, choose **Start comparison** and enter supplier quotes.
+3. Use **Buyer research** to prepare a research prompt or **English draft** to edit an email or short message for the current stage. Check the details before copying. The app never sends messages or calls an AI service.
+4. After contacting the buyer, choose **Log follow-up**. Record the outcome, stage, next action and due date. Won and lost deals no longer appear as due.
+5. Switch to your separate personal list and choose **Add a lead** to start your own pipeline.
 
-No installation, network requests, API keys or accounts are required for the local app. Switch between English and Traditional Chinese in the header. There is no autosave. The online demo loads static files from GitHub Pages. Quote calculations run in the browser.
+The eight stage codes are `lead`, `contacted`, `qualified`, `rfq`, `quoted`, `negotiating`, `won` and `lost`. RFQ means request for quotation.
+
+### Bring your list and keep a backup
+
+- Under **Data**, download the CSV template, replace the example row and import a UTF-8 CSV or TSV. Include `company`. Use `YYYY-MM-DD` for follow-up dates and plain USD numbers for amounts. A missing date on an active import defaults to today.
+- Imports skip matching company and product pairs, ignoring case and surrounding spaces. Use different products for separate opportunities at one company. The limit is 1,000 deals.
+- **BD JSON** preserves follow-up history and linked supplier costs. **BD CSV** contains list fields only. Use the JSON backup to move between browsers or restore your work.
+- Browser storage is optional. If enabled, personal records are stored in plain text in that browser and can be read by other pages on the same origin. Keep private backups, especially before clearing site data. The app never uploads your records.
+
+## Compare quotes
+
+The default screen compares up to 12 suppliers. Open the downloaded HTML in a modern browser, or [download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and open **index.html** alongside its CSS and JavaScript files. Switch languages in the header. The offline app needs no account, installation or API key.
+
+1. Change **Days to delivery** from **45** to **50**. The lowest qualifying supplier changes and the total drops by **$500**. At **33** days, none of the quotes qualifies.
+2. Replace the example with comparable USD quotes. **Save JSON** keeps one quote project, **Open JSON** restores it and **Export CSV** creates a spreadsheet comparison. Save standalone changes before leaving.
 
 ### Why a cheaper unit price can cost more
 
@@ -39,7 +55,7 @@ The minimum at Pine Studio raises the order value by $955 versus Cedar Works. If
 
 **Keep data private.** JSON, CSV and CLI briefs retain names. Keep your files out of public issues, commits and shared folders. The included example is fictional.
 
-## Terminal and automation
+## Quote CLI and offline build
 
 Use Node.js 20 or newer. No packages to install. From the repository root run
 
@@ -72,4 +88,4 @@ See [example.json](example.json) for a complete project. Use numbers for numeric
 
 ### Development
 
-[engine.js](engine.js) validates projects and computes the outputs shared by [the UI](app.js) and [the CLI](cli.js). The browser's built-in example mirrors the JSON fixture so opening a file works without a server. See [the contribution guide](CONTRIBUTING.md) for checks and ways to help.
+[engine.js](engine.js) validates projects and computes the outputs shared by [the UI](app.js) and [the CLI](cli.js). [pipeline.js](pipeline.js) handles BD stages, follow-ups and drafts. [leads-csv.js](leads-csv.js) handles buyer list imports and exports. See [the contribution guide](CONTRIBUTING.md) for checks and ways to help.

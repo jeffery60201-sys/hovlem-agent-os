@@ -5,44 +5,55 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
+const styles = ['style.css', 'bd.css'];
+const scripts = ['engine.js', 'pipeline.js', 'leads-csv.js', 'app.js', 'bd.js'];
+
 function bundle(root) {
   // HTML parsers convert both CRLF and CR to LF before CSP verification.
   const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n?/g, '\n');
   const html = read('index.html');
-  const style = read('style.css');
-  const scripts = ['engine.js', 'app.js'].map(read);
   const policy = "script-src 'self'";
-  const link = '<link rel="stylesheet" href="style.css">';
-  const engine = '<script src="engine.js"></script>';
-  const app = '<script src="app.js"></script>';
+  const changes = [{ marker: policy }];
+  const hashes = [];
+  for (const file of [...styles, ...scripts]) {
+    const isScript = scripts.includes(file);
+    const source = read(file);
+    if ((isScript ? /<\/script\b/i : /<\/style\b/i).test(source)) {
+      throw new Error('Escape embedded closing tags before inlining ' + file + '.');
+    }
+    if (isScript) {
+      hashes.push("'sha256-" + createHash('sha256').update(source, 'utf8').digest('base64') + "'");
+      changes.push({ marker: '<script src="' + file + '"></script>', value: '<script>' + source + '</script>' });
+    } else {
+      changes.push({ marker: '<link rel="stylesheet" href="' + file + '">', value: '<style>' + source + '</style>' });
+    }
+  }
+  changes[0].value = 'script-src ' + hashes.join(' ');
 
-  // Reject unexpected templates and raw closing tags instead of silently
-  // producing a partly linked file or changing the meaning of a string literal.
-  let previous = -1;
-  for (const marker of [policy, link, engine, app]) {
+  // Match against the original template only. Inlined strings may themselves
+  // contain dollar signs, policy fragments or markup resembling another marker.
+  const chunks = [];
+  function appendMarkup(markup) {
+    if (/<script\b|<link\b[^>]*\bstylesheet\b/i.test(markup)) {
+      throw new Error('Unexpected script or stylesheet in index.html.');
+    }
+    chunks.push(markup);
+  }
+  let cursor = 0;
+  for (const { marker, value } of changes) {
     const index = html.indexOf(marker);
-    if (index <= previous || index !== html.lastIndexOf(marker)) {
+    if (index < cursor || index !== html.lastIndexOf(marker)) {
       throw new Error('Expected one occurrence in index.html, in source order: ' + marker);
     }
-    previous = index;
+    appendMarkup(html.slice(cursor, index));
+    chunks.push(value);
+    cursor = index + marker.length;
   }
-  if (/<\/style\b/i.test(style) || scripts.some(source => /<\/script\b/i.test(source))) {
-    throw new Error('Escape embedded closing tags before inlining CSS or JavaScript.');
-  }
-
-  const hashes = scripts.map(source =>
-    "'sha256-" + createHash('sha256').update(source, 'utf8').digest('base64') + "'");
-  // Replace from the end and use callbacks so source text containing dollar
-  // signs or template markers remains literal.
-  const result = html
-    .replace(app, () => '<script>' + scripts[1] + '</script>')
-    .replace(engine, () => '<script>' + scripts[0] + '</script>')
-    .replace(link, () => '<style>' + style + '</style>')
-    .replace(policy, () => 'script-src ' + hashes.join(' '));
+  appendMarkup(html.slice(cursor));
 
   const target = path.join(root, 'dist', 'HOVLEM-Agent-OS.html');
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, result, 'utf8');
+  fs.writeFileSync(target, chunks.join(''), 'utf8');
   return target;
 }
 
