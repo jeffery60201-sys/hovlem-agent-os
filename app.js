@@ -33,8 +33,8 @@
     close: ['Close','關閉'], winner: ['Lowest on-time total','符合交期的最低總支出'],
     none: ['No quote meets the deadline','所有報價都超過期限'], reviewDays: ['Review timing','請重新確認交期'],
     earliest: ['Earliest arrival in ','最快可在 '], days: [' days',' 天'], arrive: ['','後到貨'],
-    early: ['d early',' 天餘裕'], late: ['d late',' 天逾期'], exact: ['On time','當天到貨'],
-    ontime: [' on time',' 家符合交期'], unit: [' units',' 件'], over: [' extra',' 件超量'],
+    early: ['d early','提前'], late: ['d late','晚'], exact: ['On deadline','期限當天'],
+    ontime: [' on time',' 家符合交期'], unit: [' units',' 件'],
     spread: ['On-time price spread ','準時方案總價差 '], single: ['One on-time quote','僅一家符合交期'],
     tie: ['Tie for lowest total','最低總價並列'], extra: ['Extra units from MOQ','最低訂量造成的超量'],
     invalid: ['Check the highlighted fields. Use positive quantities, a nonzero price and nonnegative fees and days.','請檢查標示的欄位。數量及單價須大於零，費用與天數不可為負。'],
@@ -145,6 +145,7 @@
 
   function timing(days) {
     if (!days) return t('exact');
+    if (lang === 'zh') return t(days > 0 ? 'early' : 'late') + ' ' + Math.abs(days) + ' 天';
     return Math.abs(days) + t(days > 0 ? 'early' : 'late');
   }
 

@@ -74,3 +74,18 @@ test('rejects embedded closing tags before overwriting a working bundle', t => {
   assert.throws(() => bundle(root), /closing tags/);
   assert.equal(fs.readFileSync(target, 'utf8'), original);
 });
+
+test('portable app includes the MIT notice, the live scripts and the stylesheet', t => {
+  const { root } = fixture(t);
+  for (const file of ['index.html', 'engine.js', 'app.js', 'style.css']) {
+    fs.copyFileSync(path.join(__dirname, file), path.join(root, file));
+  }
+  const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/\r\n?/g, '\n');
+  const html = fs.readFileSync(bundle(root), 'utf8');
+  assert.ok(html.includes(read('LICENSE').trim()));
+  assert.ok(html.includes('<style>' + read('style.css') + '</style>'));
+  for (const file of ['engine.js', 'app.js']) {
+    assert.ok(html.includes('<script>' + read(file) + '</script>'));
+  }
+  assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+stylesheet/i);
+});
