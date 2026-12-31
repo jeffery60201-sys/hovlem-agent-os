@@ -12,7 +12,12 @@
 <header><div class="wrap bar"><b><svg width="26" height="23" viewBox="0 0 38 34" aria-hidden="true"><path fill="#ff7547" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg> HOVLEM</b><span>製造業產品案例</span><small>DEMO　/　虛構資料</small></div></header>
 <main class="wrap">
 <div class="intro"><div><h1>從圖面改版到訂單覆核</h1><p>同一款零件，工廠在哪一步需要停下來確認？選一項工作，再切換情境看判斷如何改變。</p></div>
-<button id="save">下載核對紀錄 ↓</button></div>
+<div class="sharing">
+<div class="tools"><button id="share" type="button" aria-describedby="notice">複製情境連結</button><button id="save">下載核對紀錄 ↓</button></div>
+<p id="notice">連結只分享預設情境，不含自填量測或查詢。</p>
+<p id="feedback" role="status"></p>
+<input id="permalink" type="text" readonly hidden aria-label="預設情境公開連結">
+</div></div>
 <noscript>需要啟用 JavaScript 才能操作。這份示範不需連線。</noscript>
 <nav aria-label="四個工作流程">
 <button data-page="0" aria-pressed="true"><i>01</i>圖面與估價</button>
@@ -82,6 +87,9 @@
 <div class="action"><b>下一步</b><p id="action"></p></div>
 </div></div>
 </section>
+<div class="more" role="navigation" aria-label="其他案例"><b>接著試試</b>
+<a href="../demo/index.html">訂單實作 · 覆核與扣庫 →</a>
+<a href="../case/index.html">外貿報價 · 規格變更 →</a></div>
 <section id="notes"><h2>產品設計與驗收</h2>
 <div class="notes">
 <article><b>現場要問什麼</b><p id="research"></p></article>

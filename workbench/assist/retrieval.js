@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
+// The static walkthrough only exposes deterministic retrieval. Model calls stay on the local server.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports=factory(require('./model.js').plan);
+  else root.HovlemSearch=Object.freeze(factory(null));
+})(globalThis,function (plan) {
 'use strict';
-const {plan}=require('./model.js');
 
 const stop=new Set(('a an and for the before of to it how when what why where which can could does '+
   'must should is are do we my our in on if please tell me about with by from be need i this that '+
@@ -124,7 +128,7 @@ async function answer({question,documents,useOllama=false}={}) {
   }
   if(!citations.length)return none();
   let mode='extractive';
-  if(useOllama===true){
+  if(useOllama===true && plan){
     const records=citations.map((c,i)=>({key:'S'+(i+1),passage:c.excerpt}));
     try{
       const order=await plan(
@@ -140,4 +144,5 @@ async function answer({question,documents,useOllama=false}={}) {
   const text=citations.map((c,i)=>'['+(i+1)+'] '+c.excerpt).join('\n');
   return {answer:text,citations,mode,warnings};
 }
-module.exports={answer};
+return {answer};
+});

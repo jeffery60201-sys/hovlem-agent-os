@@ -61,9 +61,62 @@
     byId('review').textContent = !best ? '目前無法覆核' : s.reviewed ? '已核對試算，待工廠確認' : '標記試算已核對';
   }
 
+  const names = Array.from(phases,button=>button.dataset.phase);
+  const days = Array.from(windows,button=>Number(button.dataset.days));
+  function preset() {
+    return '#'+(names.indexOf(state.phase)+1)+'-'+(days.indexOf(state.deadline)+1);
+  }
+  function restore(initial) {
+    const hash=globalThis.location?.hash||'';
+    // Native section anchors keep their previous selection when using Back or Forward.
+    const section=/^#(top|demo|products|pilot)$/.test(hash);
+    const parts=/^#([1-4])-([1-3])$/.exec(section ? globalThis.history?.state?.preset||preset() : hash);
+    if(parts) {
+      const phase=names[Number(parts[1])-1],deadline=days[Number(parts[2])-1];
+      if(section&&!initial&&phase===state.phase&&deadline===state.deadline)return;
+      state=start(phase,deadline);
+    } else state=start();
+    clearShare();
+    render(state);
+    if(initial&&parts&&!section)byId('demo').scrollIntoView?.();
+  }
+  // Use a fixed public origin and two allowlisted indexes, including for file:// demos.
+  const field=document.getElementById('permalink'),feedback=document.getElementById('feedback');
+  let shareAttempt=0;
+  function clearShare(){
+    shareAttempt++;
+    field.hidden=true;
+    field.value='';
+    feedback.textContent='';
+  }
+  document.getElementById('share').addEventListener('click',async()=>{
+    clearShare();
+    const attempt=shareAttempt;
+    const url='https://jeffery60201-sys.github.io/hovlem-agent-os/case/'+preset();
+    try {
+      await navigator.clipboard.writeText(url);
+      if(attempt===shareAttempt)feedback.textContent='已複製預設情境連結。';
+    } catch {
+      if(attempt!==shareAttempt)return;
+      feedback.textContent='請手動複製下方連結。';
+      field.value=url;
+      field.hidden=false;
+      field.focus();
+      field.select();
+    }
+  });
+
   function dispatch(type,value) {
+    const previous=preset();
     state = step(state,{ type, value });
     render(state);
+    if(type==='review')return;
+    clearShare();
+    if(!globalThis.location||location.hash===preset())return;
+    try {
+      if(/^#(top|demo|products|pilot)$/.test(location.hash))history.replaceState({preset:previous},'');
+      history.pushState(null,'',preset());
+    } catch {location.hash=preset();}
   }
   for (const b of phases) b.addEventListener('click', () => {
     if (state.phase !== b.dataset.phase) dispatch('phase',b.dataset.phase);
@@ -73,5 +126,6 @@
   });
   byId('reset').addEventListener('click',()=>dispatch('reset'));
   byId('review').addEventListener('click',()=>dispatch('review'));
-  render(state);
+  globalThis.addEventListener?.('hashchange',()=>restore(false));
+  restore(true);
 })();

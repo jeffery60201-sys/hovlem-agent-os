@@ -10,7 +10,7 @@
   const actionNames = {'create-order':'提交訂單','sync-erp':'送入 ERP','switch-demo':'切換角色',approve:'核准',reject:'退回',login:'登入',register:'建立企業','add-user':'建立帳號','add-document':'新增文件',demo:'建立示範'};
   const usd = n=>'US$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const values = form=>Object.fromEntries(new FormData(form));
-  let state, busy=false;
+  let state, busy=false, orderDirty=false;
   function tell(v='',error=false){
     text('message',v);el('message').hidden=!v;el('message').dataset.error=String(error);
   }
@@ -148,17 +148,20 @@
       if(key!=='sku'){input.type='number';input.min=input.step=key==='qty'?'1':'0.01';input.max='1000000';} else input.maxLength=40;
       input.value=item[key]??'';n.append(input);
     }
-    const del=button('×',()=>{n.remove();recalc();});del.setAttribute('aria-label','刪除此行');
+    const del=button('×',()=>{n.remove();orderDirty=true;recalc();});del.setAttribute('aria-label','刪除此行');
     n.append(del);el('items').append(n);
   }
   function blankOrder(){
+    orderDirty=false;
     el('submitOrder').reset();el('purchaseFile').value='';el('items').replaceChildren();line();recalc();
     text('raw','請載入一份文件，或直接在明細中輸入。');text('method','');text('warnings','');
   }
-  function applyPO(x){
+  function applyPO(x,filename=''){
+    if(orderDirty&&!window.confirm('目前有尚未送審的訂單內容，要用新文件取代嗎？'))return;
+    orderDirty=Boolean(filename);
     el('items').replaceChildren();el('po').value=x.poNumber||'';el('declared').value=x.total??'';
     if(x.items.length)x.items.forEach(line);else line();
-    text('raw',x.text);text('method','辨識方式　'+x.method);text('warnings',x.warnings.join(' '));recalc();
+    text('raw',x.text);text('method',(filename?filename+'　·　':'')+'辨識方式　'+x.method);text('warnings',x.warnings.join(' '));recalc();
     tell('請核對原始文件，送審前可直接修改明細。');
   }
   async function parse(file,ext){
@@ -166,7 +169,6 @@
     return api('extract',file,ext);
   }
   async function sample(ext){
-    blankOrder();
     const res=await fetch('/sample-po.'+ext);
     if(!res.ok)throw new Error('找不到範例文件');
     applyPO(await parse(await res.blob(),ext));
@@ -175,10 +177,11 @@
   on('samplePdf','click',()=>sample('pdf'));
   on('purchaseFile','change',async()=>{
     const f=el('purchaseFile').files[0];if(!f)return;
-    blankOrder();applyPO(await parse(f,f.name.split('.').pop().toLowerCase()));
+    el('purchaseFile').value='';
+    applyPO(await parse(f,f.name.split('.').pop().toLowerCase()),f.name);
   });
-  el('submitOrder').addEventListener('input',e=>{if(e.target!==el('confirmed'))recalc();});
-  on('add','click',()=>{line();recalc();});
+  el('submitOrder').addEventListener('input',e=>{orderDirty=true;if(e.target!==el('confirmed'))recalc();});
+  on('add','click',()=>{line();orderDirty=true;recalc();});
   on('submitOrder','submit',async()=>{
     if(!el('confirmed').checked) throw new Error('請先核對原單');
     const payload={poNumber:el('po').value,items:lines(),currency:'USD',declaredTotal:el('declared').value};
@@ -186,8 +189,9 @@
   });
   on('sopFile','change',async()=>{
     const f=el('sopFile').files[0];if(!f)return;
-    el('docText').value='';el('docTitle').value='';
+    el('sopFile').value='';
     const doc=await parse(f,f.name.split('.').pop().toLowerCase());
+    if((el('docText').value||el('docTitle').value)&&!window.confirm('要用新文件取代尚未儲存的 SOP 名稱及內文嗎？'))return;
     el('docText').value=doc.text;el('docTitle').value=f.name.slice(0,120);
     tell('已讀取文件。請核對文字後再儲存。');
   });

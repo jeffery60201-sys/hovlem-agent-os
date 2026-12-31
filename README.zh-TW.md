@@ -2,9 +2,17 @@
 
 # HOVLEM Agent OS · 外貿與製造業工作流程
 
-**[工作台操作說明](workbench/README.md)** · [下載完整專案](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip) · [線上工業案例](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [線上報價案例](https://jeffery60201-sys.github.io/hovlem-agent-os/case/) · [English](README.md)
+**[免安裝試用訂單覆核](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)** · [工業案例](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [報價改版](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [本機工作台](workbench/README.md) · [English](README.md)
 
-## 用一張採購單試五個功能
+## 總數都是 500 件，為什麼不能接單？
+
+買家要 300 件 P-20、200 件 P-21。工廠把 20 件填錯料號，總件數不變，金額卻差 US$6。[打開範例單](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)，先按「試著送審」，再套用原單數量。切換覆核人、核准、傳送後，重送一次，確認庫存只扣一次。
+
+瀏覽器版使用預填資料與模擬角色，不需要帳號。可核對 SOP 出處、試算歷史價及下載操作紀錄。[查看驗收方式](demo/README.md) 或試試 [尺寸超差](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#2-2)。
+
+## 在本機用一張 PDF 試五個功能
+
+[下載完整專案](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip) · [操作與限制](workbench/README.md)
 
 完整工作台需要 Node.js 24 以上版本。解壓後在 Windows 雙擊 **Start-HOVLEM.cmd**，或從專案根目錄執行 `node workbench/server.js`，再開啟終端機顯示的網址。選「用範例訂單開始」，不需要註冊或付費 API。
 

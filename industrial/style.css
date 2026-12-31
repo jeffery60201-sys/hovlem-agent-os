@@ -73,6 +73,26 @@ input{background:white;color:var(--ink);border:1px solid #aebfc9;border-radius:6
 .notes article{border-top:2px solid #a9beca;padding:14px 0 0}
 .notes p{margin-top:6px;font-size:.94rem}
 footer{padding:20px 0 36px;border-top:1px solid var(--rule);font-size:.83rem}
+.sharing{text-align:right;flex-shrink:0}
+.tools,.more{display:flex;align-items:center;flex-wrap:wrap}
+.tools{justify-content:flex-end;gap:8px}
+.tools button{min-height:44px}
+#share{background:var(--ink);color:white;padding:10px 14px;border-radius:7px}
+#share:hover{background:var(--muted)}
+.sharing p{font-size:.8rem;line-height:1.5}
+.sharing #notice{margin-top:5px;color:var(--muted)}
+#feedback{font-weight:650}
+#permalink{margin-top:5px;width:100%;min-width:0;padding:9px;border-radius:6px;font-size:16px;border:1px solid var(--muted);color:var(--ink);background:white}
+.more{gap:8px 28px;margin-top:18px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:.87rem}
+.more a{font-size:.9rem;font-weight:650;color:var(--ink);text-underline-offset:.25em;padding:10px 0}
+@media(max-width:690px){
+ .sharing{width:100%;text-align:left}
+ .tools{justify-content:flex-start}
+ .tools button,#share{font-size:.85rem;padding:8px 10px}
+ .more{display:grid;gap:0}
+}
+@media print{.sharing,.more{display:none}}
+.more a:focus-visible{outline:3px solid #e5793a;outline-offset:3px}
 @media(max-width:960px){
  .desk{grid-template-columns:1fr}.left{width:100%;max-width:550px;margin:auto}.right{min-width:0}
  nav button{font-size:.94rem;gap:6px}.intro{align-items:start}.notes{gap:14px}

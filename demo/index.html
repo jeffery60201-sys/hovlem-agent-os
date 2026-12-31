@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>500 件都對，為什麼不能接單？｜HOVLEM</title>
+<meta name="description" content="比對兩筆料號、查詢規範、核對歷史價，輪流扮演業務和覆核人員，最後檢查模擬 ERP 的庫存。">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="../index.html" aria-label="HOVLEM 外貿工具首頁"><svg viewBox="0 0 38 34" width="29" height="26" aria-hidden="true"><path fill="#ff805b" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg> HOVLEM</a>
+  <nav aria-label="其他專案"><a href="../industrial/index.html">工業案例</a><a href="../case/index.html">報價改版</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/demo">原始碼 ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="kicker"><i></i> ORDER REVIEW <span>/</span> 虛構訂單體驗</div>
+      <h1>總數都是 500 件，為什麼不能接單？</h1>
+      <p>工廠把兩個料號的數量填錯了。找出價差，再讓另一位同事核對後送進模擬 ERP。</p>
+    </div>
+    <button class="quiet" id="reset">↻　重新開始</button>
+  </div>
+  <noscript>請開啟 JavaScript 操作示範。</noscript>
+  <ol class="stages" aria-label="訂單進度">
+    <li><b>1</b>核對明細</li><li><b>2</b>同事覆核</li><li><b>3</b>傳送 ERP</li><li><b>4</b>核對庫存</li>
+  </ol>
+  <div class="desk">
+    <section class="paper" aria-labelledby="po">
+      <div class="paper-head"><span>買家原單　/　摘要</span><a href="../workbench/ocr/sample-po.pdf" target="_blank" rel="noopener">原始 PDF ↗</a></div>
+      <div class="doc-title"><div><small>PURCHASE ORDER</small><h2 id="po">PO-782</h2></div><div class="barcode" aria-hidden="true"></div></div>
+      <table aria-label="原訂單明細，以美元計">
+        <thead><tr><th>料號</th><th>件數</th><th>單價</th><th>小計</th></tr></thead>
+        <tbody><tr><th>P-20</th><td>300</td><td>5.20</td><td>1,560.00</td></tr><tr><th>P-21</th><td>200</td><td>4.90</td><td>980.00</td></tr></tbody>
+      </table>
+      <div class="totals"><strong>500 件</strong><b>US$2,540.00</b></div>
+      <div class="source-note"><b>原單核對</b><p>原單已預填。右側練習資料刻意把 P-20 多填 20 件、P-21 少填 20 件。兩者單價相差 US$0.30。</p></div>
+    </section>
+    <section class="work" aria-labelledby="work-title">
+      <div class="work-title"><h2 id="work-title">接單草稿</h2><span class="actor" id="actor">Jamie · 業務</span></div>
+      <div id="editor">
+        <table aria-label="接單數量與差異"><thead><tr><th>料號</th><th>登錄件數</th><th>差異</th><th>小計 USD</th></tr></thead>
+        <tbody>
+          <tr><th><label for="p20">P-20</label></th><td><input id="p20" type="text" inputmode="numeric" maxlength="7" autocomplete="off" aria-label="P-20 登錄件數"></td><td id="d20"></td><td id="a20"></td></tr>
+          <tr><th><label for="p21">P-21</label></th><td><input id="p21" type="text" inputmode="numeric" maxlength="7" autocomplete="off" aria-label="P-21 登錄件數"></td><td id="d21"></td><td id="a21"></td></tr>
+        </tbody></table>
+        <div class="totals"><strong id="qty"></strong><b id="total"></b></div>
+      </div>
+      <div id="ledger" hidden>
+        <table aria-label="模擬 ERP 庫存變化"><thead><tr><th>料號</th><th>原庫存</th><th>扣除</th><th>現庫存</th></tr></thead>
+        <tbody><tr><th>P-20</th><td>1,000</td><td>−300</td><td id="s20"></td></tr>
+        <tr><th>P-21</th><td>800</td><td>−200</td><td id="s21"></td></tr></tbody></table>
+        <p id="repeat-note">再送一次相同的訂單，看看庫存會不會繼續減少。</p>
+      </div>
+      <div class="callout" id="feedback" role="status" aria-live="polite" aria-atomic="true">
+        <b id="result"></b><p id="hint"></p>
+      </div>
+      <div class="actions"><button id="secondary" class="quiet" hidden></button><button id="primary" disabled>載入示範</button></div>
+    </section>
+  </div>
+  <div class="tools-head"><h2>查核工具</h2><button id="save" class="text-btn">下載覆核紀錄 ↓</button></div>
+  <div class="tools">
+    <section class="tool">
+      <div class="tool-header"><span>01</span><h3>查作業規範</h3></div>
+      <p>從範例文件找原文和行號，查不到就保留問題。</p>
+      <div class="inline"><input type="search" maxlength="150" id="question" aria-label="查詢範例文件" value="重複 PO"><button id="search">查詢</button></div>
+      <div class="choices"><button data-question="重複 PO">重複訂單</button><button data-question="P-20 B 版孔徑">B 版孔徑</button><button data-question="P-20 A 版孔徑">試查舊版</button></div>
+      <div class="finding" role="status"><b id="citation"></b><p id="excerpt"></p></div>
+    </section>
+    <section class="tool">
+      <div class="tool-header"><span>02</span><h3>試算追加訂單</h3></div>
+      <p>P-20 同規格歷史價。試算不會更動 PO-782。</p>
+      <div class="inline"><label for="ask">件數</label><input id="ask" type="text" inputmode="numeric" maxlength="7" value="400">
+      <select id="rev" aria-label="試算圖面版次"><option value="B" selected>B 版</option><option value="A">A 版</option></select></div>
+      <div class="choices"><button data-ask="300">300 件</button><button data-ask="400">400 件</button><button data-ask="501">超出級距</button></div>
+      <div class="finding" role="status"><b id="estimate"></b><p id="basis"></p></div>
+    </section>
+    <section class="tool history">
+      <div class="tool-header"><span>03</span><h3>操作紀錄</h3></div>
+      <p>只保留本頁操作，重新整理即清除。</p>
+      <ol id="log" reversed></ol>
+    </section>
+  </div>
+  <aside><div><h2>想用 PDF 實測辨識？</h2><p>此頁使用預填樣本、瀏覽器檢索和模擬角色。完整工作台支援本機 OCR、獨立帳號、SQLite 與模擬 ERP API。</p></div>
+  <a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/workbench">本機版操作說明 ↗</a></aside>
+  <footer>HOVLEM　/　PO-782　·　僅供教學，不傳送訂單，不連接真實庫存。</footer>
+</main>
+<script src="../workbench/assist/seeds.js"></script>
+<script src="../workbench/assist/retrieval.js"></script>
+<script src="flow.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+(function () {
 'use strict';
 
 // Deliberately synthetic fixtures. The server chooses which tenant receives a copy.
@@ -22,4 +23,6 @@ const history = [
   { ...sampleRequest, id:'Q-220', sku:'P-21', revision:'A', hole:8, qty:200, price:4.90 }
 ];
 
-module.exports = { documents, history, sampleRequest };
+if (typeof module === 'object' && module.exports) module.exports = { documents, history, sampleRequest };
+else globalThis.HovlemDocuments = Object.freeze(documents.map(doc => Object.freeze(doc)));
+})();

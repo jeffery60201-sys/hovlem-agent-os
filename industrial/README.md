@@ -6,6 +6,8 @@ A buyer keeps the same part number and changes the center hole. Can estimating r
 
 ![P-20 plate with a larger bore and tighter tolerance in revision B](revisions.svg)
 
+Try [a failed inspection](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#2-2) or [swapped order quantities](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#3-2). **複製情境連結** copies the public URL for the last preset. Custom readings and search terms stay out of the link. The downloaded review note includes your current entries.
+
 Download the repository, extract it and open [industrial/index.html](index.html). The Traditional Chinese demo runs offline. Each tab has three scenarios and a downloadable review note. All data is fictional. The two 500-unit requests illustrate separate transactions.
 
 | Work area | Try this | Expected result |

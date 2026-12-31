@@ -21,6 +21,15 @@ test('extract order lines, unit prices and total without reading a user path', a
   assert.deepEqual(result.items,expected);
   assert.deepEqual(result.warnings,[]);
 });
+test('a PO label preserves the canonical number, even with repeated page headers', () => {
+  for(const label of ['PO: PO-782', 'po# po-782', 'PO: 782', 'PO#782']) {
+    const result = parse(text.replace('PO-782', label) + '\nPO-782');
+    assert.equal(result.poNumber, 'PO-782');
+    assert.deepEqual(result.warnings, []);
+  }
+  assert.equal(parse('PO: PO-782\nPO# PO-783').poNumber, null);
+  assert.equal(parse('PO-PO-782').poNumber, 'PO-PO-782');
+});
 test('normalize case and thousands separators, keep the original text', () => {
   const variant = text.replace('2540.00','2,540.00').replace('1560.00','$1,560.00').toLowerCase();
   const result = parse(variant);

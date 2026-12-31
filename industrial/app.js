@@ -69,6 +69,7 @@
   }
   function active(list,n){list.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));}
   function show(p,s){
+    clearShare();
     page=p;scene=s;const data=pages[p];description=data.labels[s];
     active(tabs,p);active(choices,s);choices.forEach((b,i)=>{b.textContent=data.labels[i];});
     for(const k of ['role','title','research','test','future'])set(k,data[k]);
@@ -85,12 +86,51 @@
     details(out);
   }
   function query(){
+    clearShare();
     active(choices,-1);description=by('query').value.trim().slice(0,160);
     details(APIs[3].search(description));
   }
-  tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i,i===3?0:1)));
-  choices.forEach((b,i)=>b.addEventListener('click',()=>show(page,i)));
+  function preset(){return '#'+(page+1)+'-'+(scene+1);}
+  function restore(){
+    const parts=/^#([1-4])-([1-3])$/.exec(globalThis.location?.hash||'');
+    if(parts)show(Number(parts[1])-1,Number(parts[2])-1);
+    else show(0,1);
+  }
+  function choose(p,s){
+    show(p,s);
+    if(!globalThis.location||location.hash===preset())return;
+    try {history.pushState(null,'',preset());}
+    catch {location.hash=preset();}
+  }
+  // Use a fixed public origin and two allowlisted indexes, including for file:// demos.
+  const field=document.getElementById('permalink'),feedback=document.getElementById('feedback');
+  let shareAttempt=0;
+  function clearShare(){
+    shareAttempt++;
+    field.hidden=true;
+    field.value='';
+    feedback.textContent='';
+  }
+  document.getElementById('share').addEventListener('click',async()=>{
+    clearShare();
+    const attempt=shareAttempt;
+    const url='https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/'+preset();
+    try {
+      await navigator.clipboard.writeText(url);
+      if(attempt===shareAttempt)feedback.textContent='已複製預設情境連結。';
+    } catch {
+      if(attempt!==shareAttempt)return;
+      feedback.textContent='請手動複製下方連結。';
+      field.value=url;
+      field.hidden=false;
+      field.focus();
+      field.select();
+    }
+  });
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i,i===3?0:1)));
+  choices.forEach((b,i)=>b.addEventListener('click',()=>choose(page,i)));
   inputs.forEach(x=>x.addEventListener('input',()=>{
+    clearShare();
     active(choices,-1);description='自訂量測';details(APIs[1].evaluate(inputs.map(y=>y.value)));
   }));
   by('lookup').addEventListener('click',query);
@@ -105,5 +145,6 @@
     link.download='HOVLEM-review-0'+(page+1)+'.txt';
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
   });
-  show(0,1);
+  globalThis.addEventListener?.('hashchange',restore);
+  restore();
 })();

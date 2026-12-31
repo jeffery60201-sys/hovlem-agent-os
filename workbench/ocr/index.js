@@ -28,8 +28,10 @@ function parse(text, method = 'text') {
   for (const raw of lines) {
     if (raw.length > 1500) throw Error('訂單單行過長。');
     const line = raw.trim().normalize('NFKC').replace(/[–—−]/g, '-').replace(/\s+/g, ' ');
-    for (const m of line.matchAll(/\bPO\s*[-#:]\s*([A-Z0-9][A-Z0-9./_-]{0,39})(?![A-Z0-9./_-])/gi)) {
-      ids.add('PO-' + m[1].toUpperCase());
+    for (const m of line.matchAll(/\bPO\s*([-#:])\s*([A-Z0-9][A-Z0-9./_-]{0,39})(?![A-Z0-9./_-])/gi)) {
+      // A label such as "PO: PO-782" must not change the duplicate-order key.
+      const ref = m[2].toUpperCase();
+      ids.add(m[1] !== '-' && ref.startsWith('PO-') ? ref : 'PO-' + ref);
     }
     const total = totalLine.exec(line);
     if (total) { totals.push(cents(total[1])); continue; }

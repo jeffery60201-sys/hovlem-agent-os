@@ -2,11 +2,15 @@
 
 # HOVLEM Agent OS
 
-**[Launch the local workbench](workbench/README.md#english)** · [繁體中文](README.zh-TW.md) · [Try manufacturing cases](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [Try a quote revision](https://jeffery60201-sys.github.io/hovlem-agent-os/case/)
+**[Try the order review in your browser](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)** · [繁體中文](README.zh-TW.md) · [Factory checks](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [Quote revision](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [Local workbench](workbench/README.md#english)
 
-I build tools for the handoffs between product development, sourcing and operations. The quickest way to explore this project is to follow one fictional purchase order through two people and a simulated ERP.
+## Can you catch a $6 mistake in a 500-piece order?
 
-## Try PO-782
+The buyer ordered 300 parts at $5.20 and 200 at $4.90. A draft puts 20 pieces on the wrong line. The count still matches, but the cost changes. [Open PO-782](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/) and try submitting it. Correct the mix, switch reviewers and send the order twice. Inventory should change only once.
+
+The browser exercise uses fictional data, prefilled lines, local SOP retrieval and simulated roles. No sign-in or installation is needed. [See the acceptance checks](demo/README.md) or open a [dimension outside tolerance](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#2-2).
+
+## Run the local workbench with PDF recognition
 
 [Download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and use Node.js 24 or later. Run **Start-HOVLEM.cmd** on Windows or run the following from the project root.
 

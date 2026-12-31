@@ -8,6 +8,8 @@ I used my experience coordinating U.S. seasonal products to design a small revie
 
 ## Try it in a minute
 
+Compare [one revised quote](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) with [all three](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#4-3) at the same 50-day deadline. **複製情境連結** shares only the selected scenario and deadline. The recipient starts with a fresh review.
+
 Download and extract the full repository, then open [case/index.html](index.html) in a browser. The interface is in Traditional Chinese. Choose the four numbered scenarios in order. No credentials or external services are required.
 
 | Scenario | Expected result |

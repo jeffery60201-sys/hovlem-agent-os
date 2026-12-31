@@ -6,6 +6,8 @@
 
 ![P-20 的 A、B 版通孔與公差變更示意](revisions.svg)
 
+直接試 [尺寸超差](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#2-2) 或 [料號數量錯置](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/#3-2)。按「複製情境連結」可分享最近選取的預設情境。自填量測與查詢只會留在畫面和下載的核對紀錄中，分享紀錄前請先檢查內容。
+
 **操作方式**　下載並解壓完整專案，用瀏覽器開啟 [industrial/index.html](index.html)。每個分頁都可切換三個情境、下載核對紀錄。品檢可直接修改讀值，作業規範可輸入關鍵字。各頁獨立，未串接任何真實圖面、模型或 ERP。
 
 ## 一分鐘內可重現的四個問題

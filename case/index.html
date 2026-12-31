@@ -41,7 +41,12 @@
  </figure>
 </section>
 <section id="demo">
- <div class="section-title"><h2>供應商比價</h2><button id="reset" class="reset" type="button">重設範例 ↺</button></div>
+ <div class="section-title"><h2>供應商比價</h2>
+ <div class="sharing"><div class="tools"><button id="share" type="button" aria-describedby="notice">複製情境連結</button><button id="reset" class="reset" type="button">重設範例 ↺</button></div>
+ <p id="notice">連結只分享情境與期限，不含覆核狀態。</p>
+ <p id="feedback" role="status"></p>
+ <input id="permalink" type="text" readonly hidden aria-label="預設情境公開連結">
+ </div></div>
  <p class="hint">依序切換四個情境，觀察只有一家工廠更新報價時會怎麼處理。再試著把到貨期限改成 50 天或 33 天。</p>
  <noscript>請啟用 JavaScript 操作示範。A 版 45 天選 Cedar，B 版未回價時需重新詢價。</noscript>
  <div class="desk">
@@ -68,6 +73,9 @@
   </div>
  </div>
 </section>
+<div class="more" role="navigation" aria-label="其他案例"><b>接著試試</b>
+<a href="../demo/index.html">訂單實作 · 覆核與扣庫 →</a>
+<a href="../industrial/index.html">工業案例 · 圖面與品檢 →</a></div>
 <section id="products">
  <div class="kicker">02 &nbsp; / &nbsp; PRODUCT SCOPE</div>
  <h2>從規格變更到回款，誰做決定？</h2>
@@ -77,7 +85,7 @@
  <p class="detail">試用頁可匯出詢價表和 Windows 草稿。正式回件需使用對應版本的工廠詢價表。</p><a href="https://www.hovlem.com/#studio">查看 Studio 產品頁 ↗</a></div></article>
  <article><div><span>02　商機與成本</span><h3>HOVLEM Agent OS</h3><small>公開原始碼與離線工具</small></div>
  <div><p>業務從商機開啟比價，採購先看能否準時，再比較總支出。上方沿用公開計算引擎，另加版本檢核與人工覆核，獨立於正式工作台。</p>
- <p class="detail">公開版會整理 AI 審查提示，沒有內建模型呼叫。此示範的英文草稿由範本組成。</p><a href="https://github.com/jeffery60201-sys/hovlem-agent-os">查看公開程式與測試 ↗</a></div></article>
+ <p class="detail">此示範用範本產生英文草稿。另有可在本機執行的訂單工作台，支援文件辨識、雙人覆核與選配本機模型。</p><a href="https://github.com/jeffery60201-sys/hovlem-agent-os">查看公開程式與測試 ↗</a></div></article>
  <article><div><span>03　跨部門交接</span><h3>HOVLEM 外貿 AI 團隊</h3><small>私有本機工作台</small></div>
  <div><p>市場選品 → 建立款號 → 工廠詢價與打樣 → 買家開發 → 核准報價 → 核對採購單 → 分批驗貨與出貨 → 開票及回款。</p>
  <p class="detail">模型可協助拆解目標和草擬文字。金額與數量由規則檢核，報價核准與訂單確認由人負責。</p>

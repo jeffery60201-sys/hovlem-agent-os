@@ -8,6 +8,8 @@
 
 ## 60 秒操作
 
+先把交期固定在 50 天，對照 [一家回價](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) 和 [全部回價](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#4-3)。按「複製情境連結」分享情境與到貨期限。對方開啟時需自行覆核。
+
 下載並解壓整個專案，保留原目錄。直接開啟 [case/index.html](index.html)，不用帳號、安裝套件或 API 金鑰。也能先從下面的判斷表看完整案例。
 
 | 買方條件 | 可比較的資料 | 畫面應顯示 |
