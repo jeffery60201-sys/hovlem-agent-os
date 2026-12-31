@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="260" viewBox="0 0 1120 260" role="img" aria-labelledby="name desc">
+  <title id="name">Trade &amp; manufacturing</title>
+  <desc id="desc">Product development and workflow automation. Original front and section views of a six-hole mounting flange, with matching projection lines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".55">
+      <stop stop-color="#0b394a"/><stop offset=".56" stop-color="#0b293f"/><stop offset="1" stop-color="#071f36"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M0 21V0H21" stroke="#5d96a8" stroke-opacity=".25" stroke-width=".9" fill="none"/>
+    </pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 7 7 0M6 8 8 6" stroke="#67b7bc" stroke-width="1"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="8.4" fill="#082138" stroke="#e7fbff" stroke-width="1.5"/>
+      <path d="M-12 0H12M0-12V12" fill="none" stroke="#7aaab9" stroke-width=".9"/>
+    </g>
+    <g id="top">
+      <path d="M966 46h33v12.6h-33zM966 75.4h33V109h-57V92.2h24z" fill="#15455a"/>
+
+      <path d="M966 46h33V109h-57V92.2h24zM966 58.6h33m-33 16.8h33" fill="none" stroke="#daf5fc" stroke-width="1.55"/>
+      <path d="M956 67h54" stroke="#86b1c3" stroke-width="1" stroke-dasharray="9 3 2 3"/>
+    </g>
+  </defs>
+  <rect width="1120" height="260" rx="15" fill="url(#bg)"/>
+  <path d="M617 1H1105Q1120 1 1120 15V245Q1120 259 1105 259H617Z" fill="url(#grid)"/>
+  <path d="M617 0v260" stroke="#3f758a" opacity=".6"/>
+  <path d="M617 47h9m-9 21h5m-5 21h5m-5 21h5m-5 20h11m-11 21h5m-5 21h5m-5 21h5m-5 21h9" stroke="#78aeba" stroke-width="1"/>
+  <g transform="translate(57 43)">
+    <path fill="#69e2c3" d="M6 0h10l-3 11h10l3-11h10l-7 31H19l3-12H12L9 31H-1z"/>
+    <path d="M57 15h52m5 0h7m5 0h16" fill="none" stroke="#5498a4" stroke-width="1.5"/>
+    <path d="M145 11h8v8h-8z" fill="#ff9860"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="54" y="142" font-size="48" font-weight="700" letter-spacing="-1.7" fill="#f3fbff">Trade &amp; manufacturing</text>
+    <text x="56" y="189" font-size="23" fill="#a9dcdf" xml:space="preserve">Product development  /  Workflow automation</text>
+  </g>
+  <g fill="none" stroke="#427e91" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M798 46H966M850 67H956M870 92.2H942M889 109H942M889 151H942M870 167.8H942M850 193H956M798 214H966"/>
+  </g>
+  <g transform="translate(790 130)">
+    <circle r="84" stroke="#d9f7fd" stroke-width="2" fill="#10374b"/>
+    <circle r="79.8" stroke="#6299a9" stroke-width="1.1" fill="none"/>
+    <circle r="63" fill="none" stroke="#89cbca" stroke-width="1.1" stroke-dasharray="15 4 2 4"/>
+    <circle r="37.8" fill="#15495b" stroke="#75e1c6" stroke-width="2"/>
+    <circle r="34" fill="none" stroke="#488491"/>
+    <circle r="21" fill="#082237" stroke="#ffad78" stroke-width="2.2"/>
+    <g fill="none" stroke="#73a7bb" stroke-width="1" stroke-dasharray="15 4 2 4">
+      <path d="M-101 0h202M0-99V99"/>
+    </g>
+    <use href="#bolt" y="-63"/><use href="#bolt" x="54.56" y="-31.5"/>
+    <use href="#bolt" x="54.56" y="31.5"/><use href="#bolt" y="63"/>
+    <use href="#bolt" x="-54.56" y="31.5"/><use href="#bolt" x="-54.56" y="-31.5"/>
+  </g>
+  <use href="#top"/>
+  <use href="#top" transform="translate(0 260) scale(1 -1)"/>
+  <path d="M967 47h31v10.6h-31zM967 76.4h31V108h-55V93.2h24zM967 213h31v-10.6h-31zM967 183.6h31V152h-55v14.8h24z" fill="url(#hatch)"/>
+  <path d="M942 109v42m57-42v42" stroke="#e0f6fc" stroke-width="1.5" fill="none"/>
+  <path d="M942 109h57m-57 42h57" stroke="#ffa875" stroke-width="2.1"/>
+  <path d="M916 130h103" stroke="#97c0cb" stroke-dasharray="15 4 2 4"/>
+  <g stroke="#98c3cf" stroke-width="1.15" fill="none">
+    <path d="M1007 46h48m-48 168h48m-7-167v166M942 86V24m57 16V24m-56 6h55"/>
+  </g>
+  <path d="m1048 46 3 10h-6zm0 168-3-10h6zM942 30l9-3v6zm57 0-9-3v6z" fill="#acd6dd"/>
+  <path d="M806 116l64-87h38" fill="none" stroke="#ffad78" stroke-width="1.4"/>
+  <circle r="2.8" cx="806" cy="116" fill="#ffad78"/>
+  <g font-family="Consolas, monospace" font-size="13" fill="#c8e4ed" text-anchor="middle">
+    <text x="970.5" y="22">27</text>
+    <text x="1070" y="135">Ø80</text>
+    <text x="890" y="22" fill="#ffb384">Ø20</text>
+    <text x="790" y="246" font-size="11.5" letter-spacing="2" fill="#83b7c6">FRONT</text>
+    <text x="970" y="246" font-size="11.5" letter-spacing="2" fill="#83b7c6">SECTION</text>
+  </g>
+</svg>

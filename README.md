@@ -1,4 +1,40 @@
+![HOVLEM Agent OS · From purchase order to inventory](art/workbench.svg)
+
 # HOVLEM Agent OS
+
+**[Launch the local workbench](workbench/README.md#english)** · [繁體中文](README.zh-TW.md) · [Try manufacturing cases](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [Try a quote revision](https://jeffery60201-sys.github.io/hovlem-agent-os/case/)
+
+I build tools for the handoffs between product development, sourcing and operations. The quickest way to explore this project is to follow one fictional purchase order through two people and a simulated ERP.
+
+## Try PO-782
+
+[Download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and use Node.js 24 or later. Run **Start-HOVLEM.cmd** on Windows or run the following from the project root.
+
+```sh
+node workbench/server.js
+```
+
+Open the printed local address. Choose **用範例訂單開始** to enter an isolated demo, then **辨識範例 PDF** for real OCR with a supported engine. The interface is in Traditional Chinese. The default text exercise needs no packages, cloud account or paid API.
+
+| Workflow | What you can verify |
+| --- | --- |
+| [Purchase order OCR](workbench/ocr/) | Extract two items from a [sample PDF](workbench/ocr/sample-po.pdf), reconcile the $2,540 total and correct the draft before review. |
+| [SOP retrieval](workbench/assist/) | Search uploaded text with BM25, review the original passage and line reference, and get an explicit no-evidence response. |
+| [Quote assistant](workbench/assist/quote.js) | A 400-piece estimate uses the 300 and 500 price breaks. A different revision triggers a request for new pricing. |
+| [Two-person review](workbench/core/) | Create separate companies, add members, reject self-approval and trace decisions in SQLite. |
+| [ERP HTTP API](workbench/core/erp.js) | Approved orders reduce stock once. A failed line rolls back the full transaction. |
+
+**Deployment boundary.** The server binds to loopback. Static demos run on GitHub Pages. The workbench requires a local Node process and uses a simulated ERP. Optional local Ollama ranks passages and follow-up questions. Prices come from deterministic calculations. Use synthetic data only.
+
+## Product case studies
+
+**[Manufacturing cases · Four decisions before release](industrial/README.md)** · [繁中操作與驗收](industrial/README.zh-TW.md)
+
+[![P-20 plate revision: a wider hole with a tighter tolerance](industrial/revisions.svg)](industrial/README.md)
+
+Review a drawing change, check inspection readings, reconcile an order and retrieve a current procedure. All four exercises use synthetic records and run locally.
+
+**[Product case · When a buyer changes the spec](case/README.md)** — Follow a 1,200-unit order through a revision. See why two older quotes drop out and how a five-day change affects the decision. [繁中案例](case/README.zh-TW.md)
 
 [**Open the BD desk**](https://jeffery60201-sys.github.io/hovlem-agent-os/#bd) · [Compare quotes](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [Download the offline HTML](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.2.0/HOVLEM-Agent-OS.html) · [v0.2.0 release notes](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/tag/v0.2.0)
 
@@ -57,7 +93,7 @@ The minimum at Pine Studio raises the order value by $955 versus Cedar Works. If
 
 ## Quote CLI and offline build
 
-Use Node.js 20 or newer. No packages to install. From the repository root run
+Use Node.js 24 or newer for the complete test suite. No npm packages are required. From the repository root run
 
 ```sh
 node cli.js example.json

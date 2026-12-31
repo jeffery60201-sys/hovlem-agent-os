@@ -6,7 +6,7 @@ Do not include real quotes, contact information, customer names, secrets or scre
 
 ## Before a pull request
 
-1. Work on one change at a time. Use Node.js 20 or newer. There are no package dependencies.
+1. Work on one change at a time. Use Node.js 24 or newer. There are no package dependencies.
 2. Add regression tests alongside the affected module. Use `pipeline.js` for deal logic, `leads-csv.js` for buyer files and `engine.js` for quote calculations. Keep quote results consistent across the browser and CLI. Update English and Traditional Chinese together.
 3. Run `node --test` and `node bundle.js`. The generated file belongs in the ignored `dist/` directory.
 4. Open both `index.html` and the standalone build. Check the 45-, 50- and 33-day sample scenarios. Switch languages. Verify that a masked prompt does not include the product, original IDs or supplier names. Save a fictional project, reopen it and compare the results.

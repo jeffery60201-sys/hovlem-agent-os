@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="260" viewBox="0 0 1120 260" role="img" aria-labelledby="name desc">
+  <title id="name">HOVLEM Agent OS</title>
+  <desc id="desc">From purchase order to inventory. A checked order sheet is connected to a stack of cartons on a drafting grid.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".32">
+      <stop stop-color="#081e35"/><stop offset=".6" stop-color="#0b2d45"/><stop offset="1" stop-color="#094956"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="0">
+      <stop offset=".42" stop-color="#0b273e"/><stop offset=".68" stop-color="#0b273e" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="draft" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#8ac2cc" stroke-opacity=".18"/>
+      <circle r="1.05" fill="#9fcdd6" fill-opacity=".35"/>
+    </pattern>
+    <g id="carton" stroke-width="1.5" stroke-linejoin="round" stroke="#a0e7da">
+      <path fill="#1b5961" d="M-34 0 0 17v38l-34-17z"/>
+      <path fill="#103c50" d="M34 0 0 17v38l34-17z"/>
+      <path fill="#2b7376" d="M-34 0 0-17 34 0 0 17z"/>
+      <path fill="#83d5c1" stroke="none" d="M-20.5-6.75-13.5-10.25 20.5 6.75v11l-7 3.5v-11z"/>
+      <path d="m-26 18 15 7.5m-15-2.5 9 4.5" fill="none" stroke="#b3eee0" stroke-width="2.4"/>
+    </g>
+    <g id="cross" fill="none" stroke="#74c5c8" stroke-width="1.3">
+      <path d="M-7 0H7M0-7V7"/>
+    </g>
+  </defs>
+  <rect width="1120" height="260" rx="15" fill="url(#bg)"/>
+  <rect width="1120" height="260" rx="15" fill="url(#draft)"/>
+  <rect width="1120" height="260" rx="15" fill="url(#field)"/>
+  <g transform="translate(56 42)">
+    <path fill="#ff925b" d="M6 0h10l-3 11h10l3-11h10l-7 31H19l3-12H12L9 31H-1z"/>
+    <path d="M55 15h78" stroke="#427087" stroke-width="1.3"/>
+    <circle cx="137" cy="15" r="3.5" fill="#73debf"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="53" y="143" font-weight="700" font-size="54" letter-spacing="-1.6" fill="#f5fbff">HOVLEM Agent OS</text>
+    <text x="56" y="190" font-size="26" fill="#a6dedf">From purchase order to inventory</text>
+  </g>
+  <use href="#cross" x="624" y="48"/><use href="#cross" x="624" y="216"/>
+  <use href="#cross" x="1080" y="48"/><use href="#cross" x="1080" y="216"/>
+  <g stroke-linejoin="round">
+    <path d="M684 67h100v151H684z" fill="#0c3348" stroke="#3d8394" stroke-width="1.3"/>
+    <path d="M677 59h104v151H677z" fill="#17485e" stroke="#76b5c1" stroke-width="1.3"/>
+    <path d="M669 50h85l25 25v127H669z" fill="#ebf7f5" stroke="#f5ffff" stroke-width="2"/>
+    <path d="M754 50v25h25" stroke="#86b6c4" stroke-width="1.7" fill="#b7dacf"/>
+    <g stroke="#2b5263" stroke-width="3.5">
+      <path d="M683 71h32m-32 9h49"/>
+    </g>
+    <path d="M683 96h81v52h-81z" fill="#deefef" stroke="#719daa"/>
+    <path d="M683 96h81v12h-81z" fill="#277675"/>
+    <path d="M683 121h81m-81 13h81m-43-26v40m20-40v40" fill="none" stroke="#92b8bf"/>
+    <path d="M689 115h22m14 0h10m10 0h12m-68 13h15m21 0h10m10 0h12m-68 13h19m17 0h10m10 0h12" stroke="#365d70" stroke-width="2.2"/>
+    <path d="M683 166h34m-34 7h23" stroke="#80abba" stroke-width="2.5"/>
+    <circle cx="771" cy="177" r="29" fill="#0a3348" stroke="#0a3348" stroke-width="5"/>
+    <circle cx="771" cy="177" r="27" fill="#53d6b2"/>
+    <path d="m757 177 10 10 18-20" fill="none" stroke="#092f46" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M804 177h21q14 0 14-14v-38q0-14 14-14h39" stroke="#78d9c9" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <path d="m885 104 8 7-8 7" stroke="#ffa773" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="m878 167 88-44 89 44-89 45z" fill="#0d3648" stroke="#45808a" stroke-dasharray="4 5"/>
+  <path d="m878 173 88 45 89-45" stroke="#4e8e95" fill="none"/>
+  <use href="#carton" x="929" y="124"/><use href="#carton" x="1003" y="124"/>
+  <use href="#carton" x="966" y="144"/><use href="#carton" x="966" y="83"/>
+  <path d="m945.5 76.25 7-3.5 34 17v11l-7 3.5v-11z" fill="#ff9b60"/>
+  <path d="M908 80V60h28m63 0h26v20M903 208h-18v-15m144 15h18v-15" stroke="#80bec4" stroke-width="1.35" fill="none"/>
+</svg>

@@ -1,0 +1,7 @@
+HOVLEM FICTIONAL SAMPLE
+Purchase order PO-782
+SKU     Qty    Unit price    Amount
+P-20    300    5.20          1560.00
+P-21    200    4.90          980.00
+TOTAL USD 2540.00
+Training use only. No shipment or payment is authorized.

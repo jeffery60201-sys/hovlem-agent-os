@@ -1,4 +1,32 @@
-# HOVLEM Agent OS · 買家開發與供應商比價
+![HOVLEM Agent OS · 訂單到庫存](art/workbench.svg)
+
+# HOVLEM Agent OS · 外貿與製造業工作流程
+
+**[工作台操作說明](workbench/README.md)** · [下載完整專案](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip) · [線上工業案例](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [線上報價案例](https://jeffery60201-sys.github.io/hovlem-agent-os/case/) · [English](README.md)
+
+## 用一張採購單試五個功能
+
+完整工作台需要 Node.js 24 以上版本。解壓後在 Windows 雙擊 **Start-HOVLEM.cmd**，或從專案根目錄執行 `node workbench/server.js`，再開啟終端機顯示的網址。選「用範例訂單開始」，不需要註冊或付費 API。
+
+| 工作 | 可驗證的結果 |
+| --- | --- |
+| [訂單 OCR](workbench/ocr/) | 從範例 PDF 讀入兩筆料號與 US$2,540。確認原單金額與明細相符才能送審。 |
+| [SOP 文件檢索](workbench/assist/) | 查詢 P-20 B 版孔徑允收範圍，回到文件與行號。查無可用依據則提示補件。 |
+| [歷史報價助理](workbench/assist/quote.js) | 用同規格的數量級距估算 400 件參考價格。改版時先核對差異。 |
+| [企業與審核](workbench/core/) | 不同企業資料分開保存，建立人不能核准自己的訂單。 |
+| [模擬 ERP](workbench/core/erp.js) | 由另一位同事核准再送單。庫存只扣一次，任一料號不足則整筆回滾。 |
+
+公開網頁可直接操作下方案例。工作台在本機執行，支援選配 Ollama 排列文件摘錄及追問順序，金額依規則計算。ERP 只做本機模擬，請使用虛構資料。
+
+## 產品案例
+
+**[製造業產品案例｜圖面改版、尺寸品檢、訂單核對、作業規範查詢](industrial/README.zh-TW.md)** · [English](industrial/README.md)
+
+[![P-20 改版，孔徑加大，公差收緊](industrial/revisions.svg)](industrial/README.zh-TW.md)
+
+同一個料號，孔徑改了 2 mm，公差範圍縮小一半。試著決定哪些資料仍然可用，哪些步驟應該停下來重新確認。
+
+**[產品案例｜改了燈組，舊報價還能用嗎？](case/README.zh-TW.md)**　從一筆 1,200 盞提燈的詢價，看業務、採購如何核對不同版本、交期與最低訂量。[English](case/README.md)
 
 [**開啟 BD 工作台**](https://jeffery60201-sys.github.io/hovlem-agent-os/#bd) · [供應商比價](https://jeffery60201-sys.github.io/hovlem-agent-os/) · [下載單檔離線版](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/download/v0.2.0/HOVLEM-Agent-OS.html) · [v0.2.0 版本說明](https://github.com/jeffery60201-sys/hovlem-agent-os/releases/tag/v0.2.0)
 
@@ -51,7 +79,7 @@ JSON、CSV 和命令列產生的指令會保留原名。請將真實報價放在
 
 ## 比價命令列與離線打包
 
-安裝 Node.js 20 以上版本後，可在專案目錄執行下列命令，不需要安裝額外套件。
+安裝 Node.js 24 以上版本後，可在專案目錄執行下列命令，不需要安裝額外套件。
 
 ```sh
 node cli.js --lang zh example.json

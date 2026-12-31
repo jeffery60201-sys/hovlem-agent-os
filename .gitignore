@@ -18,6 +18,15 @@ data/
 exports/
 dist/
 node_modules/
+# Local workspaces and optional runtime data
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.gguf
+*.bak
+*.tmp
+.hovlem-workbench/
 .DS_Store
 Thumbs.db
 .vscode/

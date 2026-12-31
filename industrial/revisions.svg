@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="img" aria-labelledby="title desc">
+<title id="title">P-20 · Rev A and Rev B</title><desc id="desc">The plate stays 80 by 50 by 8 millimeters. The center hole changes from 10 plus or minus 0.10 to 12 plus or minus 0.05 millimeters.</desc>
+<defs>
+<pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 15V0H15" stroke="#26465c" stroke-width=".75" fill="none"/></pattern>
+<g id="plate">
+<rect width="304" height="190" fill="#22455e" stroke="#e5f5ff" stroke-width="1.8"/>
+<path d="M0 197v23m304-23v23M-7 0h-25m25 190h-25M0 211h128m48 0h128M-23 0v75m0 40v75" fill="none" stroke="#a4bdd1" stroke-width="1.3"/>
+<g font-size="15" text-anchor="middle" fill="#b5d2e6"><text x="152" y="216">80</text><text x="-23" y="100">50</text></g>
+</g>
+<g id="axes" stroke-dasharray="12 3 2 3" stroke="#bcdae9"><path d="M115 95h74M152 58v74"/></g>
+</defs>
+<rect width="960" height="346" fill="#112b40" rx="12"/><rect width="960" height="346" fill="url(#grid)" rx="12"/>
+<g font-family="monospace" fill="#f6f9fd">
+<text x="32" y="34" font-size="17" font-weight="bold">HOVLEM   /   P-20</text>
+<text x="928" y="34" font-size="16" text-anchor="end" fill="#a9c7da">6061-T6    ·    80 × 50 × 8 mm</text>
+<path d="M30 49H930" stroke="#486577"/>
+<g transform="translate(93 92)">
+<text y="-15" font-size="17" font-weight="bold">REV A</text><use href="#plate"/>
+<circle cx="152" cy="95" r="19" fill="#102b40" stroke="#ccdfec" stroke-width="2"/>
+<use href="#axes"/><path d="M165.4 81.6L196 51H321" fill="none" stroke="#cce5f3" stroke-width="1.5"/>
+<text x="198" y="42" font-size="18">Ø10 ±0.10</text>
+</g>
+<path d="M449 187h53l-11-11m11 11-11 11" stroke="#ffad7d" stroke-width="3" fill="none"/>
+<g transform="translate(561 92)">
+<text y="-15" font-size="17" font-weight="bold" fill="#ffbf93">REV B</text><use href="#plate"/>
+<circle cx="152" cy="95" r="22.8" fill="#102b40" stroke="#ffaf78" stroke-width="2"/>
+<circle cx="152" cy="95" r="19" fill="none" stroke="#c0d6e5" stroke-dasharray="3 3"/>
+<use href="#axes"/><path d="M168.12 78.88L196 51H321" fill="none" stroke="#ffb489" stroke-width="1.5"/>
+<text x="198" y="42" font-size="18" fill="#ffbf93">Ø12 ±0.05</text>
+</g>
+<text x="480" y="331" fill="#b3cddd" font-size="12" text-anchor="middle">ILLUSTRATIVE DIMENSIONS   /   TRAINING ONLY</text>
+</g></svg>

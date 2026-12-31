@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOVLEM · 訂單工作台</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 38 34" width="31" height="28" aria-hidden="true"><path fill="#fe7946" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM <span>Workbench</span></div>
+<div class="row" id="session" hidden><span id="identity"></span><button id="switch" hidden>切換</button><button id="logout">登出</button></div>
+</div></header>
+<main class="wrap">
+<noscript>請啟用 JavaScript。</noscript>
+<p id="message" role="status" aria-live="polite" hidden></p>
+<section id="login" class="intro">
+<div class="hero">
+<small>ORDER OPERATIONS　/　LOCAL DEMO</small>
+<h1>從買家訂單<br>到工廠備料</h1>
+<p>載入一份採購單，先核對文件、單價和數量，再換一位同事覆核。最後送進模擬 ERP，看兩種零件的庫存如何變動。</p>
+<button class="primary" id="demo">用範例訂單開始 →</button>
+<p class="hint">不需帳號或付費金鑰。示範資料獨立，登出後清除。</p>
+<div class="ticket"><div><small>PURCHASE ORDER</small><h2>PO-782</h2></div>
+<div class="part"><b>P-20</b><span>300 × $5.20</span><b>$1,560</b></div>
+<div class="part"><b>P-21</b><span>200 × $4.90</span><b>$980</b></div>
+<div class="total"><span>2 種料號 · 500 件</span><strong>US$2,540</strong></div></div>
+</div>
+<form class="panel credentials" id="signin">
+<small>TEAM ACCESS</small><h2>企業工作區</h2>
+<p>初次使用請填寫下列資料，按「建立企業」。管理員可新增業務與覆核人員。</p>
+<label>企業名稱<input name="company" required maxlength="60" autocomplete="organization"></label>
+<label>使用者名稱<input name="username" required maxlength="40" autocomplete="username"></label>
+<label>密碼<input name="password" type="password" minlength="10" maxlength="128" required autocomplete="current-password" placeholder="至少 10 個字元"></label>
+<div class="row"><button class="primary" value="login">登入</button><button value="register">建立企業</button></div>
+<p class="hint">資料僅存本機。此原型未加密資料庫，請使用虛構資料和專用測試密碼。</p>
+</form>
+</section>
+<section id="workspace" hidden>
+<nav aria-label="工作項目"><button data-tab="intake">01　訂單辨識</button><button data-tab="knowledge">02　SOP 查詢</button><button data-tab="pricing">03　報價助理</button><button data-tab="approval">04　覆核與 ERP</button><button data-tab="people">05　成員與紀錄</button></nav>
+<div class="tools"><span id="where"></span><label class="check"><input type="checkbox" id="model">使用本機 Ollama</label><span class="hint" id="modelInfo"></span></div>
+<section id="intake" class="view">
+<div class="head"><div><small>01 / DOCUMENT INTAKE</small><h1>核對採購單</h1></div><button id="example">載入文字範例</button></div>
+<div class="grid"><div class="panel">
+<h2>原始文件</h2><p>PDF 或圖片會在本機執行 OCR。範例採英文四欄格式，其他版面可能需要手動修正。</p>
+<div class="row"><button id="samplePdf">辨識範例 PDF</button><a href="/sample-po.pdf" download>下載範例</a></div>
+<label>匯入 PDF、PNG、JPEG 或 TXT<input type="file" id="purchaseFile" accept=".pdf,.jpg,.jpeg,.png,.txt"></label>
+<p class="hint">最多 5 MiB，PDF 限 3 頁，請使用去識別資料。</p>
+<pre id="raw">請載入一份文件，或直接在明細中輸入。</pre><p id="method" class="hint"></p><p id="warnings" class="warning"></p>
+</div>
+<form class="panel" id="submitOrder">
+<h2>送審明細</h2>
+<div class="duo"><label>PO 單號<input id="po" required maxlength="40" placeholder="PO-782"></label><label>原單總額 USD<input type="number" min="0.01" step="0.01" required id="declared" placeholder="2540.00"></label></div>
+<div class="line labels"><span>料號</span><span>件數</span><span>單價 USD</span><span></span></div>
+<div id="items"></div><button type="button" id="add">＋ 增加一行</button>
+<div class="total"><span>明細合計</span><strong id="sum"></strong></div><p id="delta" class="warning"></p>
+<label class="check"><input type="checkbox" required id="confirmed">已對照原單核實料號、單位、價格及數量</label>
+<button class="primary" id="submit">送另一人覆核 →</button>
+<p class="hint">只儲存已提交欄位，不儲存採購單原檔。送審不會扣庫。</p>
+</form></div></section>
+<section id="knowledge" class="view" hidden>
+<div class="head"><div><small>02 / EVIDENCE</small><h1>從作業文件找依據</h1></div></div>
+<div class="grid">
+<form class="panel" id="ask">
+<h2>查詢 SOP</h2>
+<label>資料來源<select id="source"><option value="example">範例文件</option><option value="own">我的企業文件</option></select></label>
+<div id="doclist" class="hint"></div>
+<label>問題<textarea id="question" required maxlength="500" rows="2">P-20 B 版孔徑的允收範圍？</textarea></label>
+<button class="primary">查詢及列出依據</button>
+<div id="answer" class="answer" aria-live="polite"></div>
+</form>
+<form class="panel" id="docForm">
+<h2>加入企業文件</h2><p>匯入後先檢查文字，也可以直接貼入作業規範。請只保留適用的版本。</p>
+<label>本機文件<input id="sopFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg"></label>
+<label>文件名稱及版次<input required maxlength="120" id="docTitle" placeholder="例如 QC-14 Rev B"></label>
+<label>內文<textarea required id="docText" rows="7" maxlength="100000"></textarea></label>
+<button>儲存至企業文件庫</button><p class="hint">同一企業成員都能查詢。原檔不會存入資料庫。</p>
+</form></div></section>
+<section id="pricing" class="view" hidden>
+<div class="head"><div><small>03 / QUOTE ASSIST</small><h1>根據歷史報價估算</h1></div><button id="resetQuote">還原範例</button></div>
+<div class="grid">
+<form class="panel" id="quoteForm">
+<h2>本次需求</h2><p>試把數量改為 400 件，再更改版次，觀察舊價是否仍可用。</p>
+<div class="duo">
+<label>料號<input name="sku" required maxlength="40"></label>
+<label>版次<input name="revision" required maxlength="16"></label>
+<label>材質<input name="material" required maxlength="80"></label>
+<label>數量<input name="qty" type="number" required min="1" max="1000000"></label>
+<label>孔徑 mm<input name="hole" type="number" required min="0.000001" step="0.000001"></label>
+<label>公差 ±mm<input name="tolerance" type="number" required min="0.000001" step="0.000001"></label></div>
+<button class="primary">比較歷史報價</button><div id="quoteResult" class="answer" aria-live="polite"></div>
+</form>
+<div class="panel"><h2>估價依據</h2><label>歷史資料<select id="historySource"><option value="example">虛構範例報價</option><option value="own">自行輸入歷史報價</option></select></label>
+<div id="historyTable"></div><label id="pasteHistory" hidden>已確認的美元報價，JSON 陣列<textarea id="history" rows="10" maxlength="160000" spellcheck="false"></textarea></label>
+<p class="hint">只比較同材質、同版次與相同尺寸的紀錄。僅供試算，不會自動對外報價。自訂價格只用於本次請求。</p>
+</div></div></section>
+<section id="approval" class="view" hidden>
+<div class="head"><div><small>04 / REVIEW &amp; ERP</small><h1>訂單覆核與庫存</h1></div><button data-refresh>重新整理</button></div>
+<div class="grid wide"><div class="panel"><h2>訂單紀錄</h2><p id="reviewTip"></p><div id="orders"></div></div>
+<div class="panel"><h2>模擬 ERP 可用庫存</h2><div id="inventory"></div><p class="hint">核准後按「送入模擬 ERP」才會扣庫。不會產生真實出貨、交易或收款。</p></div></div>
+</section>
+<section id="people" class="view" hidden>
+<div class="head"><div><small>05 / TEAM &amp; AUDIT</small><h1>企業成員及操作紀錄</h1></div><button data-refresh>重新整理</button></div>
+<div class="grid"><div class="panel"><h2>成員</h2><div id="users"></div>
+<form id="addUser" hidden><h3>新增成員</h3>
+<label>使用者名稱<input name="username" required maxlength="40" autocomplete="off"></label>
+<label>測試密碼<input type="password" name="password" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+<label>角色<select name="role"><option value="member">業務</option><option value="reviewer">覆核人員</option></select></label>
+<button class="primary">建立成員</button></form>
+<p class="hint">只有企業管理員可以加人。任何人都不能核准自己提交的訂單。</p></div>
+<div class="panel"><h2>近期紀錄</h2><div id="audit"></div></div></div></section>
+</section>
+<footer>HOVLEM　/　本機示範環境　·　以虛構資料測試。未連接正式 ERP。</footer>
+</main></body></html>

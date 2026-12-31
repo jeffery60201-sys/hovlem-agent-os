@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: MIT */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#112d42;--muted:#506577;--rule:#d3dfe5;--white:#fff;--hot:#af411d}
+body{margin:0;color:var(--ink);background:#f1f5f7;font:16px/1.62 system-ui,"Microsoft JhengHei",sans-serif}
+.wrap{width:min(1180px,92%);margin:auto}
+header{background:var(--ink);color:white}
+.bar,.bar b,.intro,nav,.switcher,.pills,.stripe,.lookup,.inputs,.action{display:flex;align-items:center}
+.bar{gap:24px;height:60px}
+.bar b{letter-spacing:.12em;gap:9px;font-size:19px}
+.bar span{border-left:1px solid #557182;padding-left:24px;font-size:.9rem}
+small,i{font:600 .8rem/1.5 ui-monospace,Consolas,"Microsoft JhengHei",monospace;letter-spacing:.05em}
+.bar small{margin-left:auto;color:#d7e6ec}
+h1,h2,h3,p{margin:0;line-height:1.38}
+h1{font-size:clamp(1.7rem,3.3vw,2.7rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.025em}
+h3{font-size:1.2rem}
+p{line-height:1.7}
+.intro,.switcher,.stripe{justify-content:space-between;gap:14px}
+.intro{margin:32px auto 24px}
+.intro p,#caption,footer,.notes p{color:var(--muted)}
+.intro p{margin-top:6px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-size:.94rem;font-weight:660;padding:10px 16px;border-radius:7px;white-space:nowrap}
+button:focus-visible,input:focus-visible,.matrix:focus-visible{outline:3px solid #e5793a;outline-offset:3px}
+#save{border:1px solid #99adba;background:white}
+#save:hover{background:#e6eef3}
+nav{gap:2px;border-bottom:3px solid var(--ink)}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;background:#e2ebef;border-radius:8px 8px 0 0;padding:16px 0;font-size:1.04rem}
+nav i{font-size:.87rem;color:#4a697f}
+nav button[aria-pressed=true],.pills button[aria-pressed=true],#lookup{background:var(--ink);color:white}
+nav button[aria-pressed=true] i{color:#ffb791}
+button[aria-pressed=false]:hover{background:#d4e3ea}
+main>section{background:white;padding:clamp(16px,2.3vw,30px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px}
+.switcher{flex-wrap:wrap;margin-bottom:20px}
+#role{display:block;color:var(--hot);margin-bottom:4px}
+.pills{background:#edf3f6;padding:4px;border-radius:9px;gap:4px;max-width:100%}
+.pills button{font-size:.9rem;padding:9px 14px}
+.desk{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(18px,2.2vw,32px);align-items:start}
+#part,#docs,#orders{color:#f0f8ff;background:#112c41;border-radius:10px;overflow:hidden}
+#part svg{display:block;width:100%}
+.stripe{font:600 .9rem/1.5 Consolas,"Microsoft JhengHei",monospace;padding:14px 20px;background:#19394f}
+.stripe.bottom{font-size:.8rem;color:#d5e3ed;padding:11px 20px}
+#caption{margin-top:10px;font-size:.87rem}
+#result{background:#e7f4ef;color:#164d41;padding:16px 20px;border-left:4px solid #24856a}
+#result[data-status=hold]{background:#fff0e5;color:#803314;border-color:#d66027}
+#result[data-status=missing]{background:#fff6db;color:#664918;border-color:#bc862b}
+#headline{font-size:clamp(1.25rem,2vw,1.55rem);margin:4px 0 5px}
+#reason,#action{font-size:.96rem}
+.matrix{overflow:auto;margin:12px 0 14px}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.91rem;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;border-bottom:1px solid #e3ebef;line-height:1.55}
+thead th{color:#516777;font-size:.83rem;background:#f5f8fa}
+tr.warn{background:#fff6ef;color:#853712}tr.warn td:last-child{font-weight:750}
+.action{align-items:flex-start;gap:14px;padding-top:3px}
+.action b{white-space:nowrap;color:#2d586e;font-size:.89rem;padding-top:2px}
+#edit{padding-top:16px}#edit h3{font-size:1rem}#edit small{font-weight:500;color:var(--muted);margin-left:8px}
+.inputs{gap:8px;margin-top:8px}.inputs label{flex:1;min-width:0;font-size:.82rem;color:var(--muted)}
+input{background:white;color:var(--ink);border:1px solid #aebfc9;border-radius:6px;width:100%;min-width:0;padding:10px 9px;font-size:1rem}
+.inputs input{display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+#orders,#docs{padding:26px}#orders small,#docs small{color:#b3cfdf}
+#orders h3,#docs h3{font-size:1.65rem;margin:6px 0 22px}
+.line{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid #355269;padding:13px 0}
+.line strong,.line small{text-align:right}.line strong{font-size:1.2rem}.line small{grid-column:1/-1}
+#orders p{padding-top:12px;color:#ffc299;border-top:1px solid #496579;font-weight:700}
+#docs label,#docs li{font-size:.92rem}
+#docs ul{list-style:none;padding:0;margin:25px 0 0}
+#docs li{padding:12px 0;border-top:1px solid #3b5567}
+.lookup{gap:10px;margin:8px 0}#lookup{background:#ffc29a;color:#16364b}
+#notes{background:transparent;border:0;padding:30px 0}
+#notes h2{font-size:1.25rem;margin-bottom:14px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.notes article{border-top:2px solid #a9beca;padding:14px 0 0}
+.notes p{margin-top:6px;font-size:.94rem}
+footer{padding:20px 0 36px;border-top:1px solid var(--rule);font-size:.83rem}
+@media(max-width:960px){
+ .desk{grid-template-columns:1fr}.left{width:100%;max-width:550px;margin:auto}.right{min-width:0}
+ nav button{font-size:.94rem;gap:6px}.intro{align-items:start}.notes{gap:14px}
+ th,td{padding:9px 8px}
+}
+@media(max-width:690px){
+ .bar{gap:10px;height:52px}.bar span{display:none}.bar b{font-size:16px}
+ .intro{margin:22px auto;flex-direction:column;gap:10px}.intro p{font-size:.91rem}
+ #save{font-size:.85rem;padding:7px 12px}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;border:none;margin-bottom:7px}nav button{border-radius:5px;padding:12px 4px}
+ main>section{border-radius:8px;border-top:1px solid var(--rule);padding:16px 12px}
+ .switcher{margin-bottom:14px}.pills{width:100%;gap:1px}.pills button{font-size:.8rem;padding:10px 3px;flex:1;white-space:normal}
+ .notes{grid-template-columns:1fr}.matrix{margin-left:-3px;margin-right:-3px}table{font-size:.84rem}
+ #result,#docs,#orders{padding:16px}.inputs{display:grid;grid-template-columns:1fr 1fr}.action{display:block}.action b{display:block;margin-bottom:4px}
+}
+@media print{.intro button,nav,.pills,#notes,#lookup{display:none}*{print-color-adjust:exact}body{background:white;font-size:12px}.desk{display:grid;grid-template-columns:40% 57%;gap:3%}.matrix{overflow:visible}td,th,thead th{font-size:10px;padding:4px;white-space:normal}.wrap{width:100%}.intro{margin:12px 0}#result,#docs,#orders{padding:10px}.bar{height:38px}#reason,#action{font-size:12px}}

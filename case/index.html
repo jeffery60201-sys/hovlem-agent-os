@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>改了燈組，舊報價還能用嗎？｜HOVLEM 產品案例</title>
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="案例導覽">
+  <a class="brand" href="#top"><svg viewBox="0 0 38 34" width="28" height="26" aria-hidden="true"><path fill="currentColor" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg> HOVLEM</a>
+  <a href="#demo">比價實測</a><a href="#products">外貿產品</a><a href="#pilot">導入計畫</a>
+</nav></header>
+<main class="wrap" id="top">
+<section class="intro">
+ <div><div class="kicker">PRODUCT CASE &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 外貿產品管理</div>
+ <h1>改了燈組，<br>舊報價還能用嗎？</h1>
+ <p>買家要 1,200 盞提燈，交期 45 天。工廠報完價後，買家希望每盞多加一顆 LED。業務需要知道哪一筆還能用、該向工廠追問什麼。</p></div>
+ <figure>
+  <svg viewBox="0 0 340 170" role="img" aria-label="同一款提燈，A 版單燈，B 版雙燈，新增的 LED 用橘色圈出">
+   <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H12V12" stroke="#d7e0db" fill="none" stroke-width=".7"/></pattern>
+    <g id="lamp" stroke="#183c35" stroke-width="2" stroke-linejoin="round" fill="#f5f7ef">
+     <path d="M-25 -39V-50a25 20 0 0 1 50 0V-39" fill="none"/>
+     <path d="M-36 -21l20 -20h32l20 20zM-32 -19h64l-4 55h-56zM-32 36h64l5 9h-74z"/>
+     <path d="M-20 -18l3 53m37-53l-3 53M-35 -21h70M-18 -36h36" fill="none" stroke-width="1.3"/>
+    </g>
+    <g id="led"><rect x="-5" y="-6" width="10" height="12" rx="2" fill="#ffbb45" stroke="#7d4b10" stroke-width="1.3"/><path d="M0-13v4m0 18v4" stroke="#9b661f"/></g>
+   </defs>
+   <rect width="340" height="170" fill="url(#grid)"/>
+   <use href="#lamp" x="79" y="80"/><use href="#lamp" x="255" y="80"/>
+   <use href="#led" x="79" y="88"/><use href="#led" x="247" y="88"/><use href="#led" x="263" y="88"/>
+   <path d="M142 77h42l-6-6m6 6-6 6" fill="none" stroke="#647d75" stroke-width="2"/>
+   <g fill="none" stroke="#bf481b" stroke-width="1.7"><circle cx="263" cy="88" r="14"/><path d="M274 79l24-22h22"/></g>
+   <text x="300" y="50" fill="#a53b12" font-size="13" font-weight="bold">+1</text>
+   <g font-size="12" font-family="monospace" text-anchor="middle" fill="#163a34"><text x="79" y="153">REV A / 1 LED</text><text x="255" y="153">REV B / 2 LEDs</text></g>
+  </svg>
+  <figcaption>同款號 L-1200 &nbsp;·&nbsp; 示意圖 &nbsp;·&nbsp; 虛構報價</figcaption>
+ </figure>
+</section>
+<section id="demo">
+ <div class="section-title"><h2>供應商比價</h2><button id="reset" class="reset" type="button">重設範例 ↺</button></div>
+ <p class="hint">依序切換四個情境，觀察只有一家工廠更新報價時會怎麼處理。再試著把到貨期限改成 50 天或 33 天。</p>
+ <noscript>請啟用 JavaScript 操作示範。A 版 45 天選 Cedar，B 版未回價時需重新詢價。</noscript>
+ <div class="desk">
+  <div class="controls">
+   <div><h3>規格與工廠回覆</h3><div class="options stages" role="group" aria-label="規格與工廠回覆">
+   <button data-phase="original" aria-pressed="true">1　單燈原價</button>
+   <button data-phase="change" aria-pressed="false">2　改雙燈</button>
+   <button data-phase="partial" aria-pressed="false">3　一家回價</button>
+   <button data-phase="updated" aria-pressed="false">4　全部回價</button></div></div>
+   <div><h3>到貨期限</h3><div class="options" role="group" aria-label="到貨期限">
+   <button data-days="33" aria-pressed="false">33 天</button><button data-days="45" aria-pressed="true">45 天</button><button data-days="50" aria-pressed="false">50 天</button></div></div>
+  </div>
+  <div id="decision" role="status" aria-live="polite" aria-atomic="true">
+   <div class="kicker" id="tag"></div><div class="summary"><strong id="winner"></strong><span id="total"></span></div><p id="reason"></p>
+  </div>
+  <div class="compare">
+   <div class="matrix" tabindex="0" role="region" aria-label="工廠報價明細，可左右滑動">
+    <table><thead><tr><th scope="col">供應商</th><th scope="col">單價</th><th scope="col">最低訂量</th><th scope="col">實訂量</th><th scope="col">運費＋開辦費</th><th scope="col">總支出</th><th scope="col">到貨日</th><th scope="col">判斷</th></tr></thead><tbody id="quotes"></tbody></table>
+   </div>
+   <div class="summary"><p id="math"></p><button id="review" type="button">標記試算已核對</button></div>
+   <details><summary>試算依據與未計成本</summary><p>假設三家同為美元、同交貨地點和條件。實訂量取需求量與最低訂量中的較大值。總支出為單價乘實訂量，加上整筆運費和一次性開辦費。到貨日為生產加運輸天數，當天到貨算準時。雙燈新價假設每盞增加 US$0.20，其他條件不變。未計關稅、倉儲與檢驗費。</p></details>
+  </div>
+  <div class="follow"><div><h3 id="draft-title">給工廠的追問草稿</h3><p id="question" lang="en"></p><small>依規則產生，僅供人工確認。此示範不寄信、不下單，也不儲存資料。</small></div>
+  </div>
+ </div>
+</section>
+<section id="products">
+ <div class="kicker">02 &nbsp; / &nbsp; PRODUCT SCOPE</div>
+ <h2>從規格變更到回款，誰做決定？</h2>
+ <p class="lead">我把美國線產品開發裡常見的交接問題，拆成三個可以分開驗證的工作流程。下列工具各有用途，這份示範沒有串接私有系統。</p>
+ <article><div><span>01　規格與詢價</span><h3>HOVLEM Studio</h3><small>網頁試用與 Windows 軟體</small></div>
+ <div><p>固定 30 吋雪人、4,000 件與包裝條件，只改燈數。請供應商在 Excel 詢價表分列第二顆燈的增量成本，再確認電源、包裝與打樣時間有沒有改。</p>
+ <p class="detail">試用頁可匯出詢價表和 Windows 草稿。正式回件需使用對應版本的工廠詢價表。</p><a href="https://www.hovlem.com/#studio">查看 Studio 產品頁 ↗</a></div></article>
+ <article><div><span>02　商機與成本</span><h3>HOVLEM Agent OS</h3><small>公開原始碼與離線工具</small></div>
+ <div><p>業務從商機開啟比價，採購先看能否準時，再比較總支出。上方沿用公開計算引擎，另加版本檢核與人工覆核，獨立於正式工作台。</p>
+ <p class="detail">公開版會整理 AI 審查提示，沒有內建模型呼叫。此示範的英文草稿由範本組成。</p><a href="https://github.com/jeffery60201-sys/hovlem-agent-os">查看公開程式與測試 ↗</a></div></article>
+ <article><div><span>03　跨部門交接</span><h3>HOVLEM 外貿 AI 團隊</h3><small>私有本機工作台</small></div>
+ <div><p>市場選品 → 建立款號 → 工廠詢價與打樣 → 買家開發 → 核准報價 → 核對採購單 → 分批驗貨與出貨 → 開票及回款。</p>
+ <p class="detail">模型可協助拆解目標和草擬文字。金額與數量由規則檢核，報價核准與訂單確認由人負責。</p>
+ <details><summary>查看兩個本機測試情境</summary>
+ <p>本次選測 17 項業務流程與 1 項模擬模型測試，均通過。使用合成資料，未量測正式客戶成效。</p>
+ <p><b>模型越權。</b>模擬模型在目標建議中夾帶核准欄位，系統只保留市場、檔期和目標數量，工作區版本不變。</p>
+ <p><b>溢收檢查。</b>虛構訂單開票 US$250，已收 US$75，餘額 US$175。再登記 US$175.01 會被擋下，改成 US$175 才能結清。測試沒有實際收付款。</p></details></div></article>
+</section>
+<section id="pilot">
+ <div class="kicker">03 &nbsp; / &nbsp; SAAS PILOT</div>
+ <h2>第一個雲端功能，先做多人覆核</h2>
+ <p class="lead">先驗證業務改規格後，採購能不能找到正確版本。第一版讓兩個角色共用一張詢價單，保留每次改版與核准紀錄。這是待驗證的 SaaS 方案。</p>
+ <div class="pilot-grid">
+ <div><b>01　觀察</b><p>請業務和採購各示範最近一次改單，用去識別資料找出版本在哪一步失去對應。</p></div>
+ <div><b>02　教學</b><p>示範一次單燈改雙燈。換成單件包裝改雙入組，請使用者獨立完成，觀察何時需要提示。</p></div>
+ <div><b>03　驗收</b><p>交錯使用原流程與原型，記錄錯用舊價次數、誤擋次數、處理時間中位數與下一週再用率。</p></div>
+ </div>
+</section>
+</main>
+<footer class="wrap">HOVLEM　/　產品案例　·　所有價格均為教學假設，未代表客戶實績。</footer>
+<script src="../engine.js"></script>
+<script src="review.js"></script>
+<script src="ui.js"></script>
+</body></html>
