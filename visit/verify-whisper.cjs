@@ -31,12 +31,14 @@ async function run(){
     page.on('pageerror',e=>console.log('Page error',e.name));
     page.on('dialog',d=>d.accept());
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?lang=en&tool=audio');
+    const piper=process.argv.includes('--piper');
+    if(piper)execFileSync('python',['-B',path.join(__dirname,'fixture_voice.py'),dir],{stdio:'inherit'});
     for(const [lang,voice,script] of [
       ['en','en-us','The factory confirms shipment of five hundred lamps on January fifteenth. Please ask David to check the labels.'],
       ['zh','cmn','工厂确认一月十五号出货，一共五百件。请小王检查包装。']
     ]){
       const file=path.join(dir,lang+'.wav');
-      execFileSync('espeak-ng',['-v',voice,'-s','138','-w',file,script]);
+      if(!piper)execFileSync('espeak-ng',['-v',voice,'-s','138','-w',file,script]);
       await page.locator('#speechLang').selectOption(lang);
       await page.locator('#audioFile').setInputFiles(file);
       await page.locator('#asr').click();
@@ -44,12 +46,13 @@ async function run(){
       const transcript=await page.locator('#transcript').inputValue();
       const message=await page.locator('#audioStatus').innerText();
       console.log('BROWSER_SAMPLE '+JSON.stringify({lang,transcript,message,chrome:browser.version()}));
-      assert.ok(transcript.trim().length,'Model returned no speech');
+      assert.match(transcript,lang==='en'?/[A-Za-z]{4}/:/[\u4e00-\u9fff]{2}/,'Expected the requested script');
+      assert.doesNotMatch(transcript,/(.{1,16})\1{6,}/u);
     }
   }finally{
     if(browser)await browser.close();
     server.close();
-    for(const id of ['en','zh']){
+    for(const id of ['en','zh','mixed']){
       const file=path.join(dir,id+'.wav');
       if(fs.existsSync(file))fs.unlinkSync(file);
     }

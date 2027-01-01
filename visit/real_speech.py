@@ -53,13 +53,17 @@ def add_noise(source, dest):
         wav.writeframes(out.tobytes())
 
 
-def run(model):
+def run(model, piper=False):
     rows = []
     with TemporaryDirectory() as td:
         folder = Path(td)
+        if piper:
+            from fixture_voice import generate
+            generate(folder)
         for tag, (voice, phrase, fields) in SCRIPTS.items():
             clean = folder / (tag + ".wav")
-            subprocess.run(["espeak-ng", "-v", voice, "-s", "138", "-w", str(clean), phrase],
+            if not piper:
+                subprocess.run(["espeak-ng", "-v", voice, "-s", "138", "-w", str(clean), phrase],
                            check=True, timeout=25)
             for noisy in [False, True]:
                 name = tag + ("-noise" if noisy else "-clean")
@@ -91,9 +95,10 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--model-dir", type=Path)
     group.add_argument("--download-tiny", action="store_true")
+    parser.add_argument("--piper", action="store_true", help="Generate neural voices instead of eSpeak")
     args = parser.parse_args()
     if args.download_tiny:
         from huggingface_hub import snapshot_download
         args.model_dir = Path(snapshot_download("Systran/faster-whisper-tiny", revision=REVISION,
                               allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"]))
-    run(args.model_dir)
+    run(args.model_dir, args.piper)
