@@ -54,6 +54,14 @@ The final local run took 4.87 seconds. This is one test run on one machine. `nod
 - **Open retrieval limitation.** The unmodified six-case set passes **5/6** (83.3%). Two of the six require abstention. The fifth case misses the expected packaging evidence. Changing that query to “carton inserts” gives 6/6 on a different set. The model has not improved. No live model was invoked. Default model API charge is zero. Reported time excludes rendering, network and persistence.
 - Source links and release metadata were checked separately from live network delivery. Local tests and a Pages workflow status alone cannot establish HTTP availability for every visitor or download.
 
+## Published walkthrough / 線上驗收
+
+[Agent OS deployment](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/runs/53119982709) and [Plush Lab deployment](https://github.com/jeffery60201-sys/hovlem-plush-lab/actions/runs/53118950041) both completed successfully. A separate browser check against the deployed Pages sites on 2027-01-01 confirmed the following.
+
+- [Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) showed a hold with all A replies, then Cedar at $6,660 and finally Moss at $6,160 with $7,090 landed and zero days of slack.
+- [Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) returned 5/6 and explicitly abstained on Q5. A single online run reported 1.50 ms for local retrieval and scoring. This is not service latency.
+- The public quote page, BD desk, two mixed-revision presets, order exercise, industrial inspection and Plush Lab factory page all rendered. Both the repository source ZIP and the older quote/BD HTML triggered completed downloads from the published README.
+
 ## Evidence and privacy / 資料依據
 
 Public retail snapshots checked on 2027-01-01. [Allsop Moondrop](https://allsopgarden.com/collections/lighting/products/moondrop-lantern-rechargeable-glass-led-lantern) $69.99, [Simple Designs](https://www.homedepot.com/p/331390252) $79.99 and [Pottery Barn Goleta](https://www.potterybarn.com/products/goleta-lantern/?subGroupId=goleta-lantern-SPAF-color-brass-color) from $39.50. Sizes, features and included light sources differ. Prices can change.
