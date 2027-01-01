@@ -1,0 +1,63 @@
+# Verification report · 驗收與實作盤點
+
+2027-01-01 · Windows / Node.js 24.24.0 / Chrome 159 · Synthetic fixtures only
+
+## Scope and baseline / 版本範圍
+
+The public baseline was [97f2d225](https://github.com/jeffery60201-sys/hovlem-agent-os/tree/97f2d2250b57637ac52c0936988684854f219bcc). All 84 tracked files were matched to the Git tree by blob ID before work began. The separate profile and [Plush Lab](https://github.com/jeffery60201-sys/hovlem-plush-lab) were reviewed independently. Existing releases and Git history remain intact.
+
+| Area | Before | In this version | Outside the demo |
+| --- | --- | --- | --- |
+| Market / 市場 | Buyer research prompt | Linked observations, keyword overlap and interview hypotheses | Automated market sizing and live crawling |
+| Development / 開發 | Fixed quote revision scenes | Concept, materials, brief, sample schedule, buyer feedback, reapproval | Engineering sign-off and physical validation |
+| Sales / 業務 | Pipeline, reminders, drafts, CSV and JSON | Assortment notes, ICP, authority check and CRM export | Verified contacts and outreach |
+| Fulfillment / 履約 | PO reconciliation and simulated ERP | MOQ, stock holds, inspection, ETA exceptions and receipt | Split shipments and production ERP |
+| Finance / 成本 | Price, setup and freight | Trade-term scenarios, duties, packing, FX, margin, ROI | Customs classification and audited financials |
+| AI / 人工覆核 | BM25 retrieval, optional local ranking, SQLite | Labeled test set, rejection reasons, timing and review API | Live LLM benchmark and authenticated multi-user evaluation |
+
+## Automated checks / 自動測試
+
+Run `node --test` from the project root with Node 24. No npm dependencies are required for the test suite.
+
+| Test group | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Existing quote engine, CLI, bundle, CRM, cases, industrial checks and workbench | 134 | 0 | 0 |
+| [Studio domain](studio/model.test.js) | 35 | 0 | 0 |
+| [Offline recheck CLI](studio/recheck.test.js) | 2 | 0 | 0 |
+| [Evaluation and review API](eval/lab.test.js) | 9 | 0 | 0 |
+| **Full run** | **180** | **0** | **0** |
+
+The final local run took 4.87 seconds. This is one test run on one machine. `node bundle.js` also built the legacy BD and quote HTML. The separate Plush Lab suite passed 53/53 at [8cfa957e](https://github.com/jeffery60201-sys/hovlem-plush-lab/commit/8cfa957e73d81123f1728bbc47dea28457f4ccd5).
+
+## Browser acceptance / 瀏覽器驗收
+
+| Test | Observed |
+| --- | --- |
+| Studio, Chrome at 1440 × 950, 390 × 844 and 320 × 844 | All 15 steps confirmed. Imported a local image and text, exported a full JSON, reloaded inputs, cleared approvals, previewed CRM and tried zero-volume ROI. All 15 individual exports tested at desktop width. No page-width overflow or uncaught browser errors in the final walkthrough. |
+| Legacy browser exercises | Ten local paths and preset links at 1440 and 390 px. Original offline v0.2.0 HTML matched its GitHub Release SHA-256. Confirmed deadline changes, JSON, CSV, language and draft controls. |
+| Evaluation lab | Checked 1440 × 900, 390 × 844 and 320 × 694. Changed the question set, rejected missing reasons, saved a review, exported and reimported JSON. Local API and SQLite tested. |
+| Limitations | Viewports are emulated. No physical phone, Safari or production ERP. The environment did not provide Docker, so only the underlying Node CLI and its exit codes were exercised. The CLI image was not built. |
+
+### Reproduce the decision / 重現流程
+
+1. Open [Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/). Compare the public sources and use the default synthetic inputs. In the first pricing round Cedar qualifies at $6,420 within 45 days.
+2. In step 11, try confirming without a current offer. The action is blocked. Select the first B reply. Cedar is $6,660. Select all B replies. Moss is $6,160, with no slack at 50 days. Its $5,920 A price cannot qualify.
+3. Add $30 insurance, $420 packaging, $300 hypothetical duty and $180 destination cost. This gives $7,090, before a $60 service reserve. At the fictional $8.75 delivered selling price, the example gives $3,350 gross contribution after the reserve. The model allocates the entire purchase batch to one shipment.
+4. Set receipts to 1,199 and try to advance. Stock is short. Restore 1,200 and try March 24 instead of March 23. The tool asks for a delay disposition. Restore March 23 and confirm through margin. Changing the finish or LED count invalidates downstream approvals.
+5. In [the evaluation lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/), inspect Q5. The expected packaging passage uses different words. Reject it with a reason and export the review log.
+
+## Observed failures / 修正與保留的失敗案例
+
+- A USD 0.145 duty example originally rounded to 0.14. Integer subunits now yield **0.15**. A regression test covers it.
+- The word “review” used to be parsed as a revision label. A test now checks both ordinary words and genuine revision labels.
+- Narrow quote tables split decimal values across lines. The mobile layout now groups amounts by supplier. The corrected screen was checked again at 320 and 390 px.
+- **Open retrieval limitation.** The unmodified six-case set passes **5/6** (83.3%). Two of the six require abstention. The fifth case misses the expected packaging evidence. Changing that query to “carton inserts” gives 6/6 on a different set. The model has not improved. No live model was invoked. Default model API charge is zero. Reported time excludes rendering, network and persistence.
+- Source links and release metadata were checked separately from live network delivery. Local tests and a Pages workflow status alone cannot establish HTTP availability for every visitor or download.
+
+## Evidence and privacy / 資料依據
+
+Public retail snapshots checked on 2027-01-01. [Allsop Moondrop](https://allsopgarden.com/collections/lighting/products/moondrop-lantern-rechargeable-glass-led-lantern) $69.99, [Simple Designs](https://www.homedepot.com/p/331390252) $79.99 and [Pottery Barn Goleta](https://www.potterybarn.com/products/goleta-lantern/?subGroupId=goleta-lantern-SPAF-color-brass-color) from $39.50. Sizes, features and included light sources differ. Prices can change.
+
+The 5% rate is a fictional stress input dated 2027-01-01. It applies only to the example’s assumed $5 per-unit base. No actual U.S. tariff was assigned. [USITC HTS](https://hts.usitc.gov/) is a reference for a subsequent classification review.
+
+公開版以虛構資料運作。商品圖為 AI 概念示意。試算數字不能當作履歷成績或對外承諾。私人作品集、聯絡資料、真實交易、商業版程式與本機資料庫均不隨此專案發布。工作室重新整理後清空，匯出檔由使用者自行保管。

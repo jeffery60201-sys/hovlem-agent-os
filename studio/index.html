@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Harbor No. 12 · HOVLEM Trade Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../index.html">HOVLEM <span>Trade Studio</span></a><nav><a href="../index.html#bd">BD / CRM</a><a href="../eval/index.html">AI Lab</a><a href="../demo/index.html">ERP</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div><small>FIELD NOTES　 /　 PRODUCT 01</small>
+<h1>Harbor No. 12</h1>
+<p>從買方風格需求到出貨毛利</p>
+<div class="tags"><span>Antique brass</span><span>Fluted glass</span><span>Warm LED</span></div>
+<button id="resume">開始演練　→</button><button id="jump">試算改版報價</button></div>
+<figure><img src="brass.jpg" alt="原創概念圖，暖光穿過直紋玻璃，古銅色提燈置於木桌上"><figcaption>AI 概念效果圖</figcaption></figure>
+</section>
+<p class="notice"><b>獨立模擬專案</b>　競品頁為公開資料。買方、工廠、訂單、稅率與效益皆為演練假設，與過去任職公司的實績無關。請只輸入虛構資料。重新整理會清空本次內容。</p>
+<section class="toolbar" id="desk">
+<div><small>WORKFLOW</small><strong id="count"></strong><progress max="15" value="0"></progress></div>
+<div class="tools"><button id="audit">紀錄</button><button id="export">匯出全部</button><button id="import">載入草稿</button><input hidden id="restore" type="file" accept=".json"><button id="reset">重設</button></div>
+</section>
+<div class="layout"><aside id="rail"></aside>
+<div id="main"><label class="mobile">切換步驟或試算工具<select id="chooser"></select></label>
+<section class="panel">
+<small id="eyebrow"></small><h2 id="name"></h2><p id="tip"></p>
+<div id="insight"></div>
+<div id="extras"></div>
+<div id="fields" class="fields"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="foot"><button class="primary" id="approve">確認並繼續 →</button><button id="calculate">驗證與重算</button><button id="download">匯出此步</button></div>
+</section>
+<details><summary>計算方法與使用限制</summary>
+<p>報價比較沿用 MOQ、整批運費與開辦費規則。成本另計起運費、保險、額外包裝、目的地費與假設稅費，採購量 × 假設每盞完稅基礎 × 自訂稅率。比較以整批到倉支出為準。請勿用於報關。真實案件需確認分類、日期、原產地、貿易條件及費用是否重複。</p>
+<p>每一步都能預覽。確認須依序進行，修改已確認欄位會撤銷後續確認。匯入只還原輸入值，需重新覆核。圖片僅在此頁預覽，無法匯出。各帳號、權限、庫存與交付狀態均為模擬。請於離開前下載備份。</p>
+</details>
+</div></div>
+<footer><a href="../case/index.html">原版提燈報價案例 ↗</a><a href="../industrial/index.html">工業品驗收 ↗</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/workbench">本機 API 與 SQLite ↗</a></footer>
+</main>
+<dialog id="history"><button id="close">關閉</button><h2>操作紀錄</h2><pre id="entries"></pre></dialog>
+<script src="../engine.js"></script><script src="../case/review.js"></script><script src="../pipeline.js"></script><script src="model.js"></script><script src="ui.js"></script>
+</body></html>

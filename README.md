@@ -1,10 +1,66 @@
-![HOVLEM Agent OS · From purchase order to inventory](art/workbench.svg)
+<img align="right" width="220" src="studio/brass.jpg" alt="Harbor No. 12, an original AI concept rendering of a brass-finish lantern">
 
 # HOVLEM Agent OS
 
-**[Try the order review in your browser](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)** · [繁體中文](README.zh-TW.md) · [Factory checks](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [Quote revision](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [Local workbench](workbench/README.md#english)
+**A buyer changes one LED to two. Can you still use the lowest price?**
 
-## Can you catch a $6 mistake in a 500-piece order?
+[Open Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [繁體中文](README.zh-TW.md) · [AI Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [Verification report](VERIFICATION.md)
+
+**Business problem.** A product can keep the same item number after a revision. The cheapest response may describe yesterday’s product. Even an up-to-date quote can miss the ship window or require more units than the buyer wants.
+
+**Target users.** Export sales, product developers, sourcing teams, quality reviewers and operations managers.
+
+**My contribution.** I used my experience coordinating U.S. seasonal products to define the buyer handoff, revision rules and acceptance checks. I built this independent, AI-assisted prototype around a fictional request for 1,200 lanterns. The concept image is AI-generated. The sample transaction, supplier prices, tax assumptions and business outcomes are simulated.
+
+<br clear="right">
+
+## Solution and interactive demo
+
+Start with [the revised quotes](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#review). Choose **收到第一家 B 版**. Cedar is the only current offer. Choose **收到全部 B 版**. Moss now qualifies at the 50-day limit. Its $6,160 quote becomes $7,090 after modeled add-ons. Ask whether the $500 difference justifies **zero days of buffer**. Change the deadline to 33 days to see the hold.
+
+The UI uses Traditional Chinese with English section labels. Select **開始演練** to work through all 15 decisions. You can preview any stage. To confirm a purchase order, first confirm the preceding stages in order. This is an in-memory training case. It sends no messages, orders or payments.
+
+| Workflow | What to inspect |
+| --- | --- |
+| [Market intelligence](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#evidence) | Compare three linked U.S. listings, annotate features, review keyword overlap and identify a hypothesis for a buyer interview. |
+| [Product development](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#brief) | Preview a local reference image, import a plain-text style guide and edit the concept, materials, tooling assumptions, packaging, sample dates and feedback. |
+| [Sales and CRM](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#sales) | Evaluate a hypothetical distributor, check purchasing authority and review the English draft. Export a lead for the existing [BD desk](https://jeffery60201-sys.github.io/hovlem-agent-os/#bd). Back up the desk before importing. |
+| [Landed cost](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#cost) | Compare EXW, FOB and CIF scenarios, then inspect the cost of packaging, freight, currency and the assumed duty base. |
+| [Supply chain](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#qc) | Change received quantity to 1,199. Try a late arrival or excessive defects. Each unresolved exception blocks confirmation. |
+| [AI evaluation](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) | Inspect the first retrieved passage, expected source, missed answer, time, estimated token cost and human response. [Local API](eval/README.md) |
+| [ROI simulator](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#roi) | Change volume, labor, error costs or subscriptions. If monthly benefit is nonpositive, the tool reports no payback. |
+
+## System architecture
+
+Trade Studio shares [quote math](engine.js), [revision fixtures](case/review.js) and the [sales pipeline](pipeline.js) with the original tools. The [domain layer](studio/model.js) validates inputs and clears dependent approvals. The [browser UI](studio/ui.js) previews local files, records changes and exports each stage or the complete case. Imported JSON restores inputs only. The [local workbench](workbench/README.md#english) adds SQLite, role checks, OCR, an ERP HTTP simulator and optional local model ranking. These services run separately from GitHub Pages.
+
+## Test results and business impact
+
+See [repeatable checks and observed failures](VERIFICATION.md). The original evaluation set scores **5/6** on a passage-match rubric. One packaging synonym is missed. Reviewing the miss shows when a person needs to verify a source. The sourcing example exposes the cost of excess inventory and excluded revisions. No customer savings, conversion, revenue or deployment claims are made.
+
+## Limitations and next steps
+
+The three retailer pages are dated reference points. They do not measure market size or demand. The 5% combined rate is a **user-defined stress input** with no assigned tariff classification. [USITC HTS](https://hts.usitc.gov/) is a lookup starting point. Confirm origin, entry date, classification, additions, valuation and exclusions before real use. When changing trade terms, re-enter consistent quotes. The calculator cannot infer included services or insurance. The case assumes one full shipment. Images are for visual review only.
+
+A first pilot would compare revision mistakes, false holds and handling time on an authorized sample. Next steps are carton multiples, split shipments, blind retrieval evaluation and an authenticated approval history. Commercial source, buyer lists, credentials and private designs stay outside this repository.
+
+## Offline use and independent checks
+
+[Download the source ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip), extract it and open **studio/index.html**. Use **匯出全部** before refreshing. The older single-file release below covers quotes and BD only. With Node.js 24, recompute a full Studio export independently. The CLI ignores stored totals and approvals. Exit codes 0, 1 and 2 mean calculated, invalid and held.
+
+```sh
+node studio/recheck.js < DEMO-Harbor.json
+docker build -t hovlem-review .
+docker run --rm -i --read-only --network none hovlem-review < DEMO-Harbor.json
+```
+
+These examples use a POSIX shell. In PowerShell use `Get-Content -Raw -Encoding UTF8 DEMO-Harbor.json | node studio/recheck.js` with UTF-8 output. The container includes only the offline checker and its dependencies. Docker runtime status is listed in the verification report.
+
+## More exercises and the original tools
+
+[Order review](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/) · [Factory checks](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [Original quote revisions](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [Local workbench](workbench/README.md#english)
+
+### Can you catch a $6 order discrepancy?
 
 The buyer ordered 300 parts at $5.20 and 200 at $4.90. A draft puts 20 pieces on the wrong line. The count still matches, but the cost changes. [Open PO-782](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/) and try submitting it. Correct the mix, switch reviewers and send the order twice. Inventory should change only once.
 

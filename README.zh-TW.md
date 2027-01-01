@@ -1,10 +1,58 @@
-![HOVLEM Agent OS · 訂單到庫存](art/workbench.svg)
+<img align="right" width="220" src="studio/brass.jpg" alt="Harbor No. 12 古銅色玻璃提燈，原創 AI 概念圖">
 
-# HOVLEM Agent OS · 外貿與製造業工作流程
+# HOVLEM Agent OS · 從選款到出貨
 
-**[免安裝試用訂單覆核](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)** · [工業案例](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [報價改版](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [本機工作台](workbench/README.md) · [English](README.md)
+**買家把一盞提燈從單燈改成雙燈，還能沿用最便宜的報價嗎？**
 
-## 總數都是 500 件，為什麼不能接單？
+[開啟提燈工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [驗收報告](VERIFICATION.md) · [English](README.md)
+
+**商業問題**　料號沒變，採購表裡卻同時留著兩種規格。最低單價也可能伴隨超買、交期不足或漏算費用。
+
+**使用者**　國外業務、開發 PM、採購、品管與物流主管。
+
+**我的貢獻**　我把美國線商品開發的協調經驗整理成選款、修樣、版次和交付規則，以 AI 輔助實作原型與驗收測試。案例中 1,200 盞提燈、買方、工廠、交易及效益均為個人演練。圖片是原創 AI 概念示意，沒有使用任職公司的客戶資料或未公開設計。
+
+<br clear="right">
+
+## 解法與互動 Demo
+
+先試 [報價再審](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#review)。點「收到第一家 B 版」後，只有 Cedar 的 US$6,660 適用。改成「收到全部 B 版」，Moss 的 US$6,160 剛好能趕上第 50 天。計入模擬包裝、保險、稅費和目的地費用後，Moss 到倉金額為 US$7,090。此時要決定省下的 US$500 報價差額是否值得承擔零天緩衝。
+
+從首頁按「開始演練」可以完整走完 15 步。允許跳到任一頁試算，正式確認前須逐步覆核。更動上游條件會撤回後續確認。每一步都有修改、驗證和 JSON 匯出，匯入草稿後須重審。圖片只在當次本機頁面預覽。無寄信、下單或支付功能。
+
+| 工作流程 | 可以驗證的決策 |
+| --- | --- |
+| [市場情報](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#evidence) | 比較三個公開美國商品頁、標記可比限制，對照買手用語與樣本描述，列出待訪談的差異點。 |
+| [商品開發](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#brief) | 本機參考圖、文字風格檔、設計指引、材質工藝、包裝、首樣與修樣日期、買方選款和改版。 |
+| [海外業務](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#sales) | 核對通路與採購權、檢查英文草稿，匯出單筆商機給原有 [BD 漏斗](https://jeffery60201-sys.github.io/hovlem-agent-os/#bd)。匯入前請備份舊清單。 |
+| [到岸成本](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#cost) | EXW、FOB、CIF 採不同的費用加計方式。調整主運費和匯率，觀察對毛利及台幣支出的影響。 |
+| [供應鏈控制](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#qc) | 把入庫量改為 1,199，驗證庫存不足能否擋下出貨。再試驗貨超標和交期延誤。 |
+| [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) | 查看來源、正確率、漏答、耗時、成本假設與人工退回理由。另有[本機 API](eval/README.md)。 |
+| [ROI 試算](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/#roi) | 比較人工與輔助的工時、錯誤成本、每月淨效益及回收期。淨效益不為正時顯示無法回收。 |
+
+## 系統架構
+
+[流程規則](studio/model.js) 沿用[比價引擎](engine.js)、[原始改版案例](case/review.js)及[業務漏斗](pipeline.js)。[瀏覽器介面](studio/ui.js)負責輸入、操作紀錄和匯出。[本機工作台](workbench/README.md) 提供 SQLite、OCR、雙人覆核、模擬 ERP API 及選用的本機模型排序。Pages 不會啟動這些服務。
+
+## 測試結果與商業價值
+
+[驗收報告](VERIFICATION.md) 記錄重現方式及未通過的題目。原始檢索評測答對 5/6，包裝題因同義詞漏答。此設計協助識別需要原文覆核的回答，也把舊版報價、超購量和時程風險放在同一個決策點。尚無真實營收、效率或導入成效統計。
+
+## 限制與後續驗證
+
+三個競品頁只代表查閱當時的樣本，無法推算市場需求。5% 為本例自訂稅務壓力情境。[USITC 稅則](https://hts.usitc.gov/) 僅提供查核入口，實務須另核分類、原產地、進口日、估價、附加稅及排除條件。切換貿易條件時需重新輸入同口徑報價。本例採整批交貨，參考圖片由人員目視判讀。
+
+下一步以經授權的去識別資料比較錯用版次、誤擋和處理時間，再評估箱入倍數、分批出貨、保留測試集與多人覆核權限。商業版核心、真實名單與帳密均留在公開專案之外。
+
+## 離線版與獨立重算
+
+[下載完整 ZIP](https://github.com/jeffery60201-sys/hovlem-agent-os/archive/refs/heads/main.zip) 解壓後開啟 **studio/index.html**。離開前點「匯出全部」。舊版單檔下載僅含比價與業務漏斗。Node.js 24 可用完整匯出檔重新驗算，忽略檔案中的核准紀錄及總額。回傳碼 0 為試算完成、1 為格式錯誤、2 為流程尚有異常。容器命令與建置限制請見[英文說明](README.md#offline-use-and-independent-checks)。
+
+## 原有訂單與製造案例
+
+[訂單覆核](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/) · [工業案例](https://jeffery60201-sys.github.io/hovlem-agent-os/industrial/) · [報價改版](https://jeffery60201-sys.github.io/hovlem-agent-os/case/#3-3) · [本機工作台](workbench/README.md)
+
+### 總數正確，為什麼不能接單？
 
 買家要 300 件 P-20、200 件 P-21。工廠把 20 件填錯料號，總件數不變，金額卻差 US$6。[打開範例單](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)，先按「試著送審」，再套用原單數量。切換覆核人、核准、傳送後，重送一次，確認庫存只扣一次。
 

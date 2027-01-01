@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AI Evaluation Lab · HOVLEM</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../workbench/assist/retrieval.js"></script>
+  <script defer src="./lab.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header><nav><a id="back" href="../studio/index.html">← HOVLEM　/　Studio</a><span id="mode">離線摘錄 · BM25</span></nav></header>
+<main>
+  <section class="intro">
+    <div class="kicker">AI EVALUATION LAB　 /　 LT-12</div>
+    <h1>提燈改版後，還能信任舊答案嗎？</h1>
+    <p>用六道中英文問題測試檢索結果。試把包裝題的提問改成 <strong>carton inserts</strong>，重新測試，看同一份文件能否被找到。</p>
+    <p>模擬文件與問題，非 PAC 案例。只用範例資料。離開頁面前，請匯出要保留的結果。</p>
+  </section>
+  <section class="toolbar">
+    <button id="run" type="button">執行評測　↗</button>
+    <button id="download" class="quiet" type="button" disabled>匯出 JSON</button>
+    <button id="load" class="quiet" type="button">載入題組</button>
+    <input id="import" type="file" accept=".json" hidden>
+    <button id="reset" class="quiet" type="button">還原範例</button>
+    <label id="rerank" hidden><input id="model" type="checkbox"> 使用本機 Ollama 選文</label>
+  </section>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div id="metrics"></div>
+  <div class="two">
+    <section>
+      <details id="source">
+        <summary>文件與標準答案　/　Dataset</summary>
+        <p>保留適用版次。每題指定一份文件和一段逐字原文，或選擇「應拒答」。修改題組會清除本輪結果，請先匯出。</p>
+        <div id="documents"></div>
+        <button id="addDoc" class="quiet" type="button">＋ 文件</button>
+        <div id="cases"></div>
+        <button id="addCase" class="quiet" type="button">＋ 問題</button>
+        <button id="submit" type="button">重新評測 ↑</button>
+      </details>
+      <details id="pricing">
+        <summary>模型費用試算　/　Cost</summary>
+        <p>本頁沒有付費模型請求。可另填假設的用量與每百萬 token 費率來估算替代方案，不含設備和電力。</p>
+        <div class="grid">
+          <label>輸入 token<input id="input" type="number" min="0" max="1000000000" value="0"></label>
+          <label>輸出 token<input id="output" type="number" min="0" max="1000000000" value="0"></label>
+          <label>輸入費率 USD<input id="inputRate" type="number" step="any" min="0" max="100000" value="0"></label>
+          <label>輸出費率 USD<input id="outputRate" type="number" step="any" min="0" max="100000" value="0"></label>
+        </div>
+        <output id="estimate" aria-live="polite"></output>
+      </details>
+      <div class="method"><h2>評分方式</h2>
+        <p>第一則引文的文件代號和預期片段都相符，或系統依預期拒答，即通過。執行錯誤與引擎警告都計入失敗。</p>
+        <p>這個指標只衡量本次摘錄與拒答。人工覆核保留原分數，不能批准採購。每次執行時間因裝置而異。</p>
+      </div>
+    </section>
+    <section id="responses">
+      <div class="heading"><h2>逐題覆核</h2><label><input type="checkbox" id="fail"> 僅看未通過</label></div>
+      <div id="rows"></div>
+    </section>
+  </div>
+</main>
+</body></html>

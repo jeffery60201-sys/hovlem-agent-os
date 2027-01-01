@@ -23,14 +23,17 @@ const synonyms=[
 ];
 const clean=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
 const parts=s=>Array.from(s.matchAll(/\b[a-z]{1,9}-\d+[a-z0-9-]*\b/g),m=>m[0]);
-const revisions=s=>Array.from(s.matchAll(/(?:\brev(?:ision)?[. :]*([a-z0-9]+)\b|\b([a-z0-9])\s*版|版次\s*([a-z0-9]+)\b)/g),m=>m[1]||m[2]||m[3]);
+// Keep compact labels (RevB, Rev12, RevA2) without treating "review" as Rev IEW.
+// Multi-letter revisions need a separator, e.g. "Rev AB".
+const revisionPattern=/(?:\brev(?:ision)?(?:[. :]+|(?=(?:[a-z]?\d+|[a-z])\b))([a-z0-9]+)\b|\b([a-z0-9])\s*版|版次\s*([a-z0-9]+)\b)/g;
+const revisions=s=>Array.from(s.matchAll(revisionPattern),m=>m[1]||m[2]||m[3]);
 
 function tokenize(raw) {
   const value=clean(raw);
   const concepts=synonyms.filter(([,pattern])=>pattern.test(value)).map(([label])=>label);
   const terms=concepts.map(k=>'#'+k);
   const text=value.replace(/\b[a-z]{1,9}-\d+[a-z0-9-]*\b/g,' ')
-    .replace(/\brev(?:ision)?[. :]*[a-z0-9]+\b|\b[a-z0-9]\s*版|版次\s*[a-z0-9]+\b/g,' ')
+    .replace(revisionPattern,' ')
     .replace(/請問|請查詢|請幫我|什麼|多少|是否|如何|哪些|怎麼|可以|規定|範圍|是多少|要求|有沒有|是|的|嗎|要|該|為|與|和/gu,' ');
   for(const match of text.matchAll(/[a-z0-9]+(?:[.-][a-z0-9]+)*|[\p{Script=Han}]+/gu)){
     const word=match[0];

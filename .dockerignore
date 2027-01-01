@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!engine.js
+!pipeline.js
+!case/
+case/*
+!case/review.js
+!studio/
+studio/*
+!studio/model.js
+!studio/recheck.js
+

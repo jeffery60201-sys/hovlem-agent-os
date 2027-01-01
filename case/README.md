@@ -24,9 +24,9 @@ For illustration, each new quote adds $0.20 per lantern. Dollar differences are 
 
 ## How the work fits together
 
-- [HOVLEM Studio](https://www.hovlem.com/#studio) explores product specifications and prepares RFQs. The web preview and Windows workflow use different workbooks for training and supplier replies.
+- [Trade Studio](../studio/index.html) connects the buyer brief to supplier revisions, landed costs and inspection decisions for the same lantern.
 - [Agent OS](../README.md) links buyer follow-ups to quote comparisons. This standalone case reuses the [calculation engine](../engine.js) and adds revision checks. It never changes a deal. The supplier question is a template, and review never places an order.
-- The private HOVLEM trade workspace tracks product selection, sourcing, sampling, quotes, purchase orders, shipments, invoices and payments. A mock-model test verifies that a suggestion cannot approve a record. A separate simulated settlement rejects a payment above the outstanding balance. These tests and the private implementation are outside this repository.
+- [AI Evaluation Lab](../eval/index.html) tests retrieval against labeled synthetic documents and records a human review. It cannot approve an order.
 
 ## Product acceptance
 
