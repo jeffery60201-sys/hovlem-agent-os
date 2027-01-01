@@ -26,7 +26,15 @@ def mandarin(speaker, phrase):
         tokens.extend([initial or "Ø", part[len(initial):-1], part[-1]])
     if any(t not in speaker.config.phoneme_id_map for t in tokens):
         raise ValueError("Voice alphabet changed")
-    a = speaker.phoneme_ids_to_audio(speaker.phonemes_to_ids(tokens))
+    # The fixed syllables are already phonemized. Use the voice alphabet directly.
+    table = speaker.config.phoneme_id_map
+    ids = list(table["^"])
+    for token in tokens:
+        ids.extend(table[token])
+        if token in "12345.,":
+            ids.extend(table["_"])
+    ids.extend(table["$"])
+    a = speaker.phoneme_ids_to_audio(ids)
     return np.clip(a * (28200 / (np.max(np.abs(a)) + 1e-6)), -32000, 32000).astype("<i2").tobytes()
 
 
