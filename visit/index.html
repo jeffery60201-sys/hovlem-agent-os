@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>工廠訪廠 AI 助理 · HOVLEM</title>
+<meta name="description" content="整理訪廠筆記、追蹤異常、覆核改善佐證。Local factory visit notes, issue tracking and follow-up with a bilingual text classifier.">
+<link rel="stylesheet" href="visit.css">
+<script defer src="model.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="../"><svg width="28" height="25" viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM</a>
+<span class="eyebrow sub">FIELD NOTES</span>
+<nav><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/visit" data-en="Code & tests ↗">程式與測試 ↗</a><button id="lang">English</button></nav>
+</div></header>
+<main class="wrap">
+<noscript>請啟用 JavaScript。Enable JavaScript to classify notes on this device.</noscript>
+<section class="hero">
+<svg viewBox="0 0 450 168" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+ <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" opacity=".15"/></pattern><pattern id="slats" width="7" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V10" opacity=".56"/></pattern></defs>
+ <path fill="url(#grid)" stroke="none" d="M0 0h450v168H0z"/>
+ <path d="M12 146h433M50 146V80l60-29v29l60-29v29l60-29v29l60-29v95M50 88h240M50 113h240M35 151h115m150 0h110M290 82h100v64M353 82V39h19v43M353 45h19m-19 5h19M314 82V20h24v62m-24-55h24m-24 6h24"/>
+ <path fill="url(#slats)" d="M65 95h210v11H65zM112 121h38v25h-38zm53 0h38v25h-38zm53 0h38v25h-38z"/>
+ <path d="M63 146v-25h30v25m-15-25v25M306 92h70v20h-70zm0 10h70m-55-10v20m14-20v20m14-20v20m14-20v20M306 146v-24h22v24"/>
+ <g stroke="#ffbf75" stroke-width="2"><path d="M346 146v-18h24v18m0 0v-18h24v18m-36-18v-18h24v18m-12-18v7m12 11v7m-24-7v7"/><path d="m34 46 8 8 18-22"/></g>
+ <path d="M21 42a20 20 0 1 0 40 12M22 41a20 20 0 0 1 29-11M335 15h61m18 0v125m-5-121 10-9m-10 138 10-9" opacity=".55"/>
+</svg>
+<div><span class="eyebrow" data-en="ON-DEVICE AI　 /　 NO API KEY">本機 AI 分類　 /　 免 API 金鑰</span>
+<h1 data-en="Factory visit assistant">工廠訪廠 AI 助理</h1>
+<p data-en="Turn field notes into assigned actions. Review evidence before closing a finding.">從現場筆記找出異常，確認責任人和期限，收到改善佐證再結案。</p>
+</div>
+</section>
+<div class="layout">
+<section class="card input">
+<div class="bar"><h2 data-en="Visit notes">訪廠筆記</h2><span id="demoTag" class="chip" data-en="Fictional example">虛構示範</span></div>
+<label><span data-en="Factory / project code">工廠或專案代號</span><input id="site" maxlength="60" autocomplete="off"></label>
+<div class="two">
+<label><span data-en="Visit date">訪廠日</span><input type="date" id="date" min="1900-01-01" max="2199-12-31"></label>
+<label><span data-en="Review as of">追蹤基準日</span><input type="date" id="asOf" min="1900-01-01" max="2199-12-31"></label>
+</div>
+<div class="bar before"><label for="notes" data-en="One observation per line">現場紀錄，每行一件事</label><button id="sample" class="link" data-en="Load demo">載入範例</button></div>
+<textarea id="notes" maxlength="32000" spellcheck="false"></textarea>
+<p class="subtle" data-en="Use | Owner: QA | Due: 2027-01-05 | High or Normal. Blank fields need review. Up to 50 lines.">用「｜負責：品管組｜期限：2027-01-05｜重大」標註，也可填「一般」。最多 50 行。</p>
+<div class="buttons"><button class="primary" id="run" data-en="Analyze notes →">AI 整理筆記 →</button><button id="new" data-en="New visit">新訪廠</button></div>
+<p role="alert" id="inputMsg" class="error"></p><button class="link" hidden id="revert" data-en="Revert input edits">還原原文與追蹤進度</button>
+<div class="archive">
+<p data-en="This tab only. Save a file to keep your work. Reopening requires a fresh review.">資料只留在分頁，離開前請存檔。重開檔案需重新覆核。</p>
+<div class="bar"><button class="link" id="save" data-en="↓ Save JSON">↓ 儲存進度</button><button class="link" id="load" data-en="↑ Open JSON">↑ 讀取進度</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+</section>
+<section class="results">
+<div class="bar title"><h2 data-en="Action tracker">改善追蹤</h2><button class="outline" id="report" data-en="Summary & email ↗">訪廠報告與英文信 ↗</button></div>
+<div id="metrics" class="metrics" aria-label="Filters"></div>
+<p id="hint"></p>
+<div id="items"></div>
+<p class="status" role="status" id="status"></p>
+</section>
+</div>
+<footer><span data-en="Synthetic data · The local model suggests categories. You decide what to track. No email is sent.">虛構案例 · 本機模型只建議分類，列管與結案由你決定。系統不寄信。</span>
+<a href="https://github.com/jeffery60201-sys/hovlem-agent-os/blob/main/visit/README.md" data-en="Model & limitations ↗">模型與限制 ↗</a></footer>
+</main>
+<dialog id="out" aria-labelledby="outTitle">
+<div class="bar"><h2 id="outTitle" data-en="Visit report">訪廠報告</h2><button id="exit" data-en="Close">關閉</button></div>
+<pre id="summary"></pre><button id="download" data-en="↓ Internal report (.txt)">↓ 下載內部報告 (.txt)</button>
+<button class="outline" id="csv" data-en="↓ Action list (.csv)">↓ Excel 追蹤清單 (.csv)</button>
+<h3 data-en="English follow-up for the factory">給工廠的英文追蹤信</h3>
+<p class="subtle" data-en="Only reviewed action text, case IDs, categories and dates go into the draft. Check the text before sending it yourself.">草稿只引用已列管的英文要求、編號、類別和日期。請自行確認內容後寄出。</p>
+<pre id="draft" lang="en"></pre><button id="copy" class="primary" data-en="Copy email draft">複製英文草稿</button><p id="copyMsg" role="status"></p>
+</dialog>
+</body></html>

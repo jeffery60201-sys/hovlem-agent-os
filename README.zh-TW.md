@@ -14,6 +14,7 @@
 
 | 試用流程 | 哪個環節需要停下來確認？ |
 | --- | --- |
+| [工廠訪廠 AI 助理](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/) | 兩盞提燈閃爍，複驗逾期，首件檢驗少了期限。覆核[本機分類建議](visit/README.md)，追蹤改善並產生英文草稿。 |
 | [外貿工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/) | 篩選進口商、核對 PO、PI 與裝箱單，找出一美分的價差。[文件匯入與測試](team/desk/README.md) |
 | [五個外貿 Agent](https://jeffery60201-sys.github.io/hovlem-agent-os/team/) | 把期限從 45 天改到 50 天，看採購為何換廠，再試驗貨異常與短收。[操作與測試](team/README.md) |
 | [掃描報價單](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/) | 工廠說 35 天出廠，為何 45 天到不了倉？[本機 OCR、引用依據與 MCP](quote-lab/README.md) |

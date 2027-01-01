@@ -1,5 +1,25 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Factory visit assistant · 訪廠異常追蹤](visit/README.md)
+
+Scoped verification on Windows with Node.js 24.24.0, Playwright 1.61.1 and Chrome 159.0.8154.113. This stand-alone example uses synthetic notes only.
+
+~~~sh
+node --test visit/model.test.js visit/workflow.test.js visit/visit.test.js
+node visit/evaluate.cjs
+node visit/benchmark.cjs
+node visit/verify-ui.cjs
+~~~
+
+| Check | Result |
+| --- | --- |
+| [Classifier](visit/model.test.js) and [workflow](visit/workflow.test.js) with [regressions](visit/visit.test.js) | All 18 Node test entries passed. One entry runs 23 classifier examples against both module formats. |
+| [Evaluation](visit/evaluate.cjs) | Development set 27/30 after tuning. Fresh set 26/40 including eight correct deferrals. Of 32 actionable notes, 18 were classified correctly, 12 deferred and two misclassified. [Error breakdown](visit/README.md) |
+| [Offline browser](visit/verify-ui.cjs) | Passed with four widths from 320 to 1,280 px and both languages. Reviewed a missing date, a late action, closure without and with evidence, edits, an exclusion, download and re-import, a broken input file and the clipboard stub. No HTTP requests observed. |
+| [Local benchmark](visit/benchmark.cjs) | Warmed processing of 40 lines across 100 runs took 8.87 ms at p50 and 20.69 ms at p95 on this machine. Excludes typing, page load and human work. |
+
+模型只提議分類。標籤解析、追蹤、到期判斷和英文信件由本機程式處理。測試未衡量真實工廠的準確率、改善達成率或人工作業節省時間。
+
 ## 2027-01-02 · [Carton Lab · 整箱與價格級距](cartons/README.md)
 
 Windows, Node.js 24.24.0, Playwright 1.61.1, local Chrome 159.0.8154.113. All **23 scoped Node tests** passed. The offline browser check passed separately.

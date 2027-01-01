@@ -14,6 +14,7 @@ The challenge uses its own fictional quotes. The longer walkthrough follows a se
 
 | Try a workflow | What should stop the order? |
 | --- | --- |
+| [Factory visit assistant](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en) | Two lights flicker, a retest is late and one deadline is missing. Check the [local classifier](visit/README.md), confirm actions and review evidence. |
 | [Trade Desk](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/) | Match a PO, invoice and packing list. Catch a one-cent discrepancy. [Imports and tests](team/desk/README.md) |
 | [Five trade agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/) | Track two quotes, a failed inspection and a shortage. [Replay and local model](team/README.md) |
 | [Scanned quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/) | A 35-day factory lead can miss a 45-day warehouse deadline. [OCR, retrieval and MCP](quote-lab/README.md) |
