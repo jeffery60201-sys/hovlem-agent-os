@@ -2,6 +2,8 @@
 
 **[開始演練 · Run the order](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)**　·　[本機模型 · Local model](LOCAL.md)　·　[驗收紀錄 · Verification](../VERIFICATION.md)
 
+**[Open the multi-order desk · 多筆訂單工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/)**　從開發名單建立模擬訂單，逐筆比對 PO、PI 與裝箱單，另登錄驗貨與實收。[本機匯入與儲存](desk/README.md)
+
 美國買家要 1,200 盞 LT-12 B 版雙燈提燈。採購看到兩張報價，其中一張便宜 US$180，卻晚了三天。要選哪一家？如果首批只收到 688 件，重送第二張收貨單會不會把差額沖掉？
 
 ### 三個操作，走完一張訂單

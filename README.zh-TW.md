@@ -6,6 +6,8 @@
 
 [開啟提燈工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [驗收報告](VERIFICATION.md) · [English](README.md)
 
+**[開啟外貿工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/)**　篩選美國進口商，核對 PO、PI 和裝箱單，再分開登錄倉庫實收。試試 PO-202 的一美分價差，以及 PO-203 的裝箱異常。[文件匯入、本機資料庫與測試](team/desk/README.md)
+
 **[五個外貿 Agent，從詢價跑到收貨](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)**　試著把到倉期限從 45 天改成 50 天，看採購為何換廠。再挑戰驗貨異常與短收 12 件。可逐步查看判讀依據、英文草稿與人工覆核紀錄。[操作與測試](team/README.md)
 
 **[報價單辨識與交期核對](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)**　工廠說 35 天出廠，買家要求 45 天到倉。查出 13 天運輸依據，再試舊版報價與一美分的差額。[本機 OCR、引用式知識庫與 MCP 操作](quote-lab/README.md)

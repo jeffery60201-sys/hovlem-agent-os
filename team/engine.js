@@ -59,7 +59,10 @@
       const recount=next.major!==data.major||next.critical!==data.critical;
       if(recount&&!Object.hasOwn(changes,'inspection'))next.inspection=data.inspection+1;
       roles.validate(next);
-      if((recount||next.inspection!==data.inspection)&&next.inspection<=data.inspection)
+      // The desk collects the first report after price review. R1 is still unused until
+      // the quality role has actually evaluated a sample, even after an upstream edit.
+      const used=events.some(e=>e.role==='quality'&&['HOLD','REVIEW','DONE'].includes(e.event));
+      if(next.inspection<data.inspection||(used&&recount&&next.inspection===data.inspection))
         throw Error('Use a new inspection number');
       const changed=Object.keys(next).filter(k=>next[k]!==data[k]);
       if(!changed.length)return snapshot();

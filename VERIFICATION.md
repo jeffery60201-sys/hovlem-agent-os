@@ -1,5 +1,24 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Trade Desk and local archive](team/desk/README.md)
+
+Windows, Node.js 24.24.0, Python 3.12. The combined suite passed 62 JavaScript tests (33 existing team tests and 29 additions) and 20 Python tests. The [setup notes](team/desk/IMPORT.md) list the Python dependencies.
+
+~~~sh
+node --test "team/*.test.js" "team/desk/*.test.js"
+python -m unittest discover -s team/desk -p "test_*.py"
+~~~
+
+| New checks | Passed | Scope |
+| --- | ---: | --- |
+| [Cases](team/desk/cases.test.js) and [regressions](team/desk/regression.test.js) | 18 | PO, PI, PL, evidence scope, separate inspection and receipt entries, holds and corrections |
+| [Prospects](team/desk/prospects.test.js) | 7 | Local filtering, duplicate domains, suppression and draft eligibility |
+| [Archive](team/desk/archive.test.js) | 4 | Atomic writes, versions, CLI round trips and superseded reviews |
+| [File reader](team/desk/test_read_docs.py) | 6 | Generated XLSX and text PDF fixtures, CSV, text, validation and rejection |
+| [Email attachments](team/desk/test_mail_docs.py) and [read-only IMAP adapter](team/desk/test_gmail_one.py) | 14 | Synthetic email and simulated IMAP responses only |
+
+A generated four-sheet workbook made one PO-201 version on two imports. In a separate terminal run, a reviewed order reached SHORT at 688 + 500 and CLOSED after another 12 units. SQLite history preserved the transitions. The [DOM check](team/desk/verify-ui.cjs) also exercised the lead-to-order handoff, document correction, reinspection, duplicate-click protection and internal export. This was a local DOM simulation with linkedom 0.18.13. No live mailbox, live model, production transactions or hosted browser layout were tested.
+
 ## 2027-01-02 · [Five-agent trade workflow](team/README.md)
 
 On Windows with Node.js 24.24.0, all 33 tests passed in the three suites below. No tests were skipped.

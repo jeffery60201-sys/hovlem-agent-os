@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>外貿工作台 · HOVLEM Trade Desk</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="../../quote-lab/knowledge.js"></script>
+<script defer src="../../quote-lab/core.js"></script>
+<script defer src="../../receipts/ledger.js"></script>
+<script defer src="../roles.js"></script>
+<script defer src="../engine.js"></script>
+<script defer src="../replay.js"></script>
+<script defer src="core.js"></script>
+<script defer src="prospects.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../"><svg width="27" height="23" viewBox="0 0 38 34" aria-hidden="true"><path fill="#ffc785" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM <span>Trade Desk</span></a>
+<nav><a href="../">五個角色</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/team/desk">程式與測試 ↗</a></nav></div></header>
+<main class="wrap">
+<div class="bar intro"><div><small>U.S. TRADE OPERATIONS　 /　 模擬資料</small><h1>外貿工作台</h1>
+<p>從開發名單到分批入庫，逐筆核對每份訂單的下一步。</p></div>
+<div class="tabs" aria-label="工作區"><button id="ordersTab" aria-pressed="true">訂單管理</button><button id="leadsTab" aria-pressed="false">客戶開發</button><button id="rulesTab" aria-pressed="false">查詢規範</button></div></div>
+<noscript>請啟用 JavaScript 進行本機演練。</noscript>
+<p id="message" role="status"></p>
+<section id="orders">
+<div class="metrics" id="metrics" aria-label="案件篩選"></div>
+<div class="split">
+<aside class="box"><div class="bar"><h2>待辦清單</h2><button class="link" id="all">顯示全部</button></div>
+<label class="search">查詢訂單<input id="find" type="search" placeholder="訂單編號、客戶或料號"></label>
+<div id="queue"></div>
+<details><summary>匯入模擬文件</summary><p>貼上一組 PO、PI 和兩批裝箱單的 JSON 陣列。請勿放入真實資料。相同單號不會覆蓋原案。</p>
+<button id="fill">填入範例</button><label>文件內容<textarea id="raw" rows="6" maxlength="32000" spellcheck="false"></textarea></label>
+<button id="import">加入待辦</button>
+<p><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/blob/main/team/desk/IMPORT.md">Excel、文字 PDF 與本機匯入說明 ↗</a></p></details>
+</aside>
+<article class="box" id="detail" tabindex="-1"><div class="bar"><div><small id="account"></small><h2 id="order">正在核對文件…</h2></div><button id="download">下載覆核紀錄 ↓</button></div>
+<div id="roles"></div>
+<section class="action"><div class="bar"><h3 id="phase"></h3><span id="source"></span></div>
+<p id="todo"></p><div id="problems"></div><div id="evidence"></div>
+<div class="controls" id="actions"></div><p id="feedback" role="status"></p></section>
+<div class="bar"><h3>文件比對</h3><span id="total"></span></div>
+<div class="table"><table><thead><tr><th>單據</th><th>規格</th><th>件數</th><th>單價</th><th>批次或條件</th></tr></thead><tbody id="documents"></tbody></table></div>
+<p class="muted">裝箱單記錄預定出貨量。倉庫實收須另外登錄。</p>
+<details id="trace"><summary>開啟五個角色的交接紀錄</summary><div id="events"></div></details></article>
+</div></section>
+<section id="leads" hidden><div class="split">
+<aside class="box"><h2>進口商與批發商</h2><label class="search">搜尋本機名單<input id="query" type="search" placeholder="公司、網域或產業"></label><p id="counts"></p><div id="results"></div></aside>
+<article class="box"><small id="leadState"></small><h2 id="company"></h2><p id="why"></p>
+<div id="contact"></div><p>同一網域如有拒絕聯繫或歷史接洽紀錄，會停止產生草稿。本例只查詢內建名單，不連網或自動寄信。</p></article></div></section>
+<section id="rules" hidden><div class="box"><small>LT-12　 /　 REV B</small><h2>規格、報價與交期</h2><p>輸入規範編號或關鍵字，查看本案例採用的條文。</p>
+<label class="search">查詢內容<input id="question" type="search" value="到倉交期" maxlength="160"></label><div id="suggestions" class="controls"></div>
+<div id="answers"></div></div></section>
+<footer>模擬訂單與客戶僅供演練。五個角色使用已保存的 AI 建議及本機規則，這個頁面不傳送文件、不執行即時模型推論。重新整理會清除本頁進度。<br>
+<a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/team/desk#local">在本機使用 SQLite、郵件附件和 Ollama ↗</a></footer>
+</main></body></html>

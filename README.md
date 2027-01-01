@@ -6,6 +6,8 @@
 
 [Open Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [繁體中文](README.zh-TW.md) · [AI Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [Verification report](VERIFICATION.md)
 
+**[Open Trade Desk](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/)** · Test a one-cent price mismatch, a short packing list and a warehouse shortage. Search a synthetic buyer list and hand a new order to five roles. [Document imports, local archive and tests](team/desk/README.md)
+
 **[Run one order through five agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)** · Compare two quotes, review a price, stop a failed inspection and reconcile a 12-unit shortage. Each role shows its evidence and decision source. [Replay, local model and tests](team/README.md)
 
 **[Check a scanned supplier quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)** · A 35-day production lead misses a 45-day warehouse deadline. See why, switch to 50 days and introduce a one-cent discrepancy. [Local OCR, cited retrieval and MCP tools](quote-lab/README.md)
