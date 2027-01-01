@@ -6,6 +6,21 @@
 
 A factory visit often ends with observations scattered across notes. This local tool suggests a topic for each line, flags missing owners or dates and tracks corrective actions. The visitor decides what needs follow-up and reviews the evidence.
 
+## 訪廠後的四個決定 · Field review v3
+
+**[先試範例 6](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=promise)**　買家要 7 月 5 日，工廠只確認 7 月 9 日。哪個日期可以放進回覆？
+
+| 工具 | Try it in English |
+| --- | --- |
+| [交期判讀](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=promise) | [Ship dates](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=promise) · Separate requests, commitments and withdrawals. Review the source before copying drafts. |
+| [供應商資料庫](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=vendors) | [Supplier records](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=vendors) · Track quotes, delivery, inspection, claims, corrective actions and samples in this browser. |
+| [工時計量](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=timing) | [Time study](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=timing) · Compare manual work with assisted work including review time. Export before closing the tab. |
+| [辨識驗證](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=proof) | [Recognition tests](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=proof) · Compare three synthetic products under changed light and alignment. See [speech results](PILOT.md). |
+
+[盤點、流程與實測限制](PILOT.md) · [English walkthrough and changelog](RELEASE.md) · [Automated tests and real model run](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/runs/53196182433)
+
+供應商紀錄儲存在此瀏覽器。試用範例與自建資料分開。主頁筆記、週報歷史與工時研究各自另存。請勿把備份檔或機密資料放在公開網站。合成語音和圖像測試無法代替產線驗收。
+
 ## Field tools v2 · 四個訪廠工具
 
 | 直接試用 | How to use |
@@ -79,7 +94,7 @@ node visit/benchmark.cjs
 
 ## Data handling · 使用範圍
 
-Use fictional or anonymized notes on the public demo. The page processes text in its tab. It does not send messages or approve shipments. JSON, TXT and CSV are **internal, unencrypted files** that may contain all notes and names. Save JSON before leaving to keep progress. Reopening a file rechecks the schema and recomputes model suggestions. Save the supplier history JSON separately. This prototype has no shared database or user access control. This is a single-user prototype.
+Use fictional or anonymized notes on the public demo. The page processes text in its tab. It does not send messages or approve shipments. JSON, TXT and CSV are **internal, unencrypted files** that may contain all notes and names. Save JSON before leaving to keep progress. Reopening a file rechecks the schema and recomputes model suggestions. Visit scores, persistent supplier records and time study exports have separate formats. The IndexedDB supplier records persist in this browser until cleared. This prototype has no shared database or user access control. This is a single-user prototype.
 
 公開展示限用虛構或去識別筆記。下載檔請自行保管，勿放在公開儲存庫。工具不會自動上傳筆記，沒有多使用者權限、檔案加密或正式稽核流程。現場使用前仍需組織授權和驗收。
 

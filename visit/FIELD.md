@@ -1,4 +1,4 @@
-# Factory visit assistant v2 · 操作與驗證
+# Factory visit assistant · 錄音、照片與週報操作
 
 [Open the app](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/) · [English](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en) · [Review workflow](README.md)
 
@@ -7,7 +7,7 @@
 ## 1. Voice notes · 錄音和逐字稿
 
 - [開啟錄音工具](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=audio)。按「開始錄音」才要求麥克風權限。說完按停止，或選手機錄音檔。可先按「另存錄音」保留副本。單段上限約 2 分鐘、20 MB，能讀取的音檔由瀏覽器決定。手機不支援時請換 WAV 或匯入 UTF-8 TXT。
-- 選中文或英文並按「載入 Whisper 並轉寫」。模型首次載入需要網路與足夠記憶體。轉寫結果可能漏字、寫錯數量、轉成簡體或分段錯誤。請每行留一件觀察，核對人名、數字和日期，再加入筆記。責任人、期限和優先度仍需標籤或手動補齊。
+- 選中文或英文並按「載入 Whisper 並轉寫」。模型首次載入需要網路與足夠記憶體。轉寫結果可能漏字、寫錯數量、轉成簡體或分段錯誤。請每行留一件觀察，核對人名、款號、件數、日期和發話人，勾選確認後再加入筆記。修改文字後須重新確認。責任人、期限和優先度仍需標籤或手動補齊。
 - [speech.js](speech.js) handles recording, playback and conversion to 16 kHz mono. [asr-worker.js](asr-worker.js) loads [Transformers.js](https://github.com/huggingface/transformers.js) 3.7.2 from jsDelivr and the quantized [multilingual Whisper Tiny model](https://huggingface.co/onnx-community/whisper-tiny/tree/main/onnx) from Hugging Face. The application passes samples to a local Web Worker after loading. It has no hosted audio transcription endpoint or API key. The third-party downloads require connectivity and may expose network metadata. For sensitive use, review and host dependencies yourself or use approved offline tooling.
 - Use the HTTPS site or serve a checkout on localhost, for example `python -m http.server 8000 --bind 127.0.0.1 --directory visit` from the repository root. Opening a local file supports manual notes and TXT import. Browser voice inference needs the worker over HTTPS or localhost.
 
@@ -16,7 +16,7 @@
 Use Python 3.11+ with the open-source [faster-whisper](https://github.com/SYSTRAN/faster-whisper) package and a compatible **local** CTranslate2 Whisper model. Prepare dependencies and model files before going offline. The directory must include model.bin, config.json and tokenizer.json. From the repository root, replace the sample paths with approved local paths.
 
 ~~~sh
-python -m pip install faster-whisper
+python -m pip install faster-whisper==1.2.1 av==16.0.1
 python visit/transcribe.py recording.m4a --model-dir /path/to/local-model --output observations.txt --language zh
 ~~~
 
@@ -42,6 +42,8 @@ The [CLI](transcribe.py) uses CPU int8, offline mode and voice activity detectio
 選截止日後自動統計含當日在內的七天。先看本週新增訪廠數和結案件數，再看累計到期事項的準時率、尚未結案的重大事項及逾期編號。只有已記入歷史的資料會出現在週報，請先儲存最新狀態。內容可複製或下載 TXT，沒有背景排程或自動寄信。
 
 Weekly closures use the actual closure dates in the latest available saved records. A later correction or reopening can change a reconstructed report. Save the dated TXT if you need the report as issued. This local snapshot history is editable and does not constitute an audit log.
+
+實際 Whisper 模型與三類合成圖測試請見 [v3 驗證紀錄](PILOT.md)。
 
 ## Reproduce the checks
 

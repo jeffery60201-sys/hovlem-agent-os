@@ -14,7 +14,7 @@ The challenge uses its own fictional quotes. The longer walkthrough follows a se
 
 | Try a workflow | What should stop the order? |
 | --- | --- |
-| [Factory visit assistant](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en) | [Compare photos](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=photo), turn voice notes into findings and review [supplier performance](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=week). [Local classifier](visit/README.md) · [Setup and tests](visit/FIELD.md) |
+| [Factory visit assistant](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en) | [Which ship date did the factory confirm?](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=promise) Check the source, [compare images](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=proof), [review supplier records](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=vendors) and [time the work](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=timing). [Walkthrough](visit/RELEASE.md) · [Tests and limits](visit/PILOT.md) |
 | [Trade Desk](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/) | Match a PO, invoice and packing list. Catch a one-cent discrepancy. [Imports and tests](team/desk/README.md) |
 | [Five trade agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/) | Track two quotes, a failed inspection and a shortage. [Replay and local model](team/README.md) |
 | [Scanned quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/) | A 35-day factory lead can miss a 45-day warehouse deadline. [OCR, retrieval and MCP](quote-lab/README.md) |

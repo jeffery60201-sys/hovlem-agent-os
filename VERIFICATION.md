@@ -1,5 +1,21 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Factory visit assistant v3 · 訪廠後的交期覆核](visit/PILOT.md)
+
+[Try Example 6](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=promise) · [Source tested](https://github.com/jeffery60201-sys/hovlem-agent-os/tree/718209e09308a4c04be38d4ca10804b86ba2a930/visit) · [GitHub Actions run](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/runs/53196182433) · [Change notes](visit/RELEASE.md)
+
+| Layer | Evidence |
+| --- | --- |
+| Unit and workflow checks | 83 Node.js tests and 14 Python tests passed locally. The suite also ran on Ubuntu 24.04 in Actions. |
+| Browser checks | All five Playwright scripts passed on local Chrome 159 and hosted Chrome 158. Includes the original review/export flow, audio stubs, paired pictures, IndexedDB, backup validation, clock/session behavior and both languages. The new tool dialogs ran at widths of 320, 390, 768 and 1280 CSS pixels. |
+| Ship dates | 29 automated test entries in [promises.test.js](visit/promises.test.js). The demo separates a buyer request on July 5 from a confirmed shipment on July 9. A subsequent withdrawal clears that date. |
+| Images | 30/30 expected decisions across three synthetic objects under controlled transformations. No field defect rate inferred. |
+| CPU speech | Six synthetic clips across three scripts. The real multilingual Whisper Tiny model matched 23/24 selected fields. A mixed-language SKU was missed. Product names were outside this score. |
+| Browser speech | Two separate synthetic clips decoded with the real quantized browser model. Both returned text, including a Mandarin homophone error. No browser field accuracy claim. |
+| Paired timing | Ten scripted pairs per language, verified independently. No human baseline, field pairs or ROI claim. |
+
+The v2 record below describes the earlier test environment. v3 adds model inference and explicit verification of transcript fields. See [limitations and reproduction](visit/PILOT.md).
+
 ## 2027-01-02 · [Factory visit tools v2 · 現場紀錄到主管週報](visit/FIELD.md)
 
 Windows, Node.js 24.24.0, Python 3.12, Playwright 1.61.1 and Chrome 159.0.8154.113. See [commands and scope](visit/FIELD.md).
