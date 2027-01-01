@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>兩批都到了，還缺幾件？｜HOVLEM</title>
+<meta name="description" content="分兩批收貨，核對計畫與實收差異，重送收貨單，補收後結案。">
+<link rel="stylesheet" href="receipts.css">
+<script defer src="ledger.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="../index.html"><svg viewBox="0 0 38 34" width="28" height="25" aria-hidden="true"><path fill="#ff805b" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM</a>
+<nav aria-label="其他案例"><a href="../demo/index.html">訂單核對</a><a href="../studio/#qc">出貨檢查</a></nav>
+</div></header>
+<main class="wrap">
+<div class="row intro">
+<div><small>RECEIVING　/　LT-12　·　模擬收貨</small>
+<h1>兩批都到了，還缺幾件？</h1>
+<p>訂單共 1,200 盞提燈。跟著倉庫登記兩批實收，再試著重送同一張收貨單。</p></div>
+<button id="reset" class="secondary">↺ 重新開始</button>
+</div>
+<noscript>請啟用 JavaScript 操作收貨示範。</noscript>
+<div class="layout">
+<div class="stack">
+<section aria-labelledby="order">
+<div class="row"><h2 id="order">收貨進度</h2><span id="status" class="badge">等待入庫</span></div>
+<div class="summary">
+<div>訂購量<b>1,200</b></div>
+<div>已入庫<b id="received">0</b></div>
+<div>未交量<b id="open">1,200</b></div>
+</div>
+<progress id="meter" max="1200" value="0" aria-label="入庫進度"></progress>
+<table aria-label="各批交付數量，單位為件">
+<thead><tr><th>批次</th><th>預計</th><th>實收</th><th>未交</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="caption">單位為件。未交量包含還沒到貨的批次，補收會計入原批次。</p>
+</section>
+<section class="guide" aria-label="收貨模擬">
+<small id="step"></small>
+<h2 id="task"></h2>
+<p id="hint"></p>
+<button id="next"></button>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<button class="secondary" id="dismiss" hidden>確認這筆不入庫，繼續演練</button>
+<div class="tests" id="tests" hidden>
+<h3>試試例外情況</h3>
+<div class="actions">
+<button class="secondary" id="over">A 批補收 13 件</button>
+<button class="secondary" id="conflict">B 單改為 499 件</button>
+<button class="secondary" id="invalid">登記 0 件</button>
+</div></div>
+</section>
+</div>
+<div class="stack">
+<section aria-labelledby="history">
+<div class="row"><h2 id="history">收貨紀錄</h2><span class="caption" id="counter"></span></div>
+<p id="empty">尚未登記。按下「實收 688 件」開始。</p>
+<ol id="events" aria-label="最新操作在前"></ol>
+</section>
+<section class="letter" aria-labelledby="mail">
+<div class="row"><h2 id="mail">買家更新草稿</h2><span class="badge">人工審核</span></div>
+<p id="noMail">第一次收貨後，這裡會顯示給買家的英文進度說明。</p>
+<p id="paused" hidden>有一筆未入庫的模擬例外待覆核，已暫停草稿。請先核對收貨紀錄。</p>
+<div id="message" hidden>
+<div id="schedule"><label for="time">下一個工作日回報時間（美東）</label><input id="time" type="time" value="15:00"></div>
+<p id="advice" class="caption">僅約定下次回報時間，工廠尚未確認補貨日期。</p>
+<div lang="en" id="draft"></div>
+<button class="secondary" id="copy">複製英文草稿</button>
+<span id="copied" role="status"></span>
+</div>
+</section>
+</div>
+</div>
+<footer><span>虛構情境，僅保留在本頁。未連接 ERP，不會寄信。</span><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/receipts">程式與測試 ↗</a></footer>
+</main>
+</body>
+</html>

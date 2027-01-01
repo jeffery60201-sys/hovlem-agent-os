@@ -1,5 +1,11 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Split receipts](receipts/README.md)
+
+The standalone LT-12 receiving exercise has 12 passing checks under Node.js 24.24.0 on Windows. Run `node --test receipts/ledger.test.js`. The accepted total is 688 → 1,188 → 1,188 on replay → 1,200 after the make-up receipt. A changed ID payload or excess quantity pauses posting and the buyer draft until the simulated exception is dismissed. A local DOM simulation exercised the steps, draft, exception handling and reset. This is a separate test run from the historical project reports below. There is no shared database, real shipment, email delivery or cross-session retry protection.
+
+## Earlier verification
+
 2027-01-01 · Windows / Node.js 24.24.0 / Chrome 159 · Synthetic fixtures only
 
 ## Scope and baseline / 版本範圍

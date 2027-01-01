@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+:root{--ink:#132d40;--quiet:#506877;--line:#d5e0e5;--sea:#006c63;--mint:#e8f6f2;--alert:#a43517}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.62 "Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;margin:6px 0}h2{font-size:20px}h3{font-size:15px}
+p,.caption,footer{color:var(--quiet)}
+a{color:var(--sea);font-weight:650;text-underline-offset:4px}
+:focus-visible{outline:3px solid #db5f15;outline-offset:3px}
+button,input{font:inherit;border-radius:8px;padding:9px 14px;color:inherit;border:1px solid #b9cbd3;background:white;max-width:100%;min-height:42px}
+button{cursor:pointer;font-weight:650}
+button:hover{background:#e5eff4}
+.wrap{max-width:1070px;width:92%;margin:auto}
+.row,nav,.brand,footer,#schedule,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--ink);color:white;padding:15px 0}
+header a{color:white;text-decoration:none}header a:hover{text-decoration:underline}
+.brand{font-size:18px;letter-spacing:.08em;gap:9px}nav{font-size:14px;gap:22px}
+.intro{padding:30px 0 24px}
+small{letter-spacing:.09em;font-size:12px;font-weight:750;color:var(--sea)}
+.layout,.stack,.summary{display:grid;gap:18px;align-items:start}
+.layout{grid-template-columns:1.12fr 1fr}
+.stack{min-width:0}
+section{padding:22px 24px;border-radius:14px;border:1px solid var(--line);background:white;min-width:0;box-shadow:0 3px 8px #132d4005}
+.badge{font-size:13px;border-radius:20px;padding:3px 11px;font-weight:650;color:var(--sea);background:var(--mint)}
+.warning,#paused{color:var(--alert);background:#fff1e9}
+#paused{padding:12px;margin-top:14px;border-radius:8px}
+#dismiss{width:100%;margin-top:14px;color:var(--alert);border-color:var(--alert)}
+.summary{grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 10px;font-size:14px;color:var(--quiet)}
+.summary b{display:block;color:var(--ink);font-size:clamp(23px,3vw,33px);line-height:1.28}
+#received{color:var(--sea)}
+progress{display:block;appearance:none;width:100%;height:8px;border:0;border-radius:6px;overflow:hidden;background:#e4ecee;accent-color:var(--sea)}
+progress::-webkit-progress-bar{background:#e4ecee}
+progress::-webkit-progress-value{background:var(--sea)}
+progress::-moz-progress-bar{background:var(--sea)}
+table{border-collapse:collapse;width:100%;text-align:right;margin:13px 0 9px}
+th,td{padding:6px 4px;border-bottom:1px solid #e5ecee}
+th:first-child{text-align:left}
+thead{color:var(--quiet);font-size:13px}
+.caption,footer,#copied{font-size:13px}
+.guide{border-top:4px solid var(--sea)}
+.guide h2{margin:4px 0}
+#next{margin-top:14px;width:100%;color:white;background:var(--sea);border-color:var(--sea);font-size:16px}
+#next:hover{background:#004841}
+#feedback:not(:empty){margin-top:14px;padding:10px;font-size:14px;border-radius:6px;background:#fff1e9;color:var(--alert)}
+#feedback:is([data-result=posted],[data-result=retry]):not(:empty){color:var(--sea);background:var(--mint)}
+.tests{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.actions{gap:6px;margin-top:9px;justify-content:start}
+.actions button{font-size:13px;padding:7px 10px;flex-grow:1}
+#events{list-style:none;max-height:210px;overflow:auto;padding:0}
+#events li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+#events li:first-child,#empty,#noMail,#schedule{margin-top:13px}
+#events b{font-family:Consolas,monospace}
+#events strong{color:var(--alert);font-size:13px}
+#events [data-result=posted] strong{color:var(--sea)}
+#events [data-result=retry] strong{color:var(--quiet)}
+.letter{background:#fffdf7;border-color:#e3ddcb}
+#schedule{font-size:14px;gap:6px}
+#schedule input{padding:6px 10px}
+#advice{margin-top:6px}
+#draft{white-space:pre-wrap;border-block:1px solid #e3ddcb;padding:15px 0;margin:16px 0 13px;overflow-wrap:anywhere;font-size:15px}
+#copied{margin-left:10px;color:var(--sea)}
+footer{padding:24px 0 36px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.layout,.stack{gap:13px}.intro{padding:20px 0 16px}.intro button{padding:6px 10px;font-size:14px}section{padding:17px}.brand{font-size:15px;gap:5px}nav{gap:10px;font-size:13px}.summary{margin-top:9px}.caption{font-size:12px}}
+@media(max-width:400px){#events li{gap:7px;font-size:13px}section{padding:14px}.brand svg{width:21px}}
