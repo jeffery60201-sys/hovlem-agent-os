@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>工廠報價覆核 · HOVLEM Quote Lab</title>
+<meta name="description" content="從供應商報價到業務覆核。比較出廠與到倉、追查一美分差額，逐條查驗 LT-12 的規格與作業依據。">
+<link rel="stylesheet" href="lab.css">
+<script defer src="knowledge.js"></script>
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a href="../index.html" class="brand"><svg viewBox="0 0 38 34" width="25" height="25" aria-hidden="true"><path fill="#ffaf75" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg> HOVLEM <span>Quote Lab</span></a>
+<nav aria-label="案例導覽"><a href="#sop">查規範</a><a href="../receipts/">分批收貨</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/quote-lab">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><small>LT-12　/　SUPPLIER QUOTE</small>
+<h1>35 天出廠，趕得上 45 天到倉嗎？</h1>
+<p>買家已確認 B 版雙燈，共 1,200 件。先調整到倉期限，再試試舊版報價或一美分的差額。</p></div>
+<button id="reset">↺　重新演練</button></div>
+<noscript>請啟用 JavaScript 查看試算與引用。<a href="ocr/sample.pdf">下載模擬報價單</a></noscript>
+<div class="grid">
+<section class="paper">
+<div class="row"><h2><i>01</i> 工廠報價</h2><a href="ocr/sample.pdf" target="_blank" rel="noopener">原始 PDF ↗</a></div>
+<div class="buttons cases" aria-label="報價情境">
+<button data-case="base">原始報價</button><button data-case="old">A 版舊價</button><button data-case="cent">多 1 美分</button></div>
+<div class="compare">
+<a class="preview" href="ocr/sample.png" target="_blank" rel="noopener"><img src="ocr/sample.png" alt="模擬原單 Q-1042。放大查看原圖"><span>查看原始影像 ↗</span></a>
+<div class="editor"><label for="raw" id="inputMode">OCR 文字 · 可編輯</label><textarea id="raw" lang="en" rows="10" maxlength="8192" spellcheck="false" aria-describedby="ocr-note"></textarea></div>
+</div>
+<p class="quiet" id="ocr-note">網頁預填本機 OCR 的辨識結果。影像固定為原單，編輯文字即重新核算。請只用虛構資料。</p>
+<div class="totals"><div>件數 × 單價<strong id="math">—</strong></div><div>試算貨款<strong id="sum">—</strong></div></div>
+</section>
+<div class="stack">
+<section class="schedule">
+<div class="row"><h2><i>02</i> 到倉試算</h2><span class="chip" id="badge"></span></div>
+<div class="row limits"><b>買家期限</b><div class="buttons"><button data-days="45">45 天</button><button data-days="48">48 天</button><button data-days="50">50 天</button></div></div>
+<div class="time"><span id="arrival"></span><strong id="delta"></strong></div>
+<svg id="line" viewBox="0 0 500 26" width="100%" aria-hidden="true">
+<rect x="0" y="8" width="500" height="10" rx="5" fill="#456174"/>
+<rect id="production" x="0" y="8" height="10" fill="#83dbc8"/>
+<rect id="transport" y="8" height="10" fill="#ffca8f"/>
+<path id="deadline" stroke="white" stroke-width="3" d="M0 0V26"/></svg>
+<div class="legend"><span id="factory"></span><span id="route"></span><span id="due"></span></div>
+<p id="advice" role="status"></p>
+</section>
+<section class="checks"><div class="row"><h2><i>03</i> 逐項核對</h2><b id="count"></b></div>
+<div id="checks"></div><p class="quiet">展開項目可查原單行號與引用。通過後仍須人工確認。</p></section>
+</div>
+</div>
+<section class="follow"><div class="row"><h2>下一封工廠信</h2><button id="copy">複製英文草稿</button></div>
+<p id="draft" lang="en"></p><span id="copyState" role="status"></span></section>
+<section class="sop" id="sop">
+<div><small>KNOWLEDGE BASE</small><h2>這個判斷有依據嗎？</h2><p>選擇規格版本，查找本案例的作業條文。A 版僅供追溯，查詢不會更改上方的 B 版需求。</p>
+<div class="form"><select id="revision" aria-label="規範版次"><option value="B">B 版</option><option value="A">A 版</option></select><input id="question" aria-label="規範問題" maxlength="300" value="LT-12 到倉要預留幾天？"><button id="ask">查詢</button></div>
+<div class="buttons topics"><button data-q="LT-12 每盞有幾顆 LED？">燈數</button><button data-q="LT-12 到倉要預留幾天？">運輸</button><button data-q="LT-12 總額差一美分能過嗎？">金額</button><button data-q="LT-12 保固多久？">查無依據</button></div></div>
+<div id="answers" aria-live="polite"></div>
+</section>
+<section class="local"><h2>本機實作</h2><p>網頁使用規則與文字向量比對，查詢內容留在分頁內。下載公開專案後，可在本機從掃描 PDF 辨識文字，透過 MCP 逐項核對並取得引用。另可選用本機模型重排條文。</p>
+<pre><code>node quote-lab/cli.js quote-lab/ocr/sample.pdf 45</code></pre>
+<div class="row"><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/quote-lab">安裝、測試與已知限制 ↗</a><button id="export">下載覆核紀錄 ↓</button></div></section>
+<footer>模擬報價，無真實交易。沒有寄信、採購或寫入 ERP 的功能。下載檔含本次輸入的報價欄位，分享前請核對。</footer>
+</main>
+</body></html>

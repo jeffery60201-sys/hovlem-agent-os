@@ -1,0 +1,10 @@
+SUPPLIER QUOTE
+Quote: Q-1042
+SKU: LT-12
+Revision: B
+LEDs: 2
+Quantity: 1200
+Unit: USD 5.40
+Total: USD 6480.00
+Terms: FOB Yantian
+Lead: 35 days

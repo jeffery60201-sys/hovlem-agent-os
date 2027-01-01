@@ -1,5 +1,27 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Supplier quote, retrieval and local MCP](quote-lab/README.md)
+
+Scope limited to the new Quote Lab on Windows with Node.js 24.24.0. Reproduce from the repository root.
+
+~~~sh
+node --test quote-lab/core.test.js quote-lab/ocr/index.test.js quote-lab/mcp/server.test.js quote-lab/local/index.test.js
+node quote-lab/ocr/verify.js
+node quote-lab/cli.js quote-lab/ocr/sample.pdf 45
+~~~
+
+| Scope | Checks passed | What was exercised |
+| --- | ---: | --- |
+| [Quote checks, retrieval and collections](quote-lab/core.test.js) | 17 | Integer cents, missing values, version filters, citations, a separate PN-80 collection and the client handoff |
+| [OCR adapter](quote-lab/ocr/index.test.js) | 5 | File and text handling, validation and failure cases |
+| [MCP](quote-lab/mcp/server.test.js) | 8 | Transport, lifecycle, two read-only tools and a real local Node subprocess |
+| [Optional local model adapter](quote-lab/local/index.test.js) | 8 | Mock responses only, including reranking, rejected evidence and fallback |
+| **Quote Lab total** | **38** | **0 failures, 0 skipped** |
+
+Separate acceptance checks used Windows English OCR on the supplied PNG and image-only PDF. Both reproduced all 10 text lines after line ending and trailing whitespace normalization. These two files depict a single synthetic layout. Running the client on PNG at 45 days produced HOLD with a 3-day shortfall. The PDF at 50 days produced REVIEW with 2 days to spare. TXT at 48 days returned zero buffer. The local process returned LOG-13 and SPEC-B.
+
+A simulated browser DOM exercised the three deadlines, old revision, one-cent discrepancy, missing input, citation lookup, unsupported question, draft copying, JSON export and reset. These checks do not establish production accuracy, live browser rendering or desktop MCP client compatibility. No live Ollama inference or Tesseract recognition was measured. The model-free CLI fallback was exercised. Earlier verification results below refer to their own scopes.
+
 ## 2027-01-02 · [Split receipts](receipts/README.md)
 
 The standalone LT-12 receiving exercise has 12 passing checks under Node.js 24.24.0 on Windows. Run `node --test receipts/ledger.test.js`. The accepted total is 688 → 1,188 → 1,188 on replay → 1,200 after the make-up receipt. A changed ID payload or excess quantity pauses posting and the buyer draft until the simulated exception is dismissed. A local DOM simulation exercised the steps, draft, exception handling and reset. This is a separate test run from the historical project reports below. There is no shared database, real shipment, email delivery or cross-session retry protection.

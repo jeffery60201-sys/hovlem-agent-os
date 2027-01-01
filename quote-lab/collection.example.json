@@ -1,0 +1,29 @@
+{
+  "sku": "PN-80",
+  "passages": [
+    {
+      "id": "PN-SHEET",
+      "revision": "B",
+      "title": "面板規格",
+      "section": "§2",
+      "topic": "spec",
+      "text": "PN-80 B 版面板採霧面處理，試樣時核對表面規格與色卡。"
+    },
+    {
+      "id": "PN-LOG",
+      "revision": "B",
+      "title": "試樣交期",
+      "section": "§4",
+      "topic": "lead",
+      "text": "PN-80 B 版試樣交期為 9 天，打樣核准後另排量產。"
+    },
+    {
+      "id": "PN-LOG",
+      "revision": "A",
+      "title": "舊版時程",
+      "section": "§1",
+      "topic": "lead",
+      "text": "PN-80 A 版試樣需 6 天，僅供查閱歷史紀錄。"
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 
 想直接試覆核流程，可以先開[瀏覽器練習版](https://jeffery60201-sys.github.io/hovlem-agent-os/demo/)。線上版本預填原單並模擬角色。要辨識 PDF、建立各自的帳號或測試 ERP API，請依下列步驟在本機啟動。
 
+處理供應商報價時，請使用獨立的[報價覆核練習](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)。它沿用這裡的 OCR 引擎，另行核對報價版次、金額與到倉時間。[從掃描 PDF 到 MCP 的本機操作](../quote-lab/README.md)
+
 ## 啟動
 
 1. 下載並解壓整份專案。安裝 [Node.js](https://nodejs.org/) 24 以上版本，開發測試使用 24.24.0。

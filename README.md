@@ -6,6 +6,8 @@
 
 [Open Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [繁體中文](README.zh-TW.md) · [AI Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [Verification report](VERIFICATION.md)
 
+**[Check a scanned supplier quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)** · A 35-day production lead misses a 45-day warehouse deadline. See why, switch to 50 days and introduce a one-cent discrepancy. [Local OCR, cited retrieval and MCP tools](quote-lab/README.md)
+
 **[Try the split receipt case](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)** · Receive 688 of 700, then 500 of 500. Retry the second receipt. There are still 12 units missing. Test an extra unit and see why the buyer draft stops for review. [Steps and tests](receipts/README.md)
 
 **Business problem.** A product can keep the same item number after a revision. The cheapest response may describe yesterday’s product. Even an up-to-date quote can miss the ship window or require more units than the buyer wants.

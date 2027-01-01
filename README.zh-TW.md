@@ -6,6 +6,8 @@
 
 [開啟提燈工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [驗收報告](VERIFICATION.md) · [English](README.md)
 
+**[報價單辨識與交期核對](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)**　工廠說 35 天出廠，買家要求 45 天到倉。查出 13 天運輸依據，再試舊版報價與一美分的差額。[本機 OCR、引用式知識庫與 MCP 操作](quote-lab/README.md)
+
 **[分批收貨與英文回報](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)**　首批 700 件只到 688 件，第二批 500 件全到。重送第二張收貨單，確認未交量仍為 12。再試多補 1 件，查看系統如何暫停入庫和買家草稿。
 
 **商業問題**　料號沒變，採購表裡卻同時留著兩種規格。最低單價也可能伴隨超買、交期不足或漏算費用。
