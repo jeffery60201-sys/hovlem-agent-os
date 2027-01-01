@@ -1,5 +1,24 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Carton Lab · 整箱與價格級距](cartons/README.md)
+
+Windows, Node.js 24.24.0, Playwright 1.61.1, local Chrome 159.0.8154.113. All **23 scoped Node tests** passed. The offline browser check passed separately.
+
+~~~sh
+node --test cartons/evidence.test.js cartons/review.test.js
+node cartons/verify-ui.cjs
+~~~
+
+| Evidence | Result |
+| --- | --- |
+| [Carton enumeration](cartons/evidence.test.js) | 5,000 quantities × 5 deadlines = 25,000 combinations checked against independently enumerated full cartons. |
+| [Saved decisions](cartons/review.test.js) | 12 of 12 saved suggestions matched reference quantity, action and total on this authored set. A forecast substitution failed all three checks. |
+| [Browser check](cartons/verify-ui.cjs) | Replayed all 12 cases and deliberate faults, checked draft suppression, tested a clipboard stub, parsed two JSON exports and changed quantities and deadlines. No horizontal overflow in the tested states at widths 320, 390, 768 and 1,260 in Chinese and English. |
+
+The browser test uses local files, an installed Playwright package and Chrome or Chromium. See the [setup and limits](cartons/README.md). The recorded responses come from a single exercise. The fault tests are separate. No live parsing, human time savings or production accuracy were measured.
+
+本次驗證限於獨立的採購練習。每筆詢價先有標註好的數量與到倉期限，再用規則核對已保存的 AI 建議。25,000 組是模擬條件，不能解讀成 25,000 筆客戶訂單。
+
 ## 2027-01-02 · [Trade Desk and local archive](team/desk/README.md)
 
 Windows, Node.js 24.24.0, Python 3.12. The combined suite passed 62 JavaScript tests (33 existing team tests and 29 additions) and 20 Python tests. The [setup notes](team/desk/IMPORT.md) list the Python dependencies.

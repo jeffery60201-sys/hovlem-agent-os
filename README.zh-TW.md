@@ -2,17 +2,22 @@
 
 # HOVLEM Agent OS · 從選款到出貨
 
-**買家把一盞提燈從單燈改成雙燈，還能沿用最便宜的報價嗎？**
+**[90 秒採購挑戰](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/)** · [English demo](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=1) · [程式與測試](cartons/README.md)
+
+買家確訂 **500 件**，全年預估 **3,000 件**。可以用大量價嗎？先選工廠或暫停報價，再看整箱算式和 AI 當時的建議。試試看買家[核准多訂 4 件](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?case=2)和[只問多訂 4 件的價格](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?case=3)有什麼差別。
+
+這個短案例使用獨立的虛構報價。完整工作流程則以另一筆 1,200 盞提燈的訂單示範。
 
 [開啟提燈工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [驗收報告](VERIFICATION.md) · [English](README.md)
 
-**[開啟外貿工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/)**　篩選美國進口商，核對 PO、PI 和裝箱單，再分開登錄倉庫實收。試試 PO-202 的一美分價差，以及 PO-203 的裝箱異常。[文件匯入、本機資料庫與測試](team/desk/README.md)
+<br clear="right">
 
-**[五個外貿 Agent，從詢價跑到收貨](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)**　試著把到倉期限從 45 天改成 50 天，看採購為何換廠。再挑戰驗貨異常與短收 12 件。可逐步查看判讀依據、英文草稿與人工覆核紀錄。[操作與測試](team/README.md)
-
-**[報價單辨識與交期核對](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)**　工廠說 35 天出廠，買家要求 45 天到倉。查出 13 天運輸依據，再試舊版報價與一美分的差額。[本機 OCR、引用式知識庫與 MCP 操作](quote-lab/README.md)
-
-**[分批收貨與英文回報](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)**　首批 700 件只到 688 件，第二批 500 件全到。重送第二張收貨單，確認未交量仍為 12。再試多補 1 件，查看系統如何暫停入庫和買家草稿。
+| 試用流程 | 哪個環節需要停下來確認？ |
+| --- | --- |
+| [外貿工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/) | 篩選進口商、核對 PO、PI 與裝箱單，找出一美分的價差。[文件匯入與測試](team/desk/README.md) |
+| [五個外貿 Agent](https://jeffery60201-sys.github.io/hovlem-agent-os/team/) | 把期限從 45 天改到 50 天，看採購為何換廠，再試驗貨異常與短收。[操作與測試](team/README.md) |
+| [掃描報價單](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/) | 工廠說 35 天出廠，為何 45 天到不了倉？[本機 OCR、引用依據與 MCP](quote-lab/README.md) |
+| [分批收貨](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/) | 先收 688 件、再收 500 件，重送第二張單，缺貨量仍應是 12 件。[步驟與測試](receipts/README.md) |
 
 **商業問題**　料號沒變，採購表裡卻同時留著兩種規格。最低單價也可能伴隨超買、交期不足或漏算費用。
 
@@ -50,7 +55,7 @@
 
 三個競品頁只代表查閱當時的樣本，無法推算市場需求。5% 為本例自訂稅務壓力情境。[USITC 稅則](https://hts.usitc.gov/) 僅提供查核入口，實務須另核分類、原產地、進口日、估價、附加稅及排除條件。切換貿易條件時需重新輸入同口徑報價。本例採整批交貨，參考圖片由人員目視判讀。
 
-下一步以經授權的去識別資料比較錯用版次、誤擋和處理時間，再評估箱入倍數、分批出貨、保留測試集與多人覆核權限。商業版核心、真實名單與帳密均留在公開專案之外。
+下一步以經授權的去識別資料比較錯用版次、誤擋和處理時間，再評估如何把[整箱採購挑戰](cartons/README.md)的箱規檢查整合到主流程，並測試分批出貨、保留測試集與多人覆核權限。商業版核心、真實名單與帳密均留在公開專案之外。
 
 ## 離線版與獨立重算
 

@@ -2,17 +2,22 @@
 
 # HOVLEM Agent OS
 
-**A buyer changes one LED to two. Can you still use the lowest price?**
+**[Try the 90-second sourcing challenge](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=1)** · [繁體中文](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/) · [Code and tests](cartons/README.md)
+
+A buyer confirms **500** lanterns and forecasts **3,000** for the year. Can you use the volume price? Pick a supplier or pause, then inspect the math and the recorded AI answer. Try [four extra units approved](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=2) and [four extra units as an option](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=3).
+
+The challenge uses its own fictional quotes. The longer walkthrough follows a separate 1,200-unit order.
 
 [Open Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [繁體中文](README.zh-TW.md) · [AI Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [Verification report](VERIFICATION.md)
 
-**[Open Trade Desk](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/)** · Test a one-cent price mismatch, a short packing list and a warehouse shortage. Search a synthetic buyer list and hand a new order to five roles. [Document imports, local archive and tests](team/desk/README.md)
+<br clear="right">
 
-**[Run one order through five agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)** · Compare two quotes, review a price, stop a failed inspection and reconcile a 12-unit shortage. Each role shows its evidence and decision source. [Replay, local model and tests](team/README.md)
-
-**[Check a scanned supplier quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)** · A 35-day production lead misses a 45-day warehouse deadline. See why, switch to 50 days and introduce a one-cent discrepancy. [Local OCR, cited retrieval and MCP tools](quote-lab/README.md)
-
-**[Try the split receipt case](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)** · Receive 688 of 700, then 500 of 500. Retry the second receipt. There are still 12 units missing. Test an extra unit and see why the buyer draft stops for review. [Steps and tests](receipts/README.md)
+| Try a workflow | What should stop the order? |
+| --- | --- |
+| [Trade Desk](https://jeffery60201-sys.github.io/hovlem-agent-os/team/desk/) | Match a PO, invoice and packing list. Catch a one-cent discrepancy. [Imports and tests](team/desk/README.md) |
+| [Five trade agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/) | Track two quotes, a failed inspection and a shortage. [Replay and local model](team/README.md) |
+| [Scanned quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/) | A 35-day factory lead can miss a 45-day warehouse deadline. [OCR, retrieval and MCP](quote-lab/README.md) |
+| [Split receipts](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/) | Receive 688 and 500 units, then retry the second receipt. The shortage should stay at 12. [Tests](receipts/README.md) |
 
 **Business problem.** A product can keep the same item number after a revision. The cheapest response may describe yesterday’s product. Even an up-to-date quote can miss the ship window or require more units than the buyer wants.
 
@@ -50,7 +55,7 @@ See [repeatable checks and observed failures](VERIFICATION.md). The original eva
 
 The three retailer pages are dated reference points. They do not measure market size or demand. The 5% combined rate is a **user-defined stress input** with no assigned tariff classification. [USITC HTS](https://hts.usitc.gov/) is a lookup starting point. Confirm origin, entry date, classification, additions, valuation and exclusions before real use. When changing trade terms, re-enter consistent quotes. The calculator cannot infer included services or insurance. The case assumes one full shipment. Images are for visual review only.
 
-A first pilot would compare revision mistakes, false holds and handling time on an authorized sample. Next steps are carton multiples, split shipments, blind retrieval evaluation and an authenticated approval history. Commercial source, buyer lists, credentials and private designs stay outside this repository.
+A first pilot would compare revision mistakes, false holds and handling time on an authorized sample. The [carton exercise](cartons/README.md) checks pack sizes separately. Next steps include applying those checks to the main quote workflow, split shipments, blind retrieval evaluation and an authenticated approval history. Commercial source, buyer lists, credentials and private designs stay outside this repository.
 
 ## Offline use and independent checks
 

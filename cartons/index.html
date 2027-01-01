@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>採購決策室 · HOVLEM Carton Lab</title>
+<meta name="description" content="買家試單 500 件，全年預估 3,000 件。比較整箱、價格級距和交期，再核對 AI 建議。An interactive export sourcing exercise.">
+<link rel="stylesheet" href="case.css">
+<script defer src="engine.js"></script>
+<script defer src="cases.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="../studio/" class="brand"><svg width="28" height="26" viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM</a>
+<span class="lab">CARTON LAB</span>
+<nav><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/cartons" id="source">程式與測試 ↗</a><button id="lang" lang="en">English</button></nav>
+</div></header>
+<main class="wrap">
+<noscript>請啟用 JavaScript。 Enable JavaScript to run this exercise.</noscript>
+<div class="row heading">
+  <div><small id="eyebrow"></small><h1 id="title"></h1></div>
+  <div class="picker"><label for="scenario" id="choose"></label><div class="row">
+    <select id="scenario"></select><button id="next" aria-label="下一題">→</button>
+  </div></div>
+</div>
+<section class="brief" aria-labelledby="from">
+  <div class="photo"><img src="../studio/brass.jpg" width="190" height="166" alt="LT-12"></div>
+  <div class="letter">
+    <div class="row"><span id="from"></span><span class="sku">LT-12　/　REV B</span></div>
+    <blockquote lang="en" id="email"></blockquote>
+    <div class="row constraints"><b id="deadline"></b><span id="instructions"></span></div>
+  </div>
+</section>
+<div class="row strip">
+  <h2 id="terms"></h2>
+  <button id="modify" aria-expanded="false" aria-controls="params"></button>
+</div>
+<div id="params" hidden>
+  <label><span id="qtyLabel"></span><input id="qty" type="number" inputmode="numeric" min="1" max="5000" step="1" autocomplete="off"></label>
+  <label><span id="dayLabel"></span><input id="days" type="number" inputmode="numeric" min="1" max="90" step="1" autocomplete="off"></label>
+  <button class="primary" id="apply"></button><button id="restore"></button>
+  <span class="error" id="invalid" role="alert"></span>
+</div>
+<section id="offers" class="pair" aria-label="Suppliers"></section>
+<section class="answer" aria-labelledby="ask">
+  <h2 id="ask"></h2>
+  <div class="options">
+    <button id="A" aria-pressed="false"></button>
+    <button id="B" aria-pressed="false"></button>
+    <button id="HOLD" aria-pressed="false"></button>
+  </div>
+</section>
+<p id="privacy"></p>
+<section id="verdict" tabindex="-1" hidden>
+  <div class="outcome"><small id="feedback"></small><h2 id="decision"></h2><p id="why"></p></div>
+  <div id="comparison" class="pair"></div>
+  <div class="audit">
+    <div class="row"><h2 id="auditTitle"></h2><b id="auditStatus"></b></div>
+    <p id="auditText"></p>
+    <button id="fault" aria-pressed="false"></button>
+    <div class="diff" id="diff" hidden></div>
+  </div>
+  <div class="note" id="note">
+    <div class="row"><h2 id="noteTitle"></h2><button id="copy"></button></div>
+    <p lang="en" id="draft"></p><span role="status" id="copied"></span>
+  </div>
+  <div class="row buttons"><button class="primary" id="again"></button><button id="export"></button></div>
+</section>
+<footer><p id="scope"></p><a id="desk" href="../team/desk/"></a>　·　<a id="method" href="https://github.com/jeffery60201-sys/hovlem-agent-os/blob/main/cartons/README.md"></a></footer>
+</main>
+</body></html>
