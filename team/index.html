@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>美國線外貿團隊 · HOVLEM Trade Team</title>
+<meta name="description" content="用一張美國買家訂單體驗五個 Agent 如何接力處理詢價、採購、報價、品管與分批收貨。">
+<link rel="stylesheet" href="team.css">
+<script defer src="../quote-lab/knowledge.js"></script>
+<script defer src="../quote-lab/core.js"></script>
+<script defer src="../receipts/ledger.js"></script>
+<script defer src="roles.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="../index.html"><svg width="28" height="25" viewBox="0 0 38 34" aria-hidden="true"><path fill="#f7ba7a" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM <span>Trade Team</span></a>
+<nav aria-label="延伸閱讀"><a href="#log">交接紀錄</a><a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/team">程式與測試 ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro row"><div><small>U.S. EXPORTS　 /　 LT-12　 ·　 模擬訂單</small>
+<h1>一筆訂單，五個 Agent 接力</h1>
+<p>美國買家要 1,200 盞提燈。你負責確認報價和驗貨結果，其餘交給團隊處理。</p></div>
+<div class="tools"><button id="reset">重新開始</button><button id="save">下載紀錄 ↓</button></div></div>
+<noscript>請啟用 JavaScript 進行模擬。<a href="https://github.com/jeffery60201-sys/hovlem-agent-os/tree/main/team">查看操作說明</a></noscript>
+<div class="brief row">
+<div class="product"><img src="../studio/brass.jpg" width="66" height="66" alt="LT-12 古銅色提燈，AI 概念圖"><div><b>Harbor No. 12</b><p>LT-12　/　FOB Yantian</p></div></div>
+<label>情境<select id="case">
+<option value="base">正常接單</option><option value="conditional">買家尚未確認</option><option value="option">只問選配</option><option value="old">舊版報價</option><option value="low">毛利不足</option><option value="failed">驗貨異常</option><option value="short">短收 12 件</option><option value="custom" disabled>已調整</option>
+</select></label>
+<label>到倉期限<select id="days"><option value="40">40 天</option><option value="45" selected>45 天</option><option value="50">50 天</option></select></label>
+<label>買家單價<select id="price"><option value="875">US$8.75</option><option value="834">US$8.34</option><option value="833">US$8.33</option><option value="700">US$7.00</option></select></label>
+</div>
+<div id="steps" aria-label="選取角色查看交接內容"></div>
+<div class="grid">
+<section class="card" id="role">
+<div class="row"><div><small id="stage"></small><h2 id="title">核對訂單中…</h2></div><span id="source"></span></div>
+<p id="summary"></p><dl id="facts"></dl>
+<div id="letter" hidden><div class="row"><h3 id="audience"></h3><button id="copy">複製英文</button></div><p id="draft" lang="en"></p><span id="feedback" role="status"></span></div>
+<details id="inspect"><summary>查看交接資料與判讀依據</summary><pre id="packet"></pre></details>
+</section>
+<aside>
+<section class="decision"><small id="marker"></small><h2 id="headline"></h2><p id="explain" role="status"></p>
+<button id="go"></button>
+<div id="decline"><label for="why">退回理由</label><select id="why"><option>請補交佐證資料</option><option>請重新確認工廠條件</option><option>請主管複核異常</option></select><button id="reject">退回重查</button></div>
+</section>
+<section class="card tip"><h3>試試看</h3><p id="tip"></p><a id="more" href="../quote-lab/index.html">查看原始報價單 →</a></section>
+</aside>
+</div>
+<p id="notice" role="status"></p>
+<section class="card" id="log"><div class="row"><h2>交接紀錄</h2><span id="revision"></span></div>
+<ol id="timeline" reversed></ol>
+</section>
+<footer><p>五個角色各自比對已保存的 AI 建議。沒有完全相同的紀錄時，使用本機規則。網頁不呼叫模型，不寄信、不下單、不更新真實庫存。</p>
+<p>切換情境會開始新演練。調整交期或售價會撤回受影響的核准。下載的 JSON 含模擬內部成本，僅供內部覆核。 <a href="https://github.com/jeffery60201-sys/hovlem-agent-os/blob/main/team/LOCAL.md">在本機使用 Ollama ↗</a></p></footer>
+</main>
+</body>
+</html>

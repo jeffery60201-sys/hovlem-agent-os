@@ -6,6 +6,8 @@
 
 [Open Trade Studio](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [繁體中文](README.zh-TW.md) · [AI Evaluation Lab](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [Verification report](VERIFICATION.md)
 
+**[Run one order through five agents](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)** · Compare two quotes, review a price, stop a failed inspection and reconcile a 12-unit shortage. Each role shows its evidence and decision source. [Replay, local model and tests](team/README.md)
+
 **[Check a scanned supplier quote](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)** · A 35-day production lead misses a 45-day warehouse deadline. See why, switch to 50 days and introduce a one-cent discrepancy. [Local OCR, cited retrieval and MCP tools](quote-lab/README.md)
 
 **[Try the split receipt case](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)** · Receive 688 of 700, then 500 of 500. Retry the second receipt. There are still 12 units missing. Test an extra unit and see why the buyer draft stops for review. [Steps and tests](receipts/README.md)

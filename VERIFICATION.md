@@ -1,5 +1,23 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Five-agent trade workflow](team/README.md)
+
+On Windows with Node.js 24.24.0, all 33 tests passed in the three suites below. No tests were skipped.
+
+~~~sh
+node --test team/acceptance.test.js team/advisor.test.js team/flow.test.js
+~~~
+
+| Suite | Passed | Coverage |
+| --- | ---: | --- |
+| [Acceptance](team/acceptance.test.js) | 10 | Handoffs, revision and deadline blocks, review order, invalidation and snapshot isolation |
+| [Role adviser](team/advisor.test.js) | 10 | Five prompts, strict action IDs, malformed choices, escalation and failure handling |
+| [Workflow](team/flow.test.js) | 13 | Replay fixtures, one-cent boundary, audit history, receipt reconciliation, stale reports, concurrent operations, CLI and script load order |
+
+In a separate local DOM simulation, all seven presets were exercised with edit, rejection, retry, reinspection, make-up receipt and reset actions. The test also checked rapid double clicks and captured the clipboard text and JSON using test doubles. This did not test rendered layout, actual browser permissions or the hosted page.
+
+The 19 stored recommendations matched the expected decisions for the supplied examples. The optional Ollama interface was checked using injected replies and missing configuration. No live local model was available for this run. The sample results do not measure production accuracy or commercial savings.
+
 ## 2027-01-02 · [Supplier quote, retrieval and local MCP](quote-lab/README.md)
 
 Scope limited to the new Quote Lab on Windows with Node.js 24.24.0. Reproduce from the repository root.

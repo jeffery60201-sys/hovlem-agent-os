@@ -6,6 +6,8 @@
 
 [開啟提燈工作台](https://jeffery60201-sys.github.io/hovlem-agent-os/studio/) · [AI 評測](https://jeffery60201-sys.github.io/hovlem-agent-os/eval/) · [驗收報告](VERIFICATION.md) · [English](README.md)
 
+**[五個外貿 Agent，從詢價跑到收貨](https://jeffery60201-sys.github.io/hovlem-agent-os/team/)**　試著把到倉期限從 45 天改成 50 天，看採購為何換廠。再挑戰驗貨異常與短收 12 件。可逐步查看判讀依據、英文草稿與人工覆核紀錄。[操作與測試](team/README.md)
+
 **[報價單辨識與交期核對](https://jeffery60201-sys.github.io/hovlem-agent-os/quote-lab/)**　工廠說 35 天出廠，買家要求 45 天到倉。查出 13 天運輸依據，再試舊版報價與一美分的差額。[本機 OCR、引用式知識庫與 MCP 操作](quote-lab/README.md)
 
 **[分批收貨與英文回報](https://jeffery60201-sys.github.io/hovlem-agent-os/receipts/)**　首批 700 件只到 688 件，第二批 500 件全到。重送第二張收貨單，確認未交量仍為 12。再試多補 1 件，查看系統如何暫停入庫和買家草稿。
