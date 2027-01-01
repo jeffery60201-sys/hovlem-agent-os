@@ -8,7 +8,9 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const origin='http://localhost:37861';
 const files=new Set(['index.html','model.js','engine.js','tools.js','history.js','vision.js',
-  'speech.js','asr-worker.js','app.js','visit.css','tools.css']);
+  'speech.js','asr-worker.js','app.js','visit.css','tools.css',
+  'pilot.css','commitment-ui.css','vendors.css','timing.css','proof-ui.css',
+  'pilot.js','commitment-ui.js','vendors.js','timing.js','promises.js','inspection-lab.js','proof-ui.js']);
 const cdn='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js';
 const fake=[
  'export const env={backends:{onnx:{wasm:{}}}};',
@@ -108,15 +110,20 @@ async function run(){
     await el('#audioFile').setInputFiles(wav(true));await click('#asr');
     await until('#audioStatus',/未偵測/);
     assert.equal(calls,0);
+    await el('#speechLang').selectOption('en');
     await el('#audioFile').setInputFiles(wav(false));await click('#asr');
     await until('#audioStatus',/已轉寫/);
     assert.equal(calls,1);
     assert.equal(await el('#transcript').inputValue(),'Flickering LEDs\nWrong barcode');
-    await click('#addTranscript');
+    assert.equal(await el('#addTranscript').isDisabled(),true);
+    await el('#reviewAudio').check();
+    await el('#transcript').fill('Flickering LEDs\nWrong barcode ');
+    assert.equal(await el('#addTranscript').isDisabled(),true);
+    await el('#reviewAudio').check();await click('#addTranscript');
     assert.equal(await el('.finding').count(),6);
     await click('#tool-audio');
     await el('#txtFile').setInputFiles({name:'example.txt',mimeType:'text/plain',buffer:Buffer.from('外箱破損')});
-    await until('#audioStatus',/已載入/);await click('#addTranscript');
+    await until('#audioStatus',/已載入/);await el('#reviewAudio').check();await click('#addTranscript');
     assert.equal(await el('.finding').count(),7);
     console.log('PASS photo, double upload, history demo, synthetic microphone, decoded WAV, mocked model and TXT');
     await click('#new');

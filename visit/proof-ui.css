@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: MIT */
+#proof-lab {color:#142f35;font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin:0 0 18px;container-type:inline-size}
+#proof-lab * {box-sizing:border-box;min-width:0}
+#proof-lab h3 {font-size:18px;margin:0}
+#proof-lab p {font-size:13px;color:#4c6668;margin:6px 0 14px}
+#proof-controls,#proof-pair {display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#proof-controls label,#proof-lab figcaption {display:block;font-size:13px;font-weight:600;color:#335354}
+#proof-lab select,#proof-lab button {background:white;border:1px solid #b5ccc7;color:#142f35;border-radius:8px;display:block;width:100%;font:inherit;height:auto;padding:8px;margin:4px 0 0}
+#proof-lab :focus-visible {outline:2px solid #066e60;outline-offset:2px}
+#proof-lab #proof-toggle {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:600;cursor:pointer;margin:12px 0}
+#proof-toggle #proof-defect {display:inline-block;accent-color:#066e60;width:18px;height:18px;margin:0}
+#proof-toggle span {font-size:13px;color:#4c6668;font-weight:400}
+#proof-pair {grid-template-columns:1fr 1fr}
+#proof-lab figure {margin:0}
+#proof-lab canvas {display:block;width:100%;height:auto;border-radius:9px;margin-top:5px}
+#proof-lab output {display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;border-radius:9px;padding:10px 12px;margin:12px 0;color:#055647;background:#e3f4ef;font-size:13px}
+#proof-lab output strong {font-size:15px}
+#proof-lab output[data-status=suspect] {color:#832233;background:#ffefed}
+#proof-lab output[data-status=retake] {color:#793812;background:#fff3db}
+#proof-lab details {margin:0;padding:0;background:none;border:0;border-top:1px solid #d3e3e0}
+#proof-lab summary {cursor:pointer;font-weight:600;padding:10px 0}
+#proof-total {display:inline-block;color:#066e60;margin-left:10px;font-variant-numeric:tabular-nums}
+#proof-matrix {table-layout:fixed;border-collapse:collapse;width:100%;font-size:13px;min-width:0}
+#proof-matrix th,#proof-matrix td {padding:5px 3px;text-align:center;font-weight:600;border:0;border-bottom:1px solid #e0e9e6;white-space:normal;background:transparent;color:#142f35}
+#proof-matrix th:first-child {text-align:left;width:31%}
+#proof-matrix small {display:block;font-weight:400;font-size:12px;color:#4c6668}
+#proof-matrix button {cursor:pointer;background:#e9f5f0;color:#055647;border-color:transparent;font-weight:500;white-space:normal;min-height:36px;margin:0;padding:5px 1px}
+#proof-matrix button[data-match=false] {color:#832233;background:#ffefed}
+#proof-matrix button:hover {border-color:#066e60}
+@container (max-width:580px) {
+  #proof-controls {grid-template-columns:1fr 1fr;gap:8px}
+  #proof-pair {gap:8px}
+  #proof-matrix {font-size:12px}
+  #proof-matrix th,#proof-matrix td {padding:4px 1px}
+}
+@container (max-width:360px) {
+  #proof-pair {grid-template-columns:1fr}
+  #proof-lab #proof-toggle span {flex-basis:100%;padding-left:26px}
+}

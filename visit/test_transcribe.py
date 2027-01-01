@@ -58,10 +58,16 @@ class TranscribeTests(unittest.TestCase):
 
     def test_languages(self):
         for lang in ("en", "zh"):
-            self.decode.return_value = segments("OK"), None
+            self.decode.return_value = segments("出貨" if lang == "zh" else "OK"), None
             self.assertEqual(self.run_cli("--language", lang), 0)
             self.assertEqual(self.decode.call_args.kwargs["language"], lang)
             self.out.unlink()
+
+    def test_wrong_script_or_loop(self):
+        for lang, text in (("zh", "-3-3-3-3-3-3-3-3"), ("zh", "Not Mandarin"), ("en", "word " * 12)):
+            self.decode.return_value = segments(text), None
+            self.assertEqual(self.run_cli("--language", lang), 1)
+            self.assertFalse(self.out.exists())
 
     def test_no_speech(self):
         for stream in (segments(), segments("\x00 \t", "\n")):

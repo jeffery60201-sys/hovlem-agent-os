@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: MIT */
+.commitmentForm {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.commitmentForm [hidden] { display: none !important; }
+.commitmentForm label, .commitmentForm .panelIntro { margin-block: 10px; }
+.commitmentForm select, .commitmentForm textarea { max-width: 100%; margin-top: 6px; }
+.commitmentForm #commitmentResult {
+  padding-top: 14px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.commitmentForm #commitmentStatus {
+  color: var(--orange);
+  margin: 0 0 12px;
+  scroll-margin-top: 65px;
+}
+.commitmentForm #commitmentStatus[data-status="confirmed"],
+.commitmentForm #commitmentStatus[data-status="shipped"] { color: var(--brand); }
+.commitmentForm .commitmentFacts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 13px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--bg);
+}
+.commitmentForm dt, .commitmentForm #commitmentEvents strong {
+  color: var(--muted);
+  font-size: 13px;
+}
+.commitmentForm dd { margin: 3px 0 0; font-weight: 650; }
+.commitmentForm h4 { margin: 15px 0 6px; }
+.commitmentForm blockquote {
+  margin: 0;
+  border-left: 3px solid var(--line);
+  padding: 4px 12px;
+  white-space: pre-wrap;
+}
+.commitmentForm #commitmentEvents { list-style: none; padding: 0; margin: 0; }
+.commitmentForm #commitmentEvents li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+.commitmentForm #commitmentEvents li div { white-space: pre-wrap; }
+.commitmentForm #commitmentEvents [data-action="withdrawn"] strong { color: var(--orange); }
+.commitmentForm .commitmentDrafts {
+  display: grid;
+  gap: 9px;
+  background: var(--pale);
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+.commitmentForm .commitmentReview {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  padding-block: 7px;
+}
+.commitmentForm #commitmentReviewed {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 1px 0;
+  accent-color: var(--brand);
+}
+@media (max-width: 580px) {
+  .commitmentForm .commitmentFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commitmentForm .buttons { align-items: flex-start; flex-direction: column; }
+}

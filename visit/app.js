@@ -375,6 +375,8 @@
     }
   }
   translate();loadDemo();
-  VisitTools.mount({T,word,make,addNotes,board:()=>dirty()?null:board,demo:()=>demo,
-    english:()=>en,localDate});
+  const api={T,word,make,addNotes,board:()=>dirty()?null:board,demo:()=>demo,
+    english:()=>en,localDate};
+  VisitTools.mount(api);
+  VisitPilot.mount(api);
 })();

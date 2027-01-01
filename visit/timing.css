@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: MIT */
+.timing {
+  container-type: inline-size;
+  background: white;
+  color: #142f35;
+  font: 14px/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.timing *, .timing *::before, .timing *::after { box-sizing: border-box; min-width: 0; }
+.timing h3 { margin: 18px 0 8px; font: 700 16px/1.5 system-ui, sans-serif; color: #142f35; }
+.timing p { font-size: 13px; color: #49646a; margin: 10px 0; line-height: 1.6; }
+.timing :is(input, select, button) {
+  width: 100%;
+  margin: 0;
+  min-height: 40px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #9eb5b3;
+  background: #fff;
+  color: #142f35;
+  padding: 6px 9px;
+  font: inherit;
+}
+.timing [hidden] { display: none; }
+.timing label { display: grid; gap: 4px; font-weight: 550; margin: 0; }
+.timing button { cursor: pointer; color: #066e60; font-weight: 650; white-space: normal; }
+.timing button:not(:disabled):hover { background: #e0f3ef; color: #142f35; }
+.timing button.timing-primary, .timing button.timing-primary:not(:disabled):hover { background: #066e60; color: white; border-color: #066e60; }
+.timing :disabled { opacity: .55; cursor: default; }
+.timing :focus-visible { outline: 2px solid #066e60; outline-offset: 1px; }
+.timing [aria-invalid=true] { border-color: #b03523; background: #fff3f0; }
+.timing :is([role=status], summary) { color: #066e60; font-weight: 650; }
+.timing [role=alert] { color: #a32a1b; }
+.timing :is(.timing-row, .timing-phase, .timing-grid, .timing-summary, .timing-metrics) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0;
+}
+.timing .timing-row { align-items: end; }
+.timing .timing-phase { grid-template-columns: 1fr minmax(0, 1fr) minmax(72px, .6fr); }
+.timing .timing-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+.timing .timing-cell span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.timing .timing-summary { background: #e9f6f2; padding: 12px; border-radius: 10px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.timing :is(.timing-summary, .timing-metrics) span { font-size: 13px; }
+.timing :is(.timing-summary, .timing-metrics) strong { display: block; color: #066e60; font-size: 17px; }
+.timing .timing-metrics div { padding: 7px; border-bottom: 1px solid #d9e8e5; }
+.timing details { margin: 16px 0; border-block: 1px solid #d9e8e5; padding: 12px 0; }
+.timing summary { cursor: pointer; }
+.timing ol { max-height: 160px; overflow-y: auto; }
+@container (width < 410px) {
+  .timing :is(input,select,button) { padding-inline: 5px; font-size: 13px; }
+  .timing :is(.timing-row, .timing-phase, .timing-grid, .timing-summary) { gap: 6px; }
+  .timing .timing-summary { padding: 8px; }
+  .timing .timing-summary strong { font-size: 14px; }
+}

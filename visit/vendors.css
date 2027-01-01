@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: MIT */
+#vendors {color:#142f35;font-size:14px;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#vendors * {box-sizing:border-box;min-width:0}
+#vendors button,#vendors input,#vendors select {background:#fff;color:#142f35;border:1px solid #c4d7d3;font:inherit;height:auto;padding:8px 10px;border-radius:8px;max-width:100%;margin:0}
+#vendors button {cursor:pointer;width:auto;white-space:normal;font-weight:600}
+#vendors button:disabled {cursor:default;opacity:.5}
+#vendors button:hover,#vendors button[aria-pressed=true] {background:#e0f2ed;border-color:#066e60;color:#065b50}
+#vendors button.vendor-primary {background:#066e60;color:#fff;border-color:#066e60}
+#vendors :focus-visible {outline:2px solid #066e60;outline-offset:1px}
+#vendors input:not([hidden]),#vendors .vendor-fields select {display:block;width:100%;margin-top:4px}
+#vendors [hidden] {display:none}
+#vendors .vendor-grid {display:grid;grid-template-columns:clamp(160px,26%,224px) 1fr;gap:20px}
+#vendors .vendor-row {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+#vendors .vendor-row strong {font-size:18px}
+#vendors .vendor-score {margin-left:auto;color:#066e60}
+#vendors .vendor-list,#vendors .vendor-history {max-height:320px;overflow:auto;padding:3px}
+#vendors .vendor-list button {display:block;width:100%;text-align:left;margin-top:6px}
+#vendors .vendor-history>div {padding:9px 1px;border-top:1px solid #dce7e4}
+#vendors .vendor-cards,#vendors .vendor-fields {display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#vendors .vendor-fields {grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+#vendors .vendor-fields>p {grid-column:1/-1;margin:0}
+#vendors .vendor-cards>div {padding:10px;background:#edf6f3;border-radius:10px}
+#vendors .vendor-cards strong {display:block;font-size:19px}
+#vendors small,#vendors .vendor-hint {display:block;font-size:12px;color:#4c6668;font-weight:400}
+#vendors .vendor-notice:not(:empty),#vendors .vendor-demo {border-radius:10px;padding:8px 12px;color:#07594b;background:#e0f2ed}
+#vendors .vendor-empty {text-align:center;padding:36px 20px;border:1px dashed #bfd6d2;border-radius:12px}
+#vendors .vendor-demo,#vendors .vendor-notice.vendor-bad {background:#fff0da;color:#893812}
+@media(max-width:740px){
+  #vendors .vendor-grid,#vendors .vendor-fields {grid-template-columns:1fr;gap:12px}
+  #vendors .vendor-cards {grid-template-columns:1fr 1fr}
+  #vendors .vendor-list {max-height:132px}
+}

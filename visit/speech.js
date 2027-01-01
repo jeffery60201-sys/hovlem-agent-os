@@ -2,6 +2,11 @@
 // The microphone and the optional model are only activated by separate user gestures.
 (function(root){
   'use strict';
+  function usable(text, language){
+    if(typeof text!=='string'||text.length>32000||!text.trim())return false;
+    if(/(.{1,16})\1{6,}/u.test(text.replace(/\s+/g,'')))return false;
+    return language==='zh'?/[\u3400-\u9fff]/.test(text):/[a-z]/i.test(text);
+  }
   const byId=id=>document.getElementById(id);
   function mount({T,addNotes,exit,english}){
     const $=byId;
@@ -11,6 +16,8 @@
     function controls(){
       const busy=recording||working||loading;
       for(const id of ['pickAudio','pickTxt','startRec','addTranscript','speechLang','transcript','clearAudio'])$(id).disabled=busy;
+      $('reviewAudio').disabled=busy||!$('transcript').value.trim();
+      $('addTranscript').disabled=busy||!$('reviewAudio').checked||!$('transcript').value.trim();
       $('downloadAudio').hidden=!blob||recording;
       $('stopRec').disabled=!recording || !recorder;
       $('asr').disabled=busy||!blob;
@@ -35,6 +42,7 @@
       $('player').removeAttribute('src');$('player').hidden=true;
       if(url)URL.revokeObjectURL(url);
       blob=null;url=null;recordingPending=false;
+      $('reviewAudio').checked=false;
       $('transcript').value='';transcriptPending=false;
       status('');controls();
     }
@@ -137,7 +145,7 @@
         status(T('瀏覽器轉寫需使用 HTTPS 或 localhost。也可匯入離線 TXT。','Use HTTPS or localhost for Whisper, or import an offline TXT file.'));return;
       }
       const token=++session;
-      $('player').pause();working=true;controls();
+      $('player').pause();$('reviewAudio').checked=false;working=true;controls();
       const failed=()=>{
         if(token!==session)return;
         killWorker();status(T('轉寫未完成。請檢查網路、可用記憶體或改匯入離線 TXT。','Transcription did not complete. Check connectivity or memory, or import a transcript.'));
@@ -160,8 +168,8 @@
           else if(m.type==='progress')status(T('下載模型檔 ','Model file ')+m.file+' · '+m.percent+'%');
           else if(m.type==='text'){
             clearTimeout(timeout);working=false;controls();
-            if(!m.text?.trim()||m.text.length>32000){status(T('無有效結果，請分段重錄。','No usable result. Try shorter clips.'));return;}
-            $('transcript').value=m.text.trim();transcriptPending=true;
+            if(!usable(m.text,$('speechLang').value)){status(T('無有效結果，請檢查語言或分段重錄。','No usable result. Check language or try shorter clips.'));return;}
+            $('transcript').value=m.text.trim();transcriptPending=true;controls();
             status(T('已轉寫。請校對數字、人名與日期，每行只放一項。','Check names, numbers and dates. Keep one finding per line.'));
           }
         };
@@ -179,7 +187,8 @@
       }
     };
     $('abortAsr').onclick=()=>{session++;killWorker();status(T('已取消。','Cancelled.'));};
-    $('transcript').oninput=()=>{transcriptPending=!!$('transcript').value.trim();};
+    $('transcript').oninput=()=>{transcriptPending=!!$('transcript').value.trim();$('reviewAudio').checked=false;controls();};
+    $('reviewAudio').onchange=controls;
     $('addTranscript').onclick=()=>{
       try{addNotes($('transcript').value);clear();exit();}
       catch{status(T('每行須有觀察內容，上限 600 字，總共最多 50 行。','Enter observations up to 600 characters each and 50 lines total.'));}
@@ -196,5 +205,5 @@
     controls();
     return {leave,open(){if(!blob&&!$('transcript').value)$('speechLang').value=english()?'en':'zh';}};
   }
-  root.VisitSpeech={mount};
+  root.VisitSpeech={mount,usable};
 })(globalThis);

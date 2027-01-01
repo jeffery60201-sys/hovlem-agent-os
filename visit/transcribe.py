@@ -84,6 +84,10 @@ def transcribe(audio, model_dir, output, language):
             task="transcribe", vad_filter=True, beam_size=5,
         )
         text = draft(segments)
+        if (re.search(r"(.{1,16})\1{6,}", re.sub(r"\s+", "", text)) or
+                (language == "zh" and not re.search(r"[\u3400-\u9fff]", text)) or
+                (language == "en" and not re.search(r"[a-zA-Z]", text))):
+            raise DraftError("No speech usable for this language. Check the recording.")
     # Validate the entire lazy stream before creating anything. Exclusive create
     # also protects a file created while the model was running.
     with output.open("x", encoding="utf-8", newline="\n") as target:

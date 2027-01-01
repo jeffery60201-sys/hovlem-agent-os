@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: MIT */
+.toolrow.pilotRow{margin-bottom:10px}
+.pilotRow button{background:#e3f2ea;border-color:#bad9ce;color:#094e45}
+.pilotRow button:not(:disabled):hover{background:#d2eddf}
+#openTiming{position:relative}
+#timingBadge:not([hidden]){position:absolute;top:-9px;right:8px;padding:2px 7px;border-radius:6px;background:#8b3a1a;color:white;font-size:11px}
+#p0box{width:min(904px,96%);overflow-wrap:anywhere;padding-top:0}
+#p0box .pilotHeading{position:sticky;top:0;z-index:4;background:white;border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:12px}
+#p0box .pilotHeading h2{flex:1}
+#p0content button{max-width:100%}
+#p0content input[type=checkbox],#p0content input[type=radio]{min-height:0;width:auto;margin:0 4px 0 0;accent-color:var(--brand)}
+#p0content .demoInfo,#p0content .speechProof{font-size:14px;padding:10px 14px;background:var(--pale);border-radius:8px;margin-block:10px}
+.speechProof summary{cursor:pointer;font-weight:650}
+.speechProof p{margin:7px 0}
+@media(max-width:820px){.toolrow button{gap:7px;padding:10px;font-size:14px}.toolrow button span:last-child{display:none}}
+@media(max-width:650px){.toolrow{grid-template-columns:1fr 1fr;gap:7px}.toolrow button{font-size:13px}.toolrow svg{flex-basis:19px;width:19px;height:19px}#p0box{padding:0 11px 14px}.toolrow.pilotRow{margin-bottom:7px}}
+@media(max-width:370px){.toolrow button{font-size:12px;padding:9px 6px;gap:5px}}
+.voiceReview{display:flex;align-items:center;gap:8px}.voiceReview input{flex:0 0 16px;width:16px;min-height:16px;margin:0;accent-color:var(--brand)}

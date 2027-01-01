@@ -26,6 +26,16 @@ jobs:
           python-version: '3.12'
       - run: node --test "visit/*.test.js"
       - run: python -B -m unittest discover -s visit -p "test_*.py"
+      - name: Run five browser suites with synthetic or isolated inputs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/visit-ui" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/visit-ui/node_modules"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node visit/verify-ui.cjs
+          node visit/verify-field.cjs
+          node visit/verify-pilot.cjs
+          node visit/verify-vendors.cjs
+          node visit/verify-timing.cjs
   whisper:
     if: github.ref_name == 'verify-visit-p0' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04

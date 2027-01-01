@@ -31,8 +31,17 @@ SCRIPTS = {
 
 def score(text, fields):
     compact = re.sub(r"[^\w\u4e00-\u9fff]+", "", text.lower())
-    return {name: any(re.search(re.escape(v) + r"(?![0-9])", compact) for v in choices)
-            for name, choices in fields.items()}
+    def literal(name, value):
+        pattern = re.escape(value)
+        # Numeric fields need boundaries. An action may immediately precede a number.
+        if name == "qty":
+            pattern = r"(?<![0-9一二三四五六七八九十百千萬万])" + pattern + r"(?![0-9一二三四五六七八九十百千萬万])"
+        if name in ("date", "sku"):
+            pattern += r"(?![0-9一二三四五六七八九十])"
+        if name == "date" and value[0] in "一1":
+            pattern = r"(?<![0-9十])" + pattern
+        return bool(re.search(pattern, compact))
+    return {name: any(literal(name, v) for v in choices) for name, choices in fields.items()}
 
 
 def add_noise(source, dest):

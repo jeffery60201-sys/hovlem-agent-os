@@ -14,8 +14,20 @@
 <script defer src="vision.js"></script>
 <script defer src="speech.js"></script>
 <script defer src="tools.js"></script>
+<script defer src="promises.js"></script>
+<script defer src="commitment-ui.js"></script>
+<script defer src="vendors.js"></script>
+<script defer src="timing.js"></script>
+<script defer src="inspection-lab.js"></script>
+<script defer src="proof-ui.js"></script>
+<script defer src="pilot.js"></script>
 <script defer src="app.js"></script>
 <link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="commitment-ui.css">
+<link rel="stylesheet" href="vendors.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="proof-ui.css">
 </head>
 <body>
 <header><div class="wrap top">
@@ -35,15 +47,21 @@
  <g stroke="#ffbf75" stroke-width="2"><path d="M346 146v-18h24v18m0 0v-18h24v18m-36-18v-18h24v18m-12-18v7m12 11v7m-24-7v7"/><path d="m34 46 8 8 18-22"/></g>
  <path d="M21 42a20 20 0 1 0 40 12M22 41a20 20 0 0 1 29-11M335 15h61m18 0v125m-5-121 10-9m-10 138 10-9" opacity=".55"/>
 </svg>
-<div><span class="eyebrow" data-en="FIELD KIT 02　 /　 ON-DEVICE AI">訪廠工具 02　 /　 本機 AI 分類</span>
+<div><span class="eyebrow" data-en="FIELD KIT 03　 /　 ON-DEVICE AI">訪廠工具 03　 /　 本機 AI 分類</span>
 <h1 data-en="Factory visit assistant">工廠訪廠 AI 助理</h1>
-<p data-en="Capture findings, track supplier follow-through and prepare a weekly brief.">記錄現場異常，追蹤改善進度，自動整理週報。</p>
+<p data-en="Check ship dates, track supplier follow-through and measure review time.">確認工廠承諾的出貨日，追蹤改善進度，實測每筆作業工時。</p>
 </div>
+</section>
+<section class="toolrow pilotRow" aria-label="Decision tools">
+<button id="openPromise" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg><span data-en="Ship dates">交期判讀</span><span aria-hidden="true">↗</span></button>
+<button id="openVendors" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6-4v5l6-4v5h2V3h3l1 18zM7 16h1m3 0h1m3 0h1"/></svg><span data-en="Supplier records">供應商資料庫</span><span aria-hidden="true">↗</span></button>
+<button id="openTiming" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-3 0v3m6 2 2-2M12 10v4l3 1m5-1a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><span data-en="Time study">工時計量</span><small id="timingBadge" hidden></small><span aria-hidden="true">↗</span></button>
+<button id="openProof" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M6 12h3l2-5 3 10 2-5h2"/></svg><span data-en="Recognition tests">辨識驗證</span><span aria-hidden="true">↗</span></button>
 </section>
 <section class="toolrow" aria-label="Visit tools">
 <button id="tool-audio" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg><span data-en="Voice notes">錄音轉筆記</span><span aria-hidden="true">↗</span></button>
 <button id="tool-photo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span data-en="Photo check">照片比對</span><span aria-hidden="true">↗</span></button>
-<button id="tool-history" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h19M7 17v-6M13 17V5M19 17V9"/></svg><span data-en="Suppliers">供應商評分</span><span aria-hidden="true">↗</span></button>
+<button id="tool-history" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h19M7 17v-6M13 17V5M19 17V9"/></svg><span data-en="Visit scores">訪廠評分</span><span aria-hidden="true">↗</span></button>
 <button id="tool-week" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 18h4"/></svg><span data-en="Weekly brief">主管週報</span><span aria-hidden="true">↗</span></button>
 </section>
 <div class="layout">
@@ -104,6 +122,7 @@
 <div class="bar before"><label for="transcript" data-en="Review the text, one observation per line">校對逐字稿，每行一件事</label><button class="link" id="pickTxt" data-en="Import TXT">匯入 TXT</button></div>
 <input id="txtFile" type="file" accept=".txt,text/plain" hidden>
 <textarea id="transcript" rows="4" maxlength="32000"></textarea>
+<label class="voiceReview"><input type="checkbox" id="reviewAudio"><span data-en="I checked names, SKU, quantity, dates and who made each statement.">已核對人名、款號、件數、日期，以及每句話的發話人。</span></label>
 <div class="buttons"><button id="addTranscript" class="primary" data-en="Add reviewed notes">加入已核對筆記</button><button id="clearAudio" data-en="Clear recording & text">清除錄音和文字</button></div>
 </section>
 <section id="photoSection" hidden>
@@ -136,5 +155,9 @@
 </div>
 </section>
 <p id="toolMsg" class="error" role="alert"></p>
+</dialog>
+<dialog id="p0box" aria-labelledby="p0title">
+  <div class="bar pilotHeading"><h2 id="p0title"></h2><button id="p0close" data-en="Close">關閉</button></div>
+  <div id="p0content"></div>
 </dialog>
 </body></html>
