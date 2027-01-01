@@ -1,0 +1,27 @@
+# Local visit files and models do not belong in this example
+__pycache__/
+*.pyc
+.venv/
+models/
+*.onnx
+*.bin
+*.safetensors
+*.wav
+*.ogg
+*.webm
+*.aac
+*.m4a
+*.mp3
+*.mp4
+*.mov
+*.audio
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.csv
+*.txt
+*.json
+!heldout.json
+!final-set.json

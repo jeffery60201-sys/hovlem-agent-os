@@ -61,7 +61,7 @@
   }
   function errorText(e){
     switch(e.message){
-      case 'DATES':return T('請檢查日期，追蹤基準日不可早於訪廠日。','Use valid dates. The review date must be on or after the visit.');
+      case 'DATES':return T('追蹤基準日不得早於訪廠日或任何結案日。','Use dates on or after the visit and all recorded closures.');
       case 'COUNT':return T('請輸入 1 至 50 行紀錄。','Enter 1–50 observations.');
       case 'OBSERVATION':return T('每一行都要有實際觀察內容。','Include an observation on each line.');
       default:return T('請檢查代號和紀錄。每行上限 600 字，勿填控制字元。','Check the site code and notes. Use up to 600 characters per line without control characters.');
@@ -151,7 +151,7 @@
       make('p',item.source,'source'),make('p',T('用 208 筆虛構中英文短句做 TF-IDF 相似度比對。相近或不確定時交給人工判斷。責任人、期限與優先度由標籤擷取。','Local TF-IDF matching uses 208 synthetic examples. Weak or mixed signals need review. Owner, date and priority come from explicit tags.'),'subtle'));
     box.append(make('p',description,'subtle'),why);
     if(['closed','excluded'].includes(item.state)){
-      box.append(make('p',word('evidence')+' · '+item.evidence,'proof'),
+      box.append(make('p',word('evidence')+' · '+item.evidence+(item.closedOn?' / '+item.closedOn:''),'proof'),
         button(T('重新覆核','Reopen for review'),'link',()=>update(id,V.reopen(board,id))));
       return box;
     }
@@ -186,18 +186,23 @@
     const proof=make('input');
     proof.id='proof';proof.maxLength=240;
     if(item.evidence)box.append(make('p',T('歷次紀錄 · ','Prior entry · ')+item.evidence,'subtle proof'));
+    const closeLabel=make('label',T('實際結案日','Actual closure date'));
+    const closedOn=make('input');
+    closedOn.id='closedOn';closedOn.type='date';closedOn.min=board.date;closedOn.max=board.asOf;
+    closedOn.value=item.priorClosure&&item.priorClosure<=board.asOf?item.priorClosure:board.asOf;
+    closeLabel.append(closedOn);
     const proofLabel=make('label');
     const proofBtn=button('','outline',()=>{
       const current=get(id);
       if(!proof.value.trim()){alert.textContent=T('請先填寫佐證或原因。','Add evidence or a reason first.');proof.focus();return;}
       try{
-        const next=current.state==='open'?V.close(board,id,proof.value):V.exclude(board,id,proof.value);
+        const next=current.state==='open'?V.close(board,id,proof.value,closedOn.value):V.exclude(board,id,proof.value);
         filter='all';update(null,next,id+' · '+word(next.items.find(i=>i.id===id).state));
-      }catch{alert.textContent=T('請檢查佐證或原因。','Check the evidence or reason.');}
+      }catch(e){alert.textContent=e.message==='CLOSED_DATE'?T('結案日須在訪廠日與追蹤基準日之間。','Closure must fall between visit and review dates.'):T('請檢查佐證或原因。','Check the evidence or reason.');}
     });
     function controls(){
       const isOpen=get(id).state==='open';
-      approve.hidden=isOpen;
+      approve.hidden=isOpen;closeLabel.hidden=!isOpen;
       proofLabel.textContent=isOpen?T('已驗證的改善佐證，例如複驗單號','Verified evidence, e.g. retest report ID'):
         T('若不列管，請填寫原因','Reason if excluding this note');
       proofLabel.htmlFor='proof';
@@ -223,7 +228,7 @@
     fields.addEventListener('input',revise);action.addEventListener('input',revise);
     buttons.append(approve,proofBtn);
     controls();
-    box.append(fields,action,hint,proofLabel,proof,buttons,alert);
+    box.append(fields,action,hint,closeLabel,proofLabel,proof,buttons,alert);
     return box;
   }
   function render(){
@@ -259,7 +264,7 @@
       lines.push('',i.id+' · '+word(i.state)+' · '+word(i.category)+(V.late(i,board)?' · '+word('overdue'):''),
         i.source,[i.owner,i.due,i.priority?word(i.priority):''].map(s=>s||'—').join(' / '));
       if(i.action && i.state!=='excluded')lines.push(i.action);
-      if(i.evidence)lines.push(word('evidence')+' · '+i.evidence);
+      if(i.evidence)lines.push(word('evidence')+' · '+i.evidence+(i.closedOn?' / '+i.closedOn:''));
       if(i.state==='pending'&&V.missing(i,board).length)lines.push(T('待補 ','Check ')+V.missing(i,board).map(word).join(', '));
     }
     return lines.join('\n');
@@ -350,5 +355,26 @@
       e.preventDefault();e.returnValue=true;
     }
   });
+  function addNotes(text){
+    const incoming=text.trim();
+    if(!incoming)throw new Error('EMPTY');
+    if(!dirty()){
+      const result=V.append(board,incoming);
+      const id=result.items[board.items.length].id;
+      board=result;filter='all';selected=id;
+      $('notes').value=board.items.map(i=>i.source).join('\n');
+      original=JSON.stringify(current());changed=true;inputError('');render();
+      notice(T('已新增紀錄，請覆核。','New notes added for review.'));
+      setTimeout(()=>$('item-'+id)?.scrollIntoView({block:'nearest'}),0);
+    }else{
+      const notes=[$('notes').value.trim(),incoming].filter(Boolean).join('\n');
+      V.create({site:'temp',date:'2027-01-01',asOf:'2027-01-01',notes});
+      $('notes').value=notes;
+      $('notes').dispatchEvent(new Event('input'));
+      setTimeout(()=>$('notes').focus(),0);
+    }
+  }
   translate();loadDemo();
+  VisitTools.mount({T,word,make,addNotes,board:()=>dirty()?null:board,demo:()=>demo,
+    english:()=>en,localDate});
 })();

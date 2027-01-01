@@ -1,5 +1,21 @@
 # Verification report · 驗收與實作盤點
 
+## 2027-01-02 · [Factory visit tools v2 · 現場紀錄到主管週報](visit/FIELD.md)
+
+Windows, Node.js 24.24.0, Python 3.12, Playwright 1.61.1 and Chrome 159.0.8154.113. See [commands and scope](visit/FIELD.md).
+
+| Verification | Observed result |
+| --- | --- |
+| Node.js | 39 test entries passed across the visit folder. Includes eight [image checks](visit/vision.test.js), eight [history checks](visit/history.test.js) and five [cross-feature checks](visit/field.test.js). |
+| [Offline CLI](visit/test_transcribe.py) | 10 Python tests passed with a fake speech backend. |
+| [Visit UI](visit/verify-ui.cjs) | Passed earlier review, closure, export and restore paths in local Chrome. |
+| [Field tools](visit/verify-field.cjs) | Used a simulated microphone, decoded a WAV test signal and checked the worker message path against a mock model. Tested paired PNGs, rejected a misaligned example, imported TXT, validated dates and exported and reloaded history. Checked both languages and four viewport widths. |
+| Demo score | Two fictional suppliers, three visits and four due actions. Three closed and two on time. Completion 75%, on-time score 50%. |
+
+No live model weights were available in the test environment. Actual Whisper transcription, physical phone microphones and production photos remain unverified. The browser fixture intercepts downloads of the model runtime. These results establish application behavior on synthetic data only.
+
+瀏覽器測試使用模擬麥克風與替代模型，未量測真實錄音辨識率。照片採固定角度樣圖比對。供應商評分只代表已到期事項的準時結案比例，週報只讀已存入歷史的紀錄。
+
 ## 2027-01-02 · [Factory visit assistant · 訪廠異常追蹤](visit/README.md)
 
 Scoped verification on Windows with Node.js 24.24.0, Playwright 1.61.1 and Chrome 159.0.8154.113. This stand-alone example uses synthetic notes only.

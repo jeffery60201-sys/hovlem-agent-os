@@ -73,7 +73,7 @@
     const suggestion=model.classify(body);
     const category=suggestion.category;
     return {id:'F'+String(i+1).padStart(2,'0'),source,body,suggestion,
-      owner,due,priority,category,action:requestFor(category,body),evidence:'',state:'pending'};
+      owner,due,priority,category,action:requestFor(category,body),evidence:'',closedOn:'',state:'pending'};
   }
   function create({site,date,asOf,notes}) {
     dates(date,asOf);
@@ -83,8 +83,17 @@
     ensure(lines.length>0 && lines.length<=50,'COUNT');
     return {schema,site,date,asOf,items:lines.map((s,i)=>row(clean(s,600,true),i))};
   }
+  // Append reviewed media notes without discarding prior finding IDs or evidence.
+  function append(board,notes) {
+    const fresh=create({...board,notes});
+    ensure(board.items.length+fresh.items.length<=50,'COUNT');
+    const all=[...board.items,...fresh.items.map((r,i)=>({...r,id:'F'+String(board.items.length+i+1).padStart(2,'0')}))];
+    ensure(all.map(i=>i.source).join('\n').length<=32000,'LENGTH');
+    return {...board,items:all};
+  }
   function at(board,asOf) {
     dates(board.date,asOf);
+    ensure(board.items.every(i=>!i.closedOn || i.closedOn<=asOf),'DATES');
     return {...board,asOf};
   }
   function change(board,id,update) {
@@ -97,7 +106,7 @@
   function edit(board,id,patch) {
     ensure(plain(patch),'FIELDS');
     return change(board,id,item=>{
-      const next={...item,state:'pending'};
+      const next={...item,state:'pending',closedOn:''};
       for (const [key,value] of Object.entries(patch)) {
         ensure(Object.hasOwn(limits,key),'FIELDS');
         next[key]=clean(value,limits[key]);
@@ -126,10 +135,11 @@
       return {...item,state:'open'};
     });
   }
-  function close(board,id,proof) {
+  function close(board,id,proof,closedOn=board.asOf) {
     return change(board,id,item=>{
       ensure(item.state==='open','STATE');
-      return {...item,evidence:clean(proof,240,true),state:'closed'};
+      ensure(isDate(closedOn) && closedOn>=board.date && closedOn<=board.asOf,'CLOSED_DATE');
+      return {...item,evidence:clean(proof,240,true),state:'closed',closedOn};
     });
   }
   function exclude(board,id,reason) {
@@ -141,7 +151,7 @@
   function reopen(board,id) {
     return change(board,id,item=>{
       ensure(['closed','excluded'].includes(item.state),'STATE');
-      return {...item,state:'pending'};
+      return {...item,state:'pending',closedOn:''};
     });
   }
   function late(item,board) {
@@ -171,13 +181,13 @@
   }
   function csv(board,english=false) {
     const header=english?
-      ['Site','Visited','As of','ID','Observation','Model','Category','Priority','Owner','Due','State','Overdue','Action','Evidence or reason']:
-      ['工廠代號','訪廠日','追蹤基準日','編號','觀察','模型建議','覆核分類','優先度','責任人','改善期限','狀態','逾期','英文改善要求','佐證或原因'];
+      ['Site','Visited','As of','ID','Observation','Model','Category','Priority','Owner','Due','State','Overdue','Action','Evidence or reason','Closed on']:
+      ['工廠代號','訪廠日','追蹤基準日','編號','觀察','模型建議','覆核分類','優先度','責任人','改善期限','狀態','逾期','英文改善要求','佐證或原因','結案日'];
     const zh={quality:'品質',packaging:'包裝',delivery:'交期',process:'製程',review:'待判斷',
       high:'重大',normal:'一般',pending:'待覆核',open:'列管中',closed:'已結案',excluded:'不列管'};
     const label=k=>english?k:(zh[k]||k);
     const rows=board.items.map(i=>[board.site,board.date,board.asOf,i.id,i.body,label(i.suggestion.category),
-      label(i.category),label(i.priority),i.owner,i.due,label(i.state),late(i,board)?'1':'0',i.action,i.evidence]);
+      label(i.category),label(i.priority),i.owner,i.due,label(i.state),late(i,board)?'1':'0',i.action,i.evidence,i.closedOn]);
     function quote(s) {
       const value=/^\s*[=+\-@＝＋－＠]/u.test(s)?"'"+s:s;
       return '"'+value.replace(/"/g,'""')+'"';
@@ -200,9 +210,12 @@
       ensure(item.id===board.items[i].id && ['pending','open','closed','excluded'].includes(item.state),'FORMAT');
       const patch=Object.fromEntries(Object.keys(limits).map(k=>[k,item[k]]));
       board=edit(board,item.id,patch);
+      const prior=item.closedOn || item.priorClosure;
+      if(prior && isDate(prior) && prior>=board.date && prior<=board.asOf)
+        board.items[i].priorClosure=prior;
     });
     return board;
   }
-  return Object.freeze({actions,categories,create,at,edit,confirmItem,close,exclude,reopen,
+  return Object.freeze({actions,categories,create,append,at,edit,confirmItem,close,exclude,reopen,
     late,missing,summary,email,csv,restore,isDate});
 });

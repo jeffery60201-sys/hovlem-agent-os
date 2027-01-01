@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>工廠訪廠 AI 助理 · HOVLEM</title>
 <meta name="description" content="整理訪廠筆記、追蹤異常、覆核改善佐證。Local factory visit notes, issue tracking and follow-up with a bilingual text classifier.">
 <link rel="stylesheet" href="visit.css">
 <script defer src="model.js"></script>
 <script defer src="engine.js"></script>
+<script defer src="history.js"></script>
+<script defer src="vision.js"></script>
+<script defer src="speech.js"></script>
+<script defer src="tools.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="tools.css">
 </head>
 <body>
 <header><div class="wrap top">
@@ -30,10 +35,16 @@
  <g stroke="#ffbf75" stroke-width="2"><path d="M346 146v-18h24v18m0 0v-18h24v18m-36-18v-18h24v18m-12-18v7m12 11v7m-24-7v7"/><path d="m34 46 8 8 18-22"/></g>
  <path d="M21 42a20 20 0 1 0 40 12M22 41a20 20 0 0 1 29-11M335 15h61m18 0v125m-5-121 10-9m-10 138 10-9" opacity=".55"/>
 </svg>
-<div><span class="eyebrow" data-en="ON-DEVICE AI　 /　 NO API KEY">本機 AI 分類　 /　 免 API 金鑰</span>
+<div><span class="eyebrow" data-en="FIELD KIT 02　 /　 ON-DEVICE AI">訪廠工具 02　 /　 本機 AI 分類</span>
 <h1 data-en="Factory visit assistant">工廠訪廠 AI 助理</h1>
-<p data-en="Turn field notes into assigned actions. Review evidence before closing a finding.">從現場筆記找出異常，確認責任人和期限，收到改善佐證再結案。</p>
+<p data-en="Capture findings, track supplier follow-through and prepare a weekly brief.">記錄現場異常，追蹤改善進度，自動整理週報。</p>
 </div>
+</section>
+<section class="toolrow" aria-label="Visit tools">
+<button id="tool-audio" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg><span data-en="Voice notes">錄音轉筆記</span><span aria-hidden="true">↗</span></button>
+<button id="tool-photo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span data-en="Photo check">照片比對</span><span aria-hidden="true">↗</span></button>
+<button id="tool-history" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h19M7 17v-6M13 17V5M19 17V9"/></svg><span data-en="Suppliers">供應商評分</span><span aria-hidden="true">↗</span></button>
+<button id="tool-week" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6M9 18h4"/></svg><span data-en="Weekly brief">主管週報</span><span aria-hidden="true">↗</span></button>
 </section>
 <div class="layout">
 <section class="card input">
@@ -72,5 +83,58 @@
 <h3 data-en="English follow-up for the factory">給工廠的英文追蹤信</h3>
 <p class="subtle" data-en="Only reviewed action text, case IDs, categories and dates go into the draft. Check the text before sending it yourself.">草稿只引用已列管的英文要求、編號、類別和日期。請自行確認內容後寄出。</p>
 <pre id="draft" lang="en"></pre><button id="copy" class="primary" data-en="Copy email draft">複製英文草稿</button><p id="copyMsg" role="status"></p>
+</dialog>
+<dialog id="tools" aria-labelledby="tool-title">
+<div class="bar"><h2 id="tool-title"></h2><button id="tool-exit" data-en="Close">關閉</button></div>
+<section id="audioSection" hidden>
+<p class="tip" data-en="Record with permission, or choose a short audio file. Up to 2 minutes and 20 MB.">先取得在場人員同意再錄音，或選取手機錄音檔。限 2 分鐘、20 MB。</p>
+<div class="buttons">
+<button class="primary" id="startRec" data-en="Record">開始錄音</button>
+<button id="stopRec" data-en="Stop" disabled>停止</button>
+<button id="downloadAudio" hidden data-en="↓ Save audio">↓ 另存錄音</button>
+<button id="pickAudio" data-en="Choose audio">選擇音檔</button><input type="file" id="audioFile" accept="audio/*,.m4a,.wav,.mp3,.webm,.mp4,.ogg" hidden>
+</div>
+<audio id="player" controls hidden></audio>
+<div class="buttons">
+<select id="speechLang" aria-label="Language"><option value="zh">中文</option><option value="en">English</option></select>
+<button id="asr" disabled data-en="Load Whisper & transcribe">載入 Whisper 並轉寫</button><button id="abortAsr" hidden data-en="Cancel">取消轉寫</button>
+</div>
+<p class="subtle" data-en="Optional. This downloads Transformers.js and model files from jsDelivr and Hugging Face. Inference runs on this device. Use anonymized audio or import an offline transcript.">選用轉寫才會從 jsDelivr 和 Hugging Face 下載程式與模型，使用此裝置運算。手機效能不足時可先另存錄音。請使用去識別音檔，或匯入離線逐字稿。</p>
+<p id="audioStatus" role="status"></p>
+<div class="bar before"><label for="transcript" data-en="Review the text, one observation per line">校對逐字稿，每行一件事</label><button class="link" id="pickTxt" data-en="Import TXT">匯入 TXT</button></div>
+<input id="txtFile" type="file" accept=".txt,text/plain" hidden>
+<textarea id="transcript" rows="4" maxlength="32000"></textarea>
+<div class="buttons"><button id="addTranscript" class="primary" data-en="Add reviewed notes">加入已核對筆記</button><button id="clearAudio" data-en="Clear recording & text">清除錄音和文字</button></div>
+</section>
+<section id="photoSection" hidden>
+<p class="tip" data-en="Use matching views and lighting. Compare a reference with one inspection photo. Highlighted regions need human review.">請用相同角度、光線和構圖拍攝。將核准樣與現場照對齊比對，標記區域需人工確認。</p>
+<div class="buttons sampleBtns"><span class="chip" data-en="Synthetic">虛構範例</span><button id="defect" data-en="Defects">疑似缺陷</button><button id="clean" data-en="Match">正常</button><button id="retake" data-en="Misaligned">錯位</button></div>
+<div class="photos">
+<div><button id="pickRef" data-en="1 · Reference">1 · 選擇核准樣</button><input type="file" id="refFile" accept="image/jpeg,image/png,image/webp" hidden><canvas id="reference" width="384" height="256" aria-label="Reference"></canvas></div>
+<div><button id="pickShot" data-en="2 · Inspection photo">2 · 選擇現場照</button><input type="file" id="shotFile" accept="image/jpeg,image/png,image/webp" hidden><canvas id="inspection" width="384" height="256" aria-label="Inspection"></canvas></div>
+</div>
+<p id="visionStatus" role="status"></p>
+<p class="subtle" data-en="JPG, PNG or WebP up to 10 MB. The center 3:2 crop is compared on this device. No photo is saved with the visit. A clean result cannot prove conformity.">支援 JPG、PNG、WebP，單張最多 10 MB。本機比對中央 3:2 區域，不把照片存入紀錄。沒有標記也不代表合格。</p>
+<label><span data-en="Describe the finding after visual review">目視確認後，描述實際發現</span><textarea id="photoNote" rows="2" maxlength="600"></textarea></label>
+<div class="buttons"><button class="primary" id="addPhoto" data-en="Add reviewed finding">加入已核對異常</button><button id="clearPhotos" data-en="Clear photos">清除照片</button></div>
+</section>
+<section id="bookSection" hidden>
+<div class="bar bookHead"><span class="chip" id="bookMode"></span><button id="toggleBook" class="link"></button></div>
+<div id="snapshot">
+<p class="subtle" data-en="Use the same supplier and visit ID for later updates. Saving another review date retains the older record.">同次訪廠請沿用相同供應商代號與訪廠編號。不同追蹤日期會保留歷史紀錄。</p>
+<div class="two"><label><span data-en="Supplier code">供應商代號</span><input id="supplier" maxlength="80" autocomplete="off"></label><label><span data-en="Visit ID">訪廠編號</span><input id="visitId" maxlength="48" autocomplete="off"></label></div>
+<div class="buttons"><button class="primary" id="archiveVisit" data-en="Save visit to history">記入供應商歷史</button><span class="subtle" id="snapshotHint"></span></div>
+</div>
+<div class="bar bookPeriod"><label><span data-en="Report end">統計截止日</span><input type="date" id="periodEnd" min="1900-01-07" max="2199-12-31"></label><button id="switchBook"></button></div>
+<div id="overview"></div>
+<div id="supplierRows"></div>
+<p id="formula" class="subtle" data-en="Score = on-time closures / reviewed actions due. Completion counts late closures too. No score until a reviewed task is due.">評分＝準時結案件數 ÷ 已到期的列管件數 × 100。改善達成率也計入逾期後結案者。尚未到期、待覆核與不列管不納入分母。</p>
+<pre id="briefText" hidden></pre>
+<div class="buttons" id="weekActions"><button class="primary" id="downloadWeek" data-en="↓ Weekly brief (.txt)">↓ 下載主管週報</button><button id="copyWeek" data-en="Copy brief">複製週報</button></div>
+<div id="historyFiles"><p class="subtle" data-en="History is separate from your notes. Download it before closing the tab. It contains supplier codes and dates, not raw notes, owners or media.">歷史和訪廠筆記分開儲存，關閉分頁前請下載歷史檔。內含供應商代號、日期等欄位，不含原文、人名欄位與影音。</p>
+<div class="buttons"><button id="saveBook" data-en="↓ Save history JSON">↓ 儲存歷史 JSON</button><button id="loadBook" data-en="↑ Open history">↑ 載入歷史</button><input type="file" id="bookFile" accept=".json,application/json" hidden></div>
+</div>
+</section>
+<p id="toolMsg" class="error" role="alert"></p>
 </dialog>
 </body></html>

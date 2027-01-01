@@ -6,6 +6,19 @@
 
 A factory visit often ends with observations scattered across notes. This local tool suggests a topic for each line, flags missing owners or dates and tracks corrective actions. The visitor decides what needs follow-up and reviews the evidence.
 
+## Field tools v2 · 四個訪廠工具
+
+| 直接試用 | How to use |
+| --- | --- |
+| [錄音轉筆記](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=audio) | [Voice notes](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=audio) · Record or pick a short clip, transcribe on the device or import a TXT file. Check the text before adding it. |
+| [照片比對](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=photo) | [Photo check](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=photo) · Compare a golden sample and an inspection image. Try the defect, clean and misaligned examples. |
+| [供應商評分](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=history) | [Supplier scores](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=history) · Inspect the difference between completing work and completing it on time. |
+| [主管週報](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?tool=week) | [Weekly brief](https://jeffery60201-sys.github.io/hovlem-agent-os/visit/?lang=en&tool=week) · Pick an end date to refresh the seven-day summary and export the priority list. |
+
+**先試照片和週報。** 樣圖示範提燈的星飾未亮與表面刮痕。歷史示範是另一組虛構資料，兩家工廠共有三次訪廠。四件到期、三件完成、兩件準時。週報會顯示改善達成率 75% 和準時評分 50%。
+
+**[操作說明、模型來源和限制](FIELD.md)** · [Tests and verification](../VERIFICATION.md)
+
 ## 跟著範例試一次
 
 1. 開啟範例，點「已逾期」找出 F01。切回「全部」，展開 F01，對照原文、建議分類與英文改善要求，按「確認列管」。
@@ -34,7 +47,7 @@ LEDs flicker during testing | Owner: QA | Due: 2027-01-05 | High
 
 [model.js](model.js) builds a small supervised nearest-neighbor classifier in memory from **208 synthetic examples**, split equally across four topics and two languages. It compares Chinese character bigrams and trigrams and normalized English words using binary TF-IDF and cosine similarity. The top three examples in each class carry weights of 0.7, 0.2 and 0.1. The model defers if the highest score is below 0.13 or the runner-up reaches 48% of that score. A score is a similarity measure, not a calibrated probability.
 
-[engine.js](engine.js) handles tagged fields, validation, deadlines, decisions and export. [app.js](app.js) presents the suggestions and review controls. No cloud inference, external packages or API keys are needed to use this page.
+[engine.js](engine.js) handles tagged fields, validation, deadlines, decisions and export. [app.js](app.js) presents the suggestions and review controls. The core tracker and photo comparison run without a model download. Selecting voice transcription loads a separate open-source model and runtime as described in [FIELD.md](FIELD.md).
 
 ## What the tests show · 測試結果
 
@@ -54,10 +67,10 @@ Of the 32 actionable observations the model proposed a topic for 20. **18 of tho
 
 ## Run and verify
 
-Open `visit/index.html` from a checkout, keeping its sibling scripts and CSS together. From the repository root with Node.js 24, run
+Open `visit/index.html` from a checkout with all its sibling files. Use HTTPS or localhost for the browser speech worker. From the repository root with Node.js 24, run
 
 ~~~sh
-node --test visit/model.test.js visit/workflow.test.js visit/visit.test.js
+node --test "visit/*.test.js"
 node visit/evaluate.cjs
 node visit/benchmark.cjs
 ~~~
@@ -66,7 +79,7 @@ node visit/benchmark.cjs
 
 ## Data handling · 使用範圍
 
-Use fictional or anonymized notes on the public demo. The page processes text in its tab. It does not send messages or approve shipments. JSON, TXT and CSV are **internal, unencrypted files** that may contain all notes and names. Save JSON before leaving to keep progress. Reopening a file rechecks the schema and recomputes model suggestions. The browser session has no shared history or access control. This is a single-user prototype.
+Use fictional or anonymized notes on the public demo. The page processes text in its tab. It does not send messages or approve shipments. JSON, TXT and CSV are **internal, unencrypted files** that may contain all notes and names. Save JSON before leaving to keep progress. Reopening a file rechecks the schema and recomputes model suggestions. Save the supplier history JSON separately. This prototype has no shared database or user access control. This is a single-user prototype.
 
 公開展示限用虛構或去識別筆記。下載檔請自行保管，勿放在公開儲存庫。工具不會自動上傳筆記，沒有多使用者權限、檔案加密或正式稽核流程。現場使用前仍需組織授權和驗收。
 
