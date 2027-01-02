@@ -8,6 +8,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { start } = require('./server.js');
+const { randomUUID } = require('node:crypto');
 
 async function fixture(t) {
   const root = await fs.realpath(os.tmpdir());
@@ -58,7 +59,7 @@ async function fixture(t) {
 }
 
 const account = (company, username = 'operator') => ({
-  company, username, password: 'synthetic-pass-for-test'
+  company, username, password: randomUUID()
 });
 const order = () => ({
   poNumber:'PO-750', currency:'USD', declaredTotal:52,
@@ -178,7 +179,7 @@ test('company login, teammate approval and session checks isolate documents, ord
   const companyA = await state(a);
   const id = companyA.orders[0].id;
   await post('review',a,{id,decision:'approve'},403);
-  await post('login','',{...owner,password:'different-synthetic-password'},401);
+  await post('login','',{...owner,password: randomUUID()},401);
   const {cookie:b} = await post('register','',account('Company B'));
   const companyB = await state(b);
   assert.deepEqual(companyB.orders,[]);

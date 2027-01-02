@@ -108,6 +108,6 @@ python -B visit/real_speech.py --download-tiny --piper
 node visit/verify-whisper.cjs --piper
 ~~~
 
-測試台詞見 [real_speech.py](real_speech.py)，人工標註拼音見 [fixture_voice.py](fixture_voice.py)。略去 --piper 可用已安裝的 eSpeak NG 重現另一條語音路徑。完整轉寫受語音合成、模型、硬體及執行環境影響。測試工作檢查是否確實產生轉寫，另列內容錯誤。工作成功不表示所有欄位正確。
+測試台詞見 [real_speech.py](real_speech.py)，人工標註拼音見 [fixture_voice.py](fixture_voice.py)。略去 --piper 可用已安裝的 eSpeak NG 重現另一條語音路徑。完整轉寫受語音合成、模型、硬體及執行環境影響。[自動品質檢查](DEBUGGING.md)要求 CPU 命中至少 21/24 欄，中、英和中英混合各至少 6/8 欄，數量與日期各至少 5/6。CPU 和瀏覽器每段乾淨語音均須命中至少 3/4 欄，且日期與件數都要正確。缺少片段、語系不符或異常重複會讓測試失敗。通過仍需人工確認品名及款號。
 
 [Whisper CPU 模型](https://huggingface.co/Systran/faster-whisper-tiny)及[瀏覽器模型](https://huggingface.co/onnx-community/whisper-tiny)分開載入。[Piper](https://github.com/OHF-Voice/piper1-gpl) 只用於產生測試音訊。模型、語音及資料集有各自條款，請另查 [Huayan](https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/huayan/medium/MODEL_CARD) 與 [Lessac](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/medium/MODEL_CARD)。本專案不附錄音或模型檔，程式授權不延伸至第三方資產。
