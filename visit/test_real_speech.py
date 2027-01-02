@@ -20,6 +20,16 @@ class SpeechQualityTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             return check_quality(samples, browser=browser)
 
+    def test_summary_warns_on_missed_quantity_without_transcript(self):
+        self.samples["zh-noise"] = "工厂确认1月15号出货 一共1百件请小王检查包装"
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()) as output:
+            report = Path(d) / "summary.md"
+            check_quality(self.samples, report=report)
+            summary = report.read_text(encoding="utf-8")
+            self.assertIn("| zh-noise | qty |", summary)
+            self.assertNotIn("小王", summary)
+            self.assertIn("zh-noise missed qty", output.getvalue())
+
     def test_known_sku_error_is_counted(self):
         self.samples["mixed-clean"] = "請檢查 0對12號的燈，1月16日重新檢查500件"
         result = self.check(self.samples)

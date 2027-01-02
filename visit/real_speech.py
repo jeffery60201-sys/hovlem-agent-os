@@ -6,6 +6,7 @@ from array import array
 import argparse
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -47,7 +48,21 @@ def score(text, fields):
     return {name: any(literal(name, v) for v in choices) for name, choices in fields.items()}
 
 
-def check_quality(samples, browser=False):
+def publish_summary(title, evidence, missed, file):
+    """Only case and field labels from the fixed test plan. Never include transcripts."""
+    with open(file, "a", encoding="utf-8") as report:
+        status = "Failed" if evidence["failures"] else "Passed"
+        report.write(f"## {title} synthetic speech · {status}\n\n")
+        report.write(f"**{evidence['matched']} / {evidence['checked']} selected fields matched**\n\n")
+        report.write("| Clip | Missed fields |\n| --- | --- |\n")
+        for case, fields in missed.items():
+            report.write(f"| {case} | {', '.join(fields) or 'None'} |\n")
+            if fields:
+                print(f"::warning title=Synthetic speech review::{case} missed {', '.join(fields)}")
+        report.write("\nAlways verify quantity, date, item code and speaker against the original audio.\n\n")
+
+
+def check_quality(samples, browser=False, report=None):
     """Evaluate fixed phrases. A field match is not a word accuracy estimate."""
     languages = ("en", "zh") if browser else tuple(SCRIPTS)
     variants = ("clean",) if browser else ("clean", "noise")
@@ -57,6 +72,7 @@ def check_quality(samples, browser=False):
     totals = dict.fromkeys(languages, 0)
     critical = {"qty": 0, "date": 0}
     failures = []
+    missed = {}
     for case in sorted(expected):
         lang, variant = case.split("-")
         text = samples[case]
@@ -66,6 +82,7 @@ def check_quality(samples, browser=False):
             failures.append(case + " invalid transcript")
             text = ""
         fields = score(text, SCRIPTS[lang][2])
+        missed[case] = [key for key, match in fields.items() if not match]
         hits = sum(fields.values())
         totals[lang] += hits
         for key in critical:
@@ -82,6 +99,8 @@ def check_quality(samples, browser=False):
                 "matched": matched, "checked": len(samples) * 4, "by_language": totals,
                 "critical": critical, "failures": failures}
     print(("BROWSER_RESULT " if browser else "VOICE_RESULT ") + json.dumps(evidence), flush=True)
+    if report:
+        publish_summary("Browser" if browser else "CPU", evidence, missed, report)
     if failures:
         raise SystemExit("Speech quality gate failed: " + ", ".join(failures))
     return evidence
@@ -133,7 +152,7 @@ def run(model, piper=False):
                 row = {"case": name, "text": heard, "fields": score(heard, fields)}
                 print("VOICE_SAMPLE " + json.dumps(row, ensure_ascii=False), flush=True)
                 samples[name] = heard
-    check_quality(samples)
+    check_quality(samples, report=os.getenv("GITHUB_STEP_SUMMARY"))
 
 
 if __name__ == "__main__":
@@ -145,7 +164,7 @@ if __name__ == "__main__":
     parser.add_argument("--piper", action="store_true", help="Generate neural voices instead of eSpeak")
     args = parser.parse_args()
     if args.check_browser:
-        check_quality(json.loads(sys.stdin.buffer.read()), browser=True)
+        check_quality(json.loads(sys.stdin.buffer.read()), browser=True, report=os.getenv("GITHUB_STEP_SUMMARY"))
         raise SystemExit(0)
     if args.download_tiny:
         from huggingface_hub import snapshot_download

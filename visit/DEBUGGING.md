@@ -28,6 +28,10 @@ The same scorer checks the browser and CLI. Each clip has four labeled fields. Q
 
 The CPU test uses one clean and one noisy rendering for each of three phrases. The browser adds two separate clean runs. Match counts are neither a word error rate nor an estimate of accuracy in a factory. The CPU missed the letters LT on one mixed-language clip. The browser scored all eight fields while still miswriting a different Mandarin word. A higher score with a different voice does not establish a production improvement.
 
+### A missed quantity deserves a warning
+
+[A second run](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/runs/53297374506) matched **22/24** on CPU. Under noise, the Mandarin output changed 500 units to 100. The six dates were correct, five of six quantities matched and the mixed SKU was still wrong. The noisy quantity met the aggregate allowance while remaining unusable for that individual order. CI now highlights each missed field in the job summary, even if the overall run passes. A clean quantity error fails the run immediately at evaluation.
+
 ## The human decision
 
 1. Listen again for the SKU, quantity, date and person speaking. An operator has to confirm the transcript. Editing it resets that confirmation.
