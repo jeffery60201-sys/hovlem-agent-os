@@ -2,6 +2,10 @@
 
 # HOVLEM Agent OS
 
+[![Public health](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/workflows/public-health.yml/badge.svg?branch=main)](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/workflows/public-health.yml) [![Visit and speech quality](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/workflows/visit-p0.yml/badge.svg?branch=main)](https://github.com/jeffery60201-sys/hovlem-agent-os/actions/workflows/visit-p0.yml)
+
+[Engineering case study · Recovering from three speech pipeline failures](visit/DEBUGGING.md)
+
 **[Try the 90-second sourcing challenge](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=1)** · [繁體中文](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/) · [Code and tests](cartons/README.md)
 
 A buyer confirms **500** lanterns and forecasts **3,000** for the year. Can you use the volume price? Pick a supplier or pause, then inspect the math and the recorded AI answer. Try [four extra units approved](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=2) and [four extra units as an option](https://jeffery60201-sys.github.io/hovlem-agent-os/cartons/?lang=en&case=3).

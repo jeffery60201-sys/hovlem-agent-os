@@ -1,10 +1,17 @@
 name: Visit P0 evidence
 on:
   push:
-    branches: [main, verify-visit-p0]
+    branches: [main, verify-visit-p0, verify-public-health]
     paths:
       - 'visit/**'
       - '.github/workflows/visit-p0.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'visit/**'
+      - '.github/workflows/visit-p0.yml'
+  schedule:
+    - cron: '43 0 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -37,7 +44,6 @@ jobs:
           node visit/verify-vendors.cjs
           node visit/verify-timing.cjs
   whisper:
-    if: github.ref_name == 'verify-visit-p0' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env:
@@ -58,7 +64,6 @@ jobs:
       - name: Transcribe six generated clips with Whisper Tiny
         run: python -B visit/real_speech.py --download-tiny --piper
   browser-speech:
-    if: github.ref_name == 'verify-visit-p0' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:

@@ -2,7 +2,6 @@
 // Opt-in network integration test for the production speech worker.
 // Only synthetic prompts generated here are used. No microphone or local recording.
 'use strict';
-const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
@@ -32,7 +31,9 @@ async function run(){
     page.on('dialog',d=>d.accept());
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?lang=en&tool=audio');
     const piper=process.argv.includes('--piper');
-    if(piper)execFileSync('python',['-B',path.join(__dirname,'fixture_voice.py'),dir],{stdio:'inherit'});
+    const python=process.env.PYTHON||'python';
+    const samples={};
+    if(piper)execFileSync(python,['-B',path.join(__dirname,'fixture_voice.py'),dir],{stdio:'inherit'});
     for(const [lang,voice,script] of [
       ['en','en-us','The factory confirms shipment of five hundred lamps on January fifteenth. Please ask David to check the labels.'],
       ['zh','cmn','工厂确认一月十五号出货，一共五百件。请小王检查包装。']
@@ -46,9 +47,11 @@ async function run(){
       const transcript=await page.locator('#transcript').inputValue();
       const message=await page.locator('#audioStatus').innerText();
       console.log('BROWSER_SAMPLE '+JSON.stringify({lang,transcript,message,chrome:browser.version()}));
-      assert.match(transcript,lang==='en'?/[A-Za-z]{4}/:/[\u4e00-\u9fff]{2}/,'Expected the requested script');
-      assert.doesNotMatch(transcript,/(.{1,16})\1{6,}/u);
+      samples[lang+'-clean']=transcript;
     }
+    execFileSync(python,['-B',path.join(__dirname,'real_speech.py'),'--check-browser'],{
+      input:JSON.stringify(samples),stdio:['pipe','inherit','inherit']
+    });
   }finally{
     if(browser)await browser.close();
     server.close();

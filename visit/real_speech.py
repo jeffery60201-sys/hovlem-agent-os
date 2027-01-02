@@ -21,27 +21,70 @@ SCRIPTS = {
         "qty": ["500", "fivehundred"], "date": ["january15", "januaryfifteenth", "jan15"],
         "name": ["david"], "action": ["shipment", "ship", "shipping"]}),
     "zh": ("cmn", "工厂确认一月十五号出货，一共五百件。请小王检查包装。", {
-        "qty": ["500", "五百"], "date": ["一月十五", "1月15", "一月15", "1月十五"],
+        "qty": ["500", "五百", "5百"], "date": ["一月十五", "1月15", "一月15", "1月十五"],
         "name": ["小王"], "action": ["出货", "出貨"]}),
     "mixed": ("cmn", "请检查 L T 十二号的灯。包装组要在一月十六日重新检查五百件。", {
-        "qty": ["五百", "500"], "date": ["一月十六", "1月16", "一月16", "1月十六"],
+        "qty": ["五百", "500", "5百"], "date": ["一月十六", "1月16", "一月16", "1月十六"],
         "sku": ["lt十二", "lt12", "lt一二"], "action": ["检查", "檢查"]})
 }
 
 
 def score(text, fields):
     compact = re.sub(r"[^\w\u4e00-\u9fff]+", "", text.lower())
+
     def literal(name, value):
         pattern = re.escape(value)
         # Numeric fields need boundaries. An action may immediately precede a number.
         if name == "qty":
-            pattern = r"(?<![0-9一二三四五六七八九十百千萬万])" + pattern + r"(?![0-9一二三四五六七八九十百千萬万])"
+            digits = r"[0-9零〇一二三四五六七八九十百千萬万億亿]"
+            pattern = "(?<!" + digits + ")" + pattern + "(?!" + digits + ")"
+            pattern += r"(?!(?:and)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thir|fif|twen|thousand|million))"
         if name in ("date", "sku"):
             pattern += r"(?![0-9一二三四五六七八九十])"
         if name == "date" and value[0] in "一1":
             pattern = r"(?<![0-9十])" + pattern
         return bool(re.search(pattern, compact))
     return {name: any(literal(name, v) for v in choices) for name, choices in fields.items()}
+
+
+def check_quality(samples, browser=False):
+    """Evaluate fixed phrases. A field match is not a word accuracy estimate."""
+    languages = ("en", "zh") if browser else tuple(SCRIPTS)
+    variants = ("clean",) if browser else ("clean", "noise")
+    expected = {f"{lang}-{variant}" for lang in languages for variant in variants}
+    if not isinstance(samples, dict) or set(samples) != expected:
+        raise SystemExit("Incomplete or unexpected speech cases")
+    totals = dict.fromkeys(languages, 0)
+    critical = {"qty": 0, "date": 0}
+    failures = []
+    for case in sorted(expected):
+        lang, variant = case.split("-")
+        text = samples[case]
+        script = r"[a-zA-Z]{4}" if lang == "en" else r"[\u3400-\u9fff]{2}"
+        if (not isinstance(text, str) or not re.search(script, text) or
+                re.search(r"(.{1,16})\1{6,}", re.sub(r"\s+", "", text))):
+            failures.append(case + " invalid transcript")
+            text = ""
+        fields = score(text, SCRIPTS[lang][2])
+        hits = sum(fields.values())
+        totals[lang] += hits
+        for key in critical:
+            critical[key] += int(fields[key])
+        if variant == "clean" and (hits < 3 or not all(fields[k] for k in critical)):
+            failures.append(case + " requires 3/4 including quantity and date")
+    matched = sum(totals.values())
+    if not browser:
+        if matched < 21:
+            failures.append("CPU requires 21/24 fields")
+        failures.extend(lang + " requires 6/8 fields" for lang, n in totals.items() if n < 6)
+        failures.extend(key + " requires 5/6 hits" for key, n in critical.items() if n < 5)
+    evidence = {"clips": len(samples), "nonempty": sum(bool(t) for t in samples.values()),
+                "matched": matched, "checked": len(samples) * 4, "by_language": totals,
+                "critical": critical, "failures": failures}
+    print(("BROWSER_RESULT " if browser else "VOICE_RESULT ") + json.dumps(evidence), flush=True)
+    if failures:
+        raise SystemExit("Speech quality gate failed: " + ", ".join(failures))
+    return evidence
 
 
 def add_noise(source, dest):
@@ -63,7 +106,7 @@ def add_noise(source, dest):
 
 
 def run(model, piper=False):
-    rows = []
+    samples = {}
     with TemporaryDirectory() as td:
         folder = Path(td)
         if piper:
@@ -89,14 +132,8 @@ def run(model, piper=False):
                     heard = ""
                 row = {"case": name, "text": heard, "fields": score(heard, fields)}
                 print("VOICE_SAMPLE " + json.dumps(row, ensure_ascii=False), flush=True)
-                rows.append(row)
-    evidence = {"clips": len(rows), "nonempty": sum(bool(r["text"]) for r in rows),
-                "matched": sum(sum(r["fields"].values()) for r in rows),
-                "checked": sum(len(r["fields"]) for r in rows)}
-    print("VOICE_RESULT " + json.dumps(evidence), flush=True)
-    # Smoke test of the model path only. All errors and missed fields remain visible.
-    if len(rows) != 6 or not all(rows[i]["text"] for i in (0, 2)):
-        raise SystemExit("Missing clean English or Chinese output")
+                samples[name] = heard
+    check_quality(samples)
 
 
 if __name__ == "__main__":
@@ -104,8 +141,12 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--model-dir", type=Path)
     group.add_argument("--download-tiny", action="store_true")
+    group.add_argument("--check-browser", action="store_true", help="Check two synthetic transcripts from stdin")
     parser.add_argument("--piper", action="store_true", help="Generate neural voices instead of eSpeak")
     args = parser.parse_args()
+    if args.check_browser:
+        check_quality(json.loads(sys.stdin.buffer.read()), browser=True)
+        raise SystemExit(0)
     if args.download_tiny:
         from huggingface_hub import snapshot_download
         args.model_dir = Path(snapshot_download("Systran/faster-whisper-tiny", revision=REVISION,
